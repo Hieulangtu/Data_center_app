@@ -47,6 +47,7 @@ export const MODULE4_A: Lesson[] = [
       ] },
       { t: 'p', text: 'NOC và SOC làm việc gần nhau vì một sự cố có thể mang hai bộ mặt. Lưu lượng bất thường có thể là lỗi cấu hình (việc của NOC) hoặc là tấn công từ chối dịch vụ (việc của SOC). Người làm NOC giỏi biết nhận ra tín hiệu "có thể là an ninh" và chuyển cho SOC mà không hoảng loạn.' },
       { t: 'note', kind: 'colo', title: 'Trong colocation', text: 'Khách hàng thuê chỗ, bạn vận hành tòa nhà. NOC của nhà cung cấp chịu trách nhiệm điện, lạnh, an ninh phòng, đường truyền chung; thiết bị bên trong rack thường là của khách. Biết rõ "ranh giới trách nhiệm" (demarcation) là điều đầu tiên cần học, vì nó quyết định bạn tự làm hay chỉ thông báo.' },
+      { t: 'link', label: 'Học tiếp phần SOC: Tier 1 và Tier 2', to: '/hoc/m8-soc-role' },
       { t: 'answer30', text: 'NOC là nơi giám sát hạ tầng 24/7. Việc của tôi ở bậc 1 là phát hiện cảnh báo, xác nhận thật hay giả, phân loại mức ưu tiên, làm bước đầu theo runbook, mở ticket và chuyển đúng người với mô tả ba câu rõ ràng. Tôi ghi lại mọi việc để người sau tiếp nối được. NOC lo hạ tầng chạy tốt, SOC lo bảo mật, hai bên phối hợp khi lưu lượng bất thường chưa rõ là lỗi hay tấn công.' },
     ],
   },

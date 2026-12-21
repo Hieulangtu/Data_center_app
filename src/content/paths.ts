@@ -145,4 +145,23 @@ export const PATHS: LearningPath[] = [
     blueprintSource: 'Đây là khung năng lực tổng hợp, không phải chứng chỉ. Tham chiếu: ITIL 4, ISO/IEC 20000-1, ISO 31000, ISO 22301.',
     honestNote: 'Có 17 bài. Quy trình thật (tên mức ưu tiên, thời gian SLA, mẫu biểu, công cụ) khác nhau ở từng nơi: hãy hỏi tài liệu nội bộ của công ty và coi bài học là khung để hiểu.',
   },
+  {
+    id: 'soc',
+    title: 'SOC Tier 1 và Tier 2',
+    cert: 'Kỹ năng nghề; nền cho Security+, CySA+, Blue Team Level 1, SC-200',
+    blurb: 'Từ NOC sang giám sát và ứng phó an ninh: Tier 1 triage cảnh báo, Tier 2 điều tra sự cố, cộng thêm phần an ninh riêng của data center.',
+    status: 'ready',
+    modules: ['m8', 'm9'],
+    accent: 'primary',
+    blueprint: [
+      { name: 'Tier 1: nền tảng và công cụ', topics: ['Vai trò SOC, CIA, rủi ro', 'Kill Chain, MITRE ATT&CK, Pyramid of Pain', 'Nhật ký Windows, Linux, mạng, SIEM'], module: 'm8', lessons: ['m8-soc-role', 'm8-fundamentals', 'm8-frameworks', 'm8-logs', 'm8-siem'] },
+      { name: 'Tier 1: triage và các nguồn tín hiệu', topics: ['Quy trình triage, bốn kết luận, ghi chép', 'Phân tích mạng, endpoint và EDR', 'Email lừa đảo, threat intelligence', 'Chuyển giao sự cố cho Tier 2'], module: 'm8', lessons: ['m8-triage', 'm8-network', 'm8-endpoint', 'm8-email', 'm8-intel', 'm8-handoff'] },
+      { name: 'Tier 2: điều tra', topics: ['Tư duy giả thuyết, pivot, dòng thời gian', 'Phạm vi và bệnh nhân số không', 'Windows, Active Directory, thông tin xác thực'], module: 'm9', lessons: ['m9-t2-role', 'm9-investigation', 'm9-windows-ad'] },
+      { name: 'Tier 2: mã độc, pháp y, ứng phó', topics: ['Phân tích mã độc cơ bản, YARA', 'Pháp y triage, chuỗi bảo quản', 'Ngăn chặn, diệt trừ, khôi phục, playbook'], module: 'm9', lessons: ['m9-malware', 'm9-forensics', 'm9-contain'] },
+      { name: 'Nâng cao và đặc thù data center', topics: ['Kỹ thuật phát hiện, Sigma, săn mối đe dọa, SOAR', 'BMC, OT, nhiều khách thuê, vật lý gặp số', 'Chỉ số, báo cáo, nghĩa vụ thông báo'], module: 'm9', lessons: ['m9-detection', 'm9-dc-security', 'm9-metrics'] },
+      { name: 'Lộ trình nghề', topics: ['Kế hoạch ba giai đoạn, chứng chỉ, phòng lab', 'Câu hỏi phỏng vấn Tier 1 và Tier 2'], module: 'm9', lessons: ['m9-career', 'm4-career'] },
+    ],
+    blueprintSource: 'Đây là khung năng lực tổng hợp từ công việc SOC phổ biến và các khung công khai (NIST SP 800-61, MITRE ATT&CK, Cyber Kill Chain), không phải đề cương của một chứng chỉ. Các chứng chỉ nêu trong bài (Security+, CySA+, BTL1, SC-200...) có đề cương riêng, cần đối chiếu với tổ chức cấp chứng chỉ.',
+    honestNote: 'Có 21 bài. App dạy khái niệm, cách đọc nhật ký, quy trình và tư duy điều tra; nó không thay cho thực hành trên SIEM và EDR thật. Hãy dựng phòng lab (Wazuh hoặc Security Onion, Sysmon, Atomic Red Team) và luyện trên các nền tảng blue team. Quy trình, mức ưu tiên, công cụ và quyền hạn thật khác nhau ở từng SOC, và các phần liên quan luật thông báo hay phiên bản chuẩn đều cần đối chiếu nguồn hiện hành.',
+  },
 ];

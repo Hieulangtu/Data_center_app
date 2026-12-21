@@ -22,6 +22,10 @@ import { MODULE6B } from './module6b.ts';
 import { MODULE7_A } from './module7a.ts';
 import { MODULE7_B } from './module7b.ts';
 import { MODULE7_C } from './module7c.ts';
+import { MODULE8_A } from './module8a.ts';
+import { MODULE8_B } from './module8b.ts';
+import { MODULE9_A } from './module9a.ts';
+import { MODULE9_B } from './module9b.ts';
 
 export const MODULES: ModuleMeta[] = [
   { id: 'm0', title: 'Tổng quan Data Center', blurb: 'Data center là gì, lịch sử, các loại, vai trò, ba trụ cột, hành trình điện-lạnh-mạng, bố cục, rack và nhãn, Tier, dự phòng, PUE, vòng đời, đơn vị, sự cố điển hình, ngày đầu đi làm, bảng thuật ngữ.' },
@@ -33,6 +37,8 @@ export const MODULES: ModuleMeta[] = [
   { id: 'm5', title: 'Máy chủ, lưu trữ, ảo hóa', blurb: 'Máy chủ vật lý và đèn báo, BMC/IPMI/Redfish, lưu trữ và RAID, DAS/NAS/SAN, sao lưu 3-2-1 và RPO/RTO, ảo hóa và Kubernetes, vận hành máy chủ, AI và làm mát chất lỏng.' },
   { id: 'm6', title: 'Thiết kế, điện nhẹ, nghiệm thu, bền vững, chi phí, tuân thủ', blurb: 'Chọn địa điểm, tiêu chuẩn (Tier, TIA-942, EN 50600), cáp có cấu trúc, điện nhẹ (giám sát, cảm biến, camera, ra vào, chiếu sáng), nghiệm thu và thử tải, WUE và CUE, TCO, bảo hành và hợp đồng, chứng nhận và kiểm toán. Bổ sung cho CDCP và CDFOM.' },
   { id: 'm7', title: 'Quản lý vận hành cơ sở (nền cho CDFOM)', blurb: 'Theo 11 miền của CDFOM: mức dịch vụ và SLA, vai trò và RACI, bảo trì và CMMS, con người, ca kíp và đào tạo, an toàn lao động và giấy phép làm việc, an ninh và kỹ thuật xã hội, dự án và đường găng, ngân sách và nhà thầu, ứng phó khẩn cấp, môi trường, quản trị rủi ro và tuân thủ, chỉ số và kiểm toán, kế hoạch ôn thi.' },
+  { id: 'm8', title: 'SOC Tier 1: triage và vận hành cảnh báo', blurb: 'Từ NOC sang SOC. Vai trò SOC và ba bậc, nền an ninh, Kill Chain và MITRE ATT&CK, nhật ký Windows và Linux, SIEM, triage cảnh báo, phân tích mạng, máy trạm và EDR, email lừa đảo, threat intelligence, chuyển giao sự cố cho Tier 2.' },
+  { id: 'm9', title: 'SOC Tier 2: điều tra và ứng phó sự cố', blurb: 'Tư duy điều tra, pivot và dòng thời gian, Windows và Active Directory, mã độc cơ bản, pháp y số, ngăn chặn và khôi phục, kỹ thuật phát hiện và SOAR, an ninh riêng của data center, chỉ số và báo cáo, lộ trình và chứng chỉ. Nên học sau Tier 1.' },
 ];
 
 /** Các mô-đun sẽ có (chưa có bài). Hiển thị ở trang Bài học để người học thấy lộ trình. */
@@ -62,5 +68,12 @@ const M3_ORDER = [
 const m3Raw = [...MODULE3_A, ...MODULE3_B, ...MODULE3_C, ...MODULE3_D];
 const m3Sorted = [...m3Raw].sort((a, b) => M3_ORDER.indexOf(a.id) - M3_ORDER.indexOf(b.id));
 
-export const LESSONS: Lesson[] = [...m0Sorted, ...MODULE1, ...MODULE1E_A, ...MODULE1E_B, ...m2Sorted, ...m3Sorted, ...MODULE4_A, ...MODULE4_B, ...MODULE4_C, ...MODULE5, ...m6Sorted, ...m7Sorted];
+const M8_ORDER = ['m8-soc-role', 'm8-fundamentals', 'm8-frameworks', 'm8-logs', 'm8-siem', 'm8-triage', 'm8-network', 'm8-endpoint', 'm8-email', 'm8-intel', 'm8-handoff'];
+const M8_ALL = [...MODULE8_A, ...MODULE8_B];
+const m8Sorted = M8_ORDER.map((id) => M8_ALL.find((l) => l.id === id)).filter((l): l is Lesson => l !== undefined);
+const M9_ORDER = ['m9-t2-role', 'm9-investigation', 'm9-windows-ad', 'm9-malware', 'm9-forensics', 'm9-contain', 'm9-detection', 'm9-dc-security', 'm9-metrics', 'm9-career'];
+const M9_ALL = [...MODULE9_A, ...MODULE9_B];
+const m9Sorted = M9_ORDER.map((id) => M9_ALL.find((l) => l.id === id)).filter((l): l is Lesson => l !== undefined);
+
+export const LESSONS: Lesson[] = [...m0Sorted, ...MODULE1, ...MODULE1E_A, ...MODULE1E_B, ...m2Sorted, ...m3Sorted, ...MODULE4_A, ...MODULE4_B, ...MODULE4_C, ...MODULE5, ...m6Sorted, ...m7Sorted, ...m8Sorted, ...m9Sorted];
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(LESSONS.map((l) => [l.id, l]));

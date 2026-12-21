@@ -401,6 +401,7 @@ export const MODULE4_C: Lesson[] = [
       ] },
       { t: 'note', kind: 'tip', title: 'Cách trả lời tình huống', text: 'Dùng khung: an toàn, xác nhận, phân loại ưu tiên, hành động trong quyền hạn, chuyển bậc, thông báo, ghi chép. Nói to suy nghĩ để người phỏng vấn thấy cách bạn nghĩ. Thành thật nói "tôi chưa biết, nhưng tôi sẽ tìm trong tài liệu và hỏi" tốt hơn đoán sai.' },
       { t: 'link', label: 'Luyện câu hỏi phỏng vấn tình huống', to: '/on-tap/phong-van' },
+      { t: 'link', label: 'Khóa SOC Tier 1 và Tier 2: từ NOC sang giám sát an ninh', to: '/hoc/m8-soc-role' },
       { t: 'answer30', text: 'Ba tháng đầu tôi đi từ quan sát và vẽ lại các chuỗi điện, lạnh, mạng, sang làm ticket ưu tiên thấp có hướng dẫn, rồi độc lập có giám sát. Tôi học ITIL để có ngôn ngữ chung, CCNA và CDCP trong năm đầu. NOC là nền tốt để sang SOC, CERT, kỹ sư mạng hoặc SRE vì tôi biết trạng thái bình thường của hạ tầng và cách xử lý sự cố có tổ chức.' },
     ],
   },
