@@ -35,7 +35,7 @@ Người dùng duy nhất là chủ dự án (tự học), không cần đăng n
 
 ## Môi trường
 - Windows 11, PowerShell là shell chính. Thư mục dự án: `D:\FileProjectLapTrinh\Data_center_app`.
-- Chưa là git repo (tại thời điểm viết). Nếu người dùng muốn thì `git init`.
+- Là git repo, đẩy lên GitHub private `Hieulangtu/Data_center_app` (nhánh `main`). Commit chỉ ghi tên người dùng, KHÔNG thêm Co-Authored-By Claude; chỉ commit và đẩy khi người dùng yêu cầu.
 - Node 26.x tại `C:\Program Files\nodejs`. **Máy còn Node 16 cũ ở `C:\Program Files (x86)\nodejs` đứng trước trong PATH hệ thống**, nên terminal mới vẫn ra v16. Luôn đặt trước: `$env:Path = "C:\Program Files\nodejs;" + $env:Path`. Người dùng chạy app bằng `chay-app.cmd` (đã tự làm việc này).
 - Skill đã cài (project scope): `frontend-design`, `playwright-cli`. Dùng `playwright-cli` để mở trang dev và chụp ảnh kiểm tra giao diện.
 - Lệnh: `npm run dev` (chạy cả API cổng 3001 và web cổng 5173), `npm run dev:web`, `npm run dev:api`, `npm start` (phục vụ bản build cùng API), `npm run build`, `npm run lint`, `npm run content:check`. Dừng các tiến trình bạn đã bật (theo PID) khi xong việc.
