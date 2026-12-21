@@ -111,7 +111,7 @@ Chuẩn và chứng chỉ chính để đối chiếu: Uptime Institute Tier, AN
 ## Mô-đun 9 - SOC Tier 1 và Tier 2 🛡️ (mô-đun m8 và m9 trong app)
 - Tier 1: vai trò SOC và ba bậc; nền an ninh (CIA, rủi ro, các kiểu tấn công, CVE/CVSS); Cyber Kill Chain, MITRE ATT&CK, Pyramid of Pain; nhật ký Windows (4624, 4625, 4688...), Sysmon, Linux; SIEM và ngôn ngữ truy vấn; triage cảnh báo; phân tích mạng (firewall, IDS/IPS, DNS, NetFlow, Wireshark); máy trạm và EDR; email lừa đảo (SPF, DKIM, DMARC); threat intelligence (IOC, TLP); ứng phó sự cố ở mức Tier 1 (NIST SP 800-61).
 - Tier 2: điều tra theo giả thuyết, pivot, dòng thời gian, phạm vi; Windows và Active Directory dưới góc nhìn phòng thủ; mã độc cơ bản (tĩnh, động, YARA, ransomware); pháp y triage; ngăn chặn, diệt trừ, khôi phục và playbook; kỹ thuật phát hiện (Sigma), săn mối đe dọa, SOAR; an ninh riêng của data center (BMC, OT, nhiều khách thuê, vật lý gặp số); chỉ số, báo cáo, nghĩa vụ thông báo; lộ trình, chứng chỉ, phòng lab.
-- Lộ trình `soc` trong app là khung năng lực tổng hợp, không phải đề cương của một chứng chỉ.
+- Hai lộ trình `soc1` (Tier 1) và `soc2` (Tier 2) trong app là khung năng lực tổng hợp, không phải đề cương của một chứng chỉ.
 
 ## Mô-đun 8 - Luyện tập và phỏng vấn
 - 8.1 **Chế độ "Chỉ tay"**: chọn thiết bị/phòng ngẫu nhiên → trả lời 30 giây
