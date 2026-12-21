@@ -68,6 +68,7 @@ export const MODULE4_A: Lesson[] = [
         ['Kiểm soát ra vào và camera', 'Access control, CCTV', 'Cửa, thẻ, báo động, hình ảnh', 'Hệ thống riêng, tích hợp qua API hoặc rơ-le'],
         ['Báo cháy và phát hiện sớm', 'Fire alarm, VESDA', 'Đầu báo khói, tủ trung tâm báo cháy, trạng thái chữa cháy', 'Tiếp điểm khô, giao thức riêng của hãng'],
       ] },
+      { t: 'figure', id: 'monitor-systems' },
       { t: 'h', text: 'Giao thức: máy nói chuyện với giám sát thế nào' },
       { t: 'ul', items: [
         'SNMP (Simple Network Management Protocol): hệ thống giám sát hỏi thiết bị theo chu kỳ (polling, UDP 161) hoặc thiết bị tự gửi thông báo (trap, UDP 162). Dùng cho mạng, UPS, PDU, nhiều thiết bị khác. Nên dùng SNMPv3 vì có xác thực và mã hóa.',
@@ -84,6 +85,7 @@ export const MODULE4_A: Lesson[] = [
         ['Sự cố (incident)', 'Mất hoặc suy giảm dịch vụ đã xảy ra hoặc sắp xảy ra', 'Mất một nguồn A kéo theo mất dự phòng; chiller dừng làm nhiệt độ tăng'],
       ] },
       { t: 'p', text: 'Một sự cố có thể sinh ra hàng chục cảnh báo cùng lúc (mất điện lưới kéo theo cảnh báo UPS, ATS, chiller, quạt, camera). Học cách tìm cảnh báo gốc, thường là cái xảy ra sớm nhất theo thời gian và nằm ở thượng nguồn của chuỗi.' },
+      { t: 'figure', id: 'event-alarm-incident' },
       { t: 'h', text: 'Đặt ngưỡng cảnh báo' },
       { t: 'table', head: ['Mức', 'Ý nghĩa', 'Ví dụ về nhiệt độ lối lạnh (minh họa)'], rows: [
         ['Thông tin', 'Ghi nhận, không cần làm gì', 'Nhiệt độ trong dải khuyến nghị'],
@@ -92,6 +94,7 @@ export const MODULE4_A: Lesson[] = [
         ['Khẩn cấp (emergency)', 'Nguy cơ mất dịch vụ hoặc nguy hiểm đến người', 'Vượt giới hạn cho phép hoặc nhiều dãy cùng vượt'],
       ] },
       { t: 'note', kind: 'verify', title: 'Con số cụ thể', text: 'Các số liệu ngưỡng nhiệt độ cụ thể lấy từ khuyến nghị ASHRAE (xem bài môi trường trong mô-đun Lạnh) và từ hợp đồng với khách. Ngưỡng báo động thật của từng cơ sở do kỹ sư vận hành đặt và phê duyệt, không phải NOC tự đổi.' },
+      { t: 'figure', id: 'alarm-levels' },
       { t: 'h', text: 'Mệt mỏi vì cảnh báo (alarm fatigue)' },
       { t: 'p', text: 'Khi màn hình đỏ cả ngày, người trực học cách bỏ qua màu đỏ. Đến lúc có cảnh báo thật, nó chìm trong đống rác. Đây là nguyên nhân thật của nhiều sự cố lớn trong mọi ngành vận hành, không riêng data center. Cách chống:' },
       { t: 'ul', items: [
@@ -149,6 +152,7 @@ export const MODULE4_A: Lesson[] = [
       ] },
       { t: 'note', kind: 'tip', title: 'Khôi phục trước, điều tra sau', text: 'Trong sự cố, mục tiêu đầu tiên là dịch vụ chạy lại (có thể bằng cách chuyển sang dự phòng, hoàn tác thay đổi). Nguyên nhân gốc là việc của quản lý vấn đề sau khi dịch vụ đã ổn. Người mới hay sa vào chẩn đoán trong khi khách đang mất dịch vụ.' },
       { t: 'h', text: 'Chúng liên hệ nhau thế nào' },
+      { t: 'figure', id: 'itil-flow' },
       { t: 'ol', items: [
         'Một cảnh báo (sự kiện) đến NOC. Phân loại: bình thường, cảnh báo hay sự cố.',
         'Nếu là sự cố: mở ticket, xử lý, khôi phục dịch vụ, đóng sự cố.',
@@ -230,6 +234,7 @@ export const MODULE4_A: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Escalation là chuyển sự việc lên người có đủ kiến thức hoặc quyền để xử lý. Người mới thường ngại gọi vì sợ làm phiền. Trong vận hành, gọi sai vài lần ít tốn kém hơn nhiều so với gọi muộn một lần.' },
       { t: 'h', text: 'Hai chiều chuyển bậc' },
+      { t: 'figure', id: 'escalation-two-way' },
       { t: 'table', head: ['Loại', 'Hướng', 'Ví dụ', 'Khi nào'], rows: [
         ['Theo chức năng (functional)', 'Ngang: sang đội có chuyên môn', 'Từ NOC sang kỹ sư điện hoặc đội mạng', 'Cần kiến thức hoặc quyền mà bậc hiện tại không có'],
         ['Theo thứ bậc (hierarchical)', 'Lên: sang cấp quản lý', 'Từ trưởng ca lên quản lý vận hành, giám đốc', 'Sự cố lớn, nguy cơ ảnh hưởng hợp đồng, quyết định cần thẩm quyền'],
@@ -252,6 +257,7 @@ export const MODULE4_A: Lesson[] = [
         ['Cháy, rò khí, nguy hiểm tính mạng', 'Số khẩn cấp theo quy trình sơ tán', 'Trưởng ca, lãnh đạo cơ sở'],
       ] },
       { t: 'h', text: 'Cách gọi điện báo sự cố' },
+      { t: 'figure', id: 'call-script' },
       { t: 'ol', items: [
         'Giới thiệu: tên, bộ phận, đang gọi vì sự cố gì.',
         'Hiện tượng trong một hai câu: cái gì hỏng, từ lúc nào, ở đâu.',

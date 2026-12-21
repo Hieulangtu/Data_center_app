@@ -21,6 +21,7 @@ export const MODULE3_B: Lesson[] = [
         'Gộp nhiều mạng logic trên cùng một đường vật lý qua trunk.',
       ] },
       { t: 'h', text: 'Cổng truy cập (access) và cổng trunk' },
+      { t: 'figure', id: 'vlan-trunk' },
       { t: 'table', head: ['Loại', 'Mang bao nhiêu VLAN', 'Nối với', 'Khung có thẻ VLAN?'], rows: [
         ['Access', 'Một VLAN', 'Máy chủ, PC, máy in, thiết bị đầu cuối', 'Không, switch thêm và bỏ thẻ'],
         ['Trunk', 'Nhiều VLAN', 'Switch khác, router, máy chủ ảo hóa', 'Có, thẻ 802.1Q 4 byte (trừ VLAN gốc)'],
@@ -61,6 +62,7 @@ export const MODULE3_B: Lesson[] = [
       { t: 'h', text: 'Vấn đề: vòng lặp lớp 2' },
       { t: 'p', text: 'Để có dự phòng, người ta nối thêm đường thứ hai giữa hai switch. Nhưng khung Ethernet không có TTL: một khung broadcast đi vòng quanh vô hạn, nhân lên ở mỗi switch, và trong vài giây ăn hết băng thông và CPU. Đó là bão broadcast (broadcast storm), làm cả mạng chết. Bảng MAC cũng dao động liên tục (MAC flapping).' },
       { t: 'h', text: 'STP: chặn bớt đường để không còn vòng' },
+      { t: 'figure', id: 'stp-triangle' },
       { t: 'p', text: 'Spanning Tree Protocol (STP, 802.1D) tự phát hiện vòng và chặn (blocking) một số cổng để mạng chỉ còn cấu trúc cây, đồng thời giữ các cổng bị chặn làm dự phòng; khi đường chính hỏng, cổng chặn được mở. Các switch trao đổi gói BPDU để thống nhất.' },
       { t: 'ol', items: [
         'Bầu chọn root bridge: switch có Bridge ID thấp nhất. Bridge ID = độ ưu tiên (mặc định 32768, cộng số VLAN) rồi đến địa chỉ MAC. Muốn chọn root chủ động thì hạ độ ưu tiên.',
@@ -113,6 +115,7 @@ export const MODULE3_B: Lesson[] = [
         'Nếu không khớp đường nào và không có đường mặc định, gói bị bỏ và trả về ICMP "destination unreachable".',
       ] },
       { t: 'h', text: 'Chọn giữa các nguồn đường: AD' },
+      { t: 'figure', id: 'ad-bars' },
       { t: 'p', text: 'Khi nhiều giao thức cùng biết một mạng, router chọn theo độ tin cậy gọi là khoảng cách quản trị (administrative distance, AD): số càng nhỏ càng tin. Metric chỉ so sánh trong cùng một giao thức.' },
       { t: 'table', head: ['Nguồn', 'AD'], rows: [
         ['Kết nối trực tiếp (connected)', '0'],
@@ -171,6 +174,7 @@ export const MODULE3_B: Lesson[] = [
     sources: SRC_NET,
     blocks: [
       { t: 'h', text: 'DHCP: cấp địa chỉ tự động' },
+      { t: 'figure', id: 'dhcp-dora' },
       { t: 'p', text: 'Máy khách mới nối mạng chưa có IP. Quá trình DORA: Discover (máy khách broadcast tìm máy chủ), Offer (máy chủ đề nghị), Request (máy khách chọn và yêu cầu), Acknowledge (máy chủ xác nhận). Máy chủ DHCP cấp địa chỉ, mặt nạ, cổng mặc định, DNS, thời hạn thuê (lease). Do là broadcast nên máy chủ DHCP phải ở cùng VLAN, hoặc router chuyển tiếp bằng DHCP relay (ip helper-address) đến máy chủ ở mạng khác.' },
       { t: 'code', text: 'ip dhcp excluded-address 10.10.10.1 10.10.10.10\nip dhcp pool OFFICE\n network 10.10.10.0 255.255.255.0\n default-router 10.10.10.1\n dns-server 10.0.0.53\n lease 1\n!\ninterface Vlan20\n ip helper-address 10.0.0.5     ! chuyển tiếp DHCP đến máy chủ ở mạng khác\n!\nshow ip dhcp binding\nshow ip dhcp pool', caption: 'Máy chủ DHCP trên router, loại trừ địa chỉ đã dùng cố định, và relay.' },
       { t: 'note', kind: 'colo', title: 'Trong data center', text: 'Máy chủ sản xuất thường đặt IP tĩnh hoặc dùng DHCP có đặt trước theo MAC. DHCP vẫn quan trọng cho mạng quản lý, cho phòng NOC, và khi boot mạng (PXE) để cài máy chủ. Máy chủ DHCP lạ (rogue DHCP) cấp sai địa chỉ là sự cố phổ biến; DHCP snooping chặn nó.' },
@@ -251,6 +255,7 @@ export const MODULE3_B: Lesson[] = [
         ['Tắt cổng không dùng, đặt vào VLAN trống', 'Cắm trái phép', 'Quy trình cơ bản'],
       ] },
       { t: 'h', text: 'AAA, RADIUS, TACACS+ và 802.1X' },
+      { t: 'figure', id: 'aaa-steps' },
       { t: 'ul', items: [
         'AAA: Authentication (xác thực: bạn là ai), Authorization (phân quyền: bạn làm được gì), Accounting (ghi lại bạn đã làm gì).',
         'RADIUS (UDP 1812, 1813): thường dùng cho xác thực người dùng truy cập mạng (Wi-Fi, VPN, 802.1X); chỉ mã hóa mật khẩu.',

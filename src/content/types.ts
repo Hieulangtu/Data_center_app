@@ -158,6 +158,7 @@ export type Block =
   | { t: 'table'; head: string[]; rows: string[][]; caption?: string }
   | { t: 'widget'; id: WidgetId }
   | { t: 'sim'; id: SimId }
+  | { t: 'figure'; id: string; caption?: string }
   | { t: 'photo'; id: string; caption?: string }
   | { t: 'photos'; ids: string[] }
   | { t: 'link'; label: string; to: string }

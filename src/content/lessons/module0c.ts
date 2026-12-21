@@ -29,6 +29,7 @@ export const MODULE0C: Lesson[] = [
         'Số U đánh từ dưới lên hoặc từ trên xuống tùy nơi; hãy hỏi quy ước của cơ sở bạn làm vì ghi nhầm hướng là lỗi thường gặp khi lắp thiết bị.',
       ] },
       { t: 'note', kind: 'verify', title: 'Kích thước và tải trọng', text: 'Chiều sâu và chiều rộng rack thay đổi theo hãng (ví dụ rộng 600 mm hoặc 800 mm, sâu 1000 đến 1200 mm). Tải trọng tĩnh và động của rack, và tải trọng sàn, phải tra theo thông số hãng và thiết kế tòa nhà.' },
+      { t: 'figure', id: 'rack-elevation' },
       { t: 'h', text: 'Bốn giới hạn của một rack' },
       { t: 'p', text: 'Một rack chỉ "đầy" khi chạm một trong bốn giới hạn sau. Rack còn U trống nhưng hết điện vẫn là rack đầy. Dùng công cụ dưới đây để thử.' },
       { t: 'table', head: ['Giới hạn', 'Đơn vị', 'Hết thì sao', 'Ai quản lý'], rows: [
@@ -38,6 +39,7 @@ export const MODULE0C: Lesson[] = [
         ['Tải trọng', 'kg', 'Nguy cơ hỏng rack hoặc sàn', 'Kỹ thuật tòa nhà'],
       ] },
       { t: 'widget', id: 'rackplan' },
+      { t: 'photo', id: 'rack-rear-nersc' },
       { t: 'h', text: 'Bố trí trong một rack' },
       { t: 'ul', items: [
         'Thiết bị nặng ở dưới để rack ổn định và dễ lắp (UPS rack, máy chủ lưu trữ).',
@@ -82,6 +84,7 @@ export const MODULE0C: Lesson[] = [
         ['Năm sản xuất', 'Biết tuổi thiết bị', 'Ắc quy và tụ có tuổi thọ giới hạn'],
         ['Môi chất lạnh (với máy lạnh)', 'Loại gas và lượng nạp', 'Quan trọng khi bảo trì'],
       ] },
+      { t: 'figure', id: 'label-anatomy' },
       { t: 'h', text: 'Mã IP: hai chữ số' },
       { t: 'table', head: ['Chữ số', 'Thứ nhất (chống vật rắn, bụi)', 'Thứ hai (chống nước)'], rows: [
         ['0', 'Không bảo vệ', 'Không bảo vệ'],
@@ -102,6 +105,7 @@ export const MODULE0C: Lesson[] = [
       ] },
       { t: 'note', kind: 'warn', title: 'Đừng tin màu', text: 'Cơ sở cũ có thể lẫn hai quy ước, hoặc có người đấu sai màu. Tin vào đo kiểm, thủ tục khóa-thẻ (LOTO) và sơ đồ đã cập nhật, không tin vào màu dây.' },
       { t: 'h', text: 'Màu cáp mạng theo chức năng' },
+      { t: 'photo', id: 'switch-patch' },
       { t: 'p', text: 'Nhiều cơ sở dùng màu cáp để phân biệt chức năng (mạng sản xuất, quản lý OOB, lưu trữ, nguồn A hoặc B của PDU). Không có chuẩn bắt buộc chung, quy ước do từng nơi đặt ra, nên điều quan trọng là học quy ước của nơi bạn làm và giữ đúng.' },
       { t: 'h', text: 'Đặt tên và nhãn vị trí' },
       { t: 'p', text: 'Một quy ước đặt tên tốt cho phép đọc vị trí từ cái tên. Ví dụ minh họa (không phải chuẩn bắt buộc):' },
@@ -127,6 +131,7 @@ export const MODULE0C: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Một data center sống hàng chục năm, nhưng thiết bị IT bên trong thay sau mỗi vài năm, còn hạ tầng điện lạnh thay chậm hơn nhiều. Sự lệch nhịp đó là lý do vận hành và nâng cấp quan trọng không kém xây dựng.' },
       { t: 'h', text: 'Các giai đoạn' },
+      { t: 'figure', id: 'lifecycle-flow' },
       { t: 'table', head: ['Giai đoạn', 'Việc chính', 'Điều quyết định ở đây khó sửa về sau'], rows: [
         ['1. Hoạch định', 'Nhu cầu, quy mô, mức độ sẵn sàng, ngân sách, chọn địa điểm', 'Địa điểm và mức Tier'],
         ['2. Thiết kế', 'Điện, lạnh, mạng, bố cục, an ninh, an toàn cháy', 'Kiến trúc dự phòng (N+1, 2N), đường đi của điện, nước, cáp'],
@@ -176,6 +181,7 @@ export const MODULE0C: Lesson[] = [
     sources: SRC_BASE,
     blocks: [
       { t: 'p', text: 'Thực tập sinh gây sự cố không phải vì thiếu kiến thức mà vì một hành động nhỏ ở sai chỗ: chạm vào nút, rút nhầm dây, đặt chai nước lên rack. Bài này là bộ quy tắc ngày đầu. Quy định cụ thể do nơi bạn làm đặt ra và luôn ưu tiên hơn bài này.' },
+      { t: 'figure', id: 'firstday-steps' },
       { t: 'h', text: 'Trước khi vào' },
       { t: 'ul', items: [
         'Được cấp thẻ ra vào và hiểu khu vực nào bạn được vào, khu vực nào chỉ vào khi có người đi kèm.',

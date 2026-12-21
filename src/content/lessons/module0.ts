@@ -19,7 +19,9 @@ export const MODULE0: Lesson[] = [
     sources: SRC_GENERIC,
     blocks: [
       { t: 'p', text: 'Data center (trung tâm dữ liệu) là tòa nhà hoặc khu vực trong tòa nhà dùng để đặt máy chủ, thiết bị lưu trữ và thiết bị mạng, cùng toàn bộ hạ tầng giữ cho chúng chạy: điện, làm mát, kết nối mạng và an ninh.' },
+      { t: 'photo', id: 'dc-cold-aisle' },
       { t: 'p', text: 'Một phòng máy nhỏ trong văn phòng cũng chứa máy chủ, nhưng nó thường mất điện khi cầu dao nhảy, nóng lên khi điều hòa hỏng và chỉ có một đường mạng. Data center tồn tại để giải quyết đúng những điểm yếu đó, bằng cách làm mọi thứ dư ra: nhiều nguồn điện, nhiều đường làm mát, nhiều đường mạng.' },
+      { t: 'figure', id: 'building-section' },
       { t: 'h', text: 'Đơn vị cần nhớ' },
       { t: 'ul', items: [
         'Rack (tủ rack): khung tiêu chuẩn rộng 19 inch để lắp thiết bị.',
@@ -45,6 +47,7 @@ export const MODULE0: Lesson[] = [
     sources: SRC_GENERIC,
     blocks: [
       { t: 'p', text: 'Cách phân loại hữu ích nhất cho người làm NOC không phải kích thước, mà là: ai sở hữu thiết bị IT và ai vận hành hạ tầng bên dưới.' },
+      { t: 'figure', id: 'dc-types' },
       { t: 'table', head: ['Loại', 'Ai sở hữu thiết bị IT', 'Ai vận hành hạ tầng', 'Ví dụ'], rows: [
         ['Doanh nghiệp (enterprise)', 'Chính tổ chức đó', 'Chính tổ chức đó', 'Data center riêng của một ngân hàng'],
         ['Colocation', 'Từng khách hàng', 'Nhà cung cấp colocation', 'Khách thuê rack, lồng (cage) hoặc phòng'],
@@ -58,6 +61,7 @@ export const MODULE0: Lesson[] = [
       { t: 'p', text: 'Một chủ duy nhất, nên ranh giới đơn giản hơn: NOC thường thấy được tới tận từng máy chủ và ứng dụng, và ưu tiên xử lý dựa nhiều vào mức quan trọng của ứng dụng đang chạy.' },
       { t: 'note', kind: 'colo', title: 'Vì sao bạn cần biết', text: 'Công ty bạn sẽ thực tập có thể là colocation, doanh nghiệp, hoặc lai. Với colocation, câu hỏi đầu tiên khi có sự cố thường là "khách nào bị ảnh hưởng và SLA nói gì". Với doanh nghiệp, là "ứng dụng nào ngừng và ai là chủ".' },
       { t: 'h', text: 'Hyperscale và edge' },
+      { t: 'photo', id: 'google-aerial' },
       { t: 'p', text: 'Hyperscale là data center rất lớn của các nhà cung cấp đám mây, thiết kế để mở rộng theo từng khối giống hệt nhau. Edge là cơ sở nhỏ đặt gần nơi dữ liệu được tạo ra hoặc tiêu thụ, để giảm độ trễ. Hai loại này hiếm khi là nơi người mới vào NOC đầu tiên làm việc nhưng thường được hỏi khái niệm.' },
       { t: 'answer30', text: 'Phân biệt theo ai sở hữu thiết bị IT và ai vận hành hạ tầng. Doanh nghiệp: cùng một chủ. Colocation: nhà cung cấp lo điện, lạnh, mạng; khách mang thiết bị riêng và có SLA. Hyperscale là cơ sở khổng lồ của nhà cung cấp cloud. Edge là cơ sở nhỏ gần người dùng. Với NOC, colocation đòi hỏi thông báo khách và bám SLA.' },
     ],
@@ -80,6 +84,7 @@ export const MODULE0: Lesson[] = [
       { t: 'h', text: 'Mạng: giữ cho dịch vụ đến được người dùng' },
       { t: 'p', text: 'Nối máy chủ với nhau và với bên ngoài. Chuỗi điển hình: nhà mạng, phòng MMR, switch spine, switch leaf, máy chủ.' },
       { t: 'link', label: 'Xem ba hệ thống chạy xuyên tòa nhà', to: '/toa-nha' },
+      { t: 'figure', id: 'pillars-lanes' },
       { t: 'h', text: 'Chúng phụ thuộc nhau' },
       { t: 'table', head: ['Nếu mất', 'Hệ quả'], rows: [
         ['Điện', 'Mọi thứ dừng: máy chủ, switch, và cả bơm lẫn quạt của hệ thống lạnh.'],
@@ -116,7 +121,9 @@ export const MODULE0: Lesson[] = [
         'Grey space (không gian xám): nơi đặt hạ tầng hỗ trợ, tức phòng điện, UPS, máy phát, chiller, NOC, kho.',
       ] },
       { t: 'link', label: 'Mở bản vẽ tòa nhà để đối chiếu', to: '/toa-nha' },
+      { t: 'figure', id: 'floor-plan' },
       { t: 'h', text: 'Từng phòng làm gì' },
+      { t: 'photo', id: 'battery-bank' },
       { t: 'table', head: ['Phòng', 'Việc của phòng'], rows: [
         ['Trạm biến áp, phòng tủ điện', 'Nhận điện lưới, đóng cắt, bảo vệ, chia nhánh.'],
         ['Phòng máy phát và bể dầu', 'Nguồn dự phòng dài hạn khi lưới mất.'],
@@ -138,6 +145,7 @@ export const MODULE0: Lesson[] = [
       { t: 'note', kind: 'warn', title: 'Đây là mô hình minh họa', text: 'Bản vẽ trong app là một sơ đồ giáo dục. Tòa nhà thật có thể đặt phòng khác đi. Hãy học nguyên tắc, rồi hỏi người dẫn khi đi tham quan thật.' },
       { t: 'h', text: 'An ninh theo lớp' },
       { t: 'p', text: 'An ninh vật lý đi từ ngoài vào trong: hàng rào, cổng, sảnh, hành lang, phòng máy, rồi từng rack. Mỗi lớp cần quyền riêng. Nguyên tắc này gọi là phòng thủ theo chiều sâu (defense in depth).' },
+      { t: 'figure', id: 'security-layers' },
       { t: 'answer30', text: 'Tòa nhà chia thành white space là phòng đặt thiết bị IT, và grey space là hạ tầng hỗ trợ. Điện đi từ lưới qua tủ hạ thế và UPS lên phòng máy. Nước lạnh làm trên mái rồi chảy xuống. Cáp mạng vào ở phòng MMR rồi lên phòng máy. Biết đường đi này giúp tìm ra tầng nào có lỗi khi sự cố.' },
     ],
   },
@@ -168,6 +176,7 @@ export const MODULE0: Lesson[] = [
       ] },
       { t: 'h', text: 'Bốn mức Tier (Uptime Institute)' },
       { t: 'p', text: 'Tier nói về cấu trúc hạ tầng của tòa nhà, không nói về phần mềm hay máy chủ bên trong.' },
+      { t: 'figure', id: 'tier-paths' },
       { t: 'table', head: ['Tier', 'Ý chính', 'Bảo trì không ngừng tải?', 'Chịu được một sự cố?'], rows: [
         ['I, Công suất cơ bản', 'Một đường điện, một đường lạnh, không dự phòng.', 'Không', 'Không'],
         ['II, Dự phòng thành phần', 'Có thiết bị dự phòng (ví dụ thêm UPS, chiller), nhưng vẫn một đường phân phối.', 'Không', 'Không'],
@@ -196,6 +205,7 @@ export const MODULE0: Lesson[] = [
         ['2N', 'Hai hệ thống độc lập, mỗi hệ đủ cho toàn tải', '2 hệ × 2 UPS = 4 UPS', 'Vẫn chạy, kể cả mất cả một hệ'],
         ['2N+1', 'Hai hệ thống độc lập, mỗi hệ lại có thêm một thiết bị dự phòng', '2 hệ × 3 UPS = 6 UPS', 'Vẫn chạy, và còn chịu thêm một lỗi trong hệ đang chạy'],
       ], caption: 'Số thiết bị chỉ để minh họa cho mô hình đơn giản.' },
+      { t: 'figure', id: 'redundancy-ladder' },
       { t: 'widget', id: 'redundancy' },
       { t: 'h', text: 'SPOF: điểm lỗi duy nhất' },
       { t: 'p', text: 'SPOF (single point of failure) là một thành phần mà nếu hỏng thì cả hệ thống ngừng. N+1 xóa SPOF ở cấp thiết bị (một UPS hỏng không sao), nhưng vẫn có thể còn SPOF ở cấp đường: nếu tất cả UPS đều đi qua cùng một tủ phân phối, tủ đó vẫn là SPOF.' },
@@ -220,6 +230,7 @@ export const MODULE0: Lesson[] = [
     blocks: [
       { t: 'p', text: 'PUE (Power Usage Effectiveness) = tổng điện của cả data center ÷ điện của thiết bị IT. Nó luôn lớn hơn hoặc bằng 1. Giá trị càng gần 1 thì phần điện lãng phí cho làm mát và hạ tầng càng ít.' },
       { t: 'widget', id: 'pue' },
+      { t: 'figure', id: 'pue-split' },
       { t: 'h', text: 'Cách đọc' },
       { t: 'ul', items: [
         'PUE 1,5 nghĩa là cứ 1 kW cho IT thì cần thêm 0,5 kW cho phần còn lại.',

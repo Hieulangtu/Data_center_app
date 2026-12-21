@@ -40,6 +40,7 @@ export const MODULE3_D: Lesson[] = [
         'Liên kết điểm-điểm (ví dụ cổng nối router với router) không cần DR. Có thể đặt loại mạng điểm-điểm trên giao diện Ethernet để bỏ bước bầu.',
       ] },
       { t: 'h', text: 'Trạng thái láng giềng' },
+      { t: 'figure', id: 'ospf-states' },
       { t: 'p', text: 'Thứ tự thường gặp: Down, Init, 2-Way, ExStart, Exchange, Loading, Full. Kẹt ở Init nghĩa là chỉ nghe được một chiều. Kẹt ở ExStart hoặc Exchange thường là lệch MTU. Trên đoạn quảng bá, các router không phải DR hoặc BDR dừng ở 2-Way với nhau là bình thường.' },
       { t: 'h', text: 'Chi phí và chọn đường' },
       { t: 'ul', items: [
@@ -92,6 +93,7 @@ export const MODULE3_D: Lesson[] = [
       { t: 'h', text: 'Thước đo' },
       { t: 'p', text: 'Mặc định thước đo dựa trên băng thông thấp nhất dọc đường và tổng độ trễ. Với giá trị K mặc định (K1 và K3 bằng 1, còn lại 0), thước đo bằng 256 nhân với tổng của (10 mũ 7 chia băng thông thấp nhất tính bằng kb/s) và (tổng độ trễ tính theo chục micro giây). Hai router phải dùng cùng giá trị K mới lên láng giềng.' },
       { t: 'h', text: 'Thuật ngữ DUAL' },
+      { t: 'figure', id: 'dual-terms' },
       { t: 'table', head: ['Thuật ngữ', 'Ý nghĩa'], rows: [
         ['Feasible Distance (FD)', 'Thước đo tốt nhất từ router này đến đích'],
         ['Reported Distance (RD)', 'Thước đo mà láng giềng báo cho router này (khoảng cách từ láng giềng đến đích)'],
@@ -134,6 +136,7 @@ export const MODULE3_D: Lesson[] = [
         'Địa chỉ MAC tương ứng bắt đầu bằng 01:00:5E, hai mươi ba bit thấp lấy từ địa chỉ IP. Nhiều nhóm IP có thể trùng một MAC.',
       ] },
       { t: 'h', text: 'IGMP và IGMP snooping' },
+      { t: 'figure', id: 'multicast-flow' },
       { t: 'ul', items: [
         'IGMP là giao thức máy chủ báo cho router rằng nó muốn tham gia hay rời một nhóm. Router hỏi định kỳ để biết nhóm còn người nhận.',
         'Phiên bản 2 có thông điệp rời nhóm. Phiên bản 3 cho phép chọn nguồn (dùng cho SSM).',
@@ -181,6 +184,7 @@ export const MODULE3_D: Lesson[] = [
       { t: 'p', text: 'Thoại IP nhạy với trễ, jitter và mất gói; ngưỡng thường cho là trễ một chiều dưới khoảng 150 ms, jitter dưới khoảng 30 ms, mất gói dưới khoảng 1 phần trăm.' },
       { t: 'note', kind: 'verify', title: 'Ngưỡng tham khảo', text: 'Các ngưỡng trên là hướng dẫn thông dụng của Cisco cho thoại. Con số thật theo chính sách của tổ chức.' },
       { t: 'h', text: 'Mô hình DiffServ' },
+      { t: 'figure', id: 'qos-pipeline' },
       { t: 'p', text: 'Phổ biến nhất là DiffServ: gói được phân loại và đánh dấu một lần ở biên mạng, rồi các router phía sau xử lý theo nhãn, không giữ trạng thái từng luồng.' },
       { t: 'h', text: 'Đánh dấu' },
       { t: 'table', head: ['Nhãn', 'Nằm ở đâu', 'Kích thước', 'Ghi chú'], rows: [
@@ -251,6 +255,7 @@ export const MODULE3_D: Lesson[] = [
         'Site-to-site nối hai mạng cố định; remote access nối từng người dùng vào mạng.',
       ] },
       { t: 'h', text: 'Cách kết hợp' },
+      { t: 'figure', id: 'gre-ipsec-stack' },
       { t: 'table', head: ['Mô hình', 'Ý chính', 'Ghi chú'], rows: [
         ['IPsec thuần (crypto map)', 'Ghép chính sách theo ACL lưu lượng cần mã hóa', 'Không chạy được định tuyến động qua đường hầm'],
         ['GRE over IPsec', 'GRE mang định tuyến, IPsec mã hóa GRE', 'Tiêu đề thêm lớn'],
@@ -323,6 +328,7 @@ export const MODULE3_D: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Bài m3-ops dạy cách xử lý sự cố. Bài này dạy các công cụ để thấy mạng đang làm gì, trước khi sự cố xảy ra. Mỗi công cụ trả lời một câu hỏi khác nhau.' },
       { t: 'h', text: 'Syslog' },
+      { t: 'figure', id: 'syslog-levels' },
       { t: 'table', head: ['Mức', 'Tên', 'Ý nghĩa'], rows: [
         ['0', 'Emergency', 'Hệ thống không dùng được'],
         ['1', 'Alert', 'Cần hành động ngay'],
@@ -375,6 +381,7 @@ export const MODULE3_D: Lesson[] = [
     sources: SRC_NET,
     blocks: [
       { t: 'p', text: 'Bài m3-auto nói về khái niệm: SDN, REST, NETCONF, Ansible, Terraform. Bài này đi vào công cụ bạn sẽ gõ: Python, Git và mẫu cấu hình. Không cần là lập trình viên; viết được vài chục dòng đọc và đẩy cấu hình là đủ làm việc ở mức NOC và ôn ENCOR.' },
+      { t: 'figure', id: 'automation-flow' },
       { t: 'h', text: 'Python đủ dùng' },
       { t: 'code', caption: 'Kiểu dữ liệu và vòng lặp', text: 'devices = ["sw1", "sw2", "rtr1"]\nvlan = {"id": 100, "name": "WEB"}\n\nfor d in devices:\n    print(f"Kiem tra {d}")\n\ndef is_valid_vlan(n):\n    return 1 <= n <= 4094\n\nprint(is_valid_vlan(vlan["id"]))' },
       { t: 'ul', items: [
@@ -431,6 +438,7 @@ export const MODULE3_D: Lesson[] = [
       { t: 'h', text: 'ACI là gì' },
       { t: 'p', text: 'ACI (Application Centric Infrastructure) là cách Cisco vận hành fabric spine-leaf trên switch Nexus 9000 ở chế độ ACI: cả fabric được cấu hình tập trung từ bộ điều khiển APIC (thường cụm ba máy), không cấu hình từng switch. APIC mô tả chính sách; switch tự thực hiện. Bên dưới vẫn là VXLAN, nhưng người vận hành làm việc với đối tượng chính sách, không phải với VTEP hay VNI.' },
       { t: 'h', text: 'Mô hình đối tượng' },
+      { t: 'figure', id: 'aci-epg' },
       { t: 'table', head: ['Đối tượng', 'Là gì', 'Tương tự trong mạng truyền thống'], rows: [
         ['Tenant', 'Ranh giới quản trị: một khách hàng hoặc đơn vị', 'Một tổ chức riêng'],
         ['VRF', 'Không gian địa chỉ và bảng định tuyến riêng', 'VRF'],
@@ -477,6 +485,7 @@ export const MODULE3_D: Lesson[] = [
         'Quản lý bằng UCS Manager (nhúng trong FI) hoặc Intersight (dịch vụ đám mây, quản lý nhiều miền).',
       ] },
       { t: 'h', text: 'Máy chủ không trạng thái' },
+      { t: 'figure', id: 'ucs-stateless' },
       { t: 'p', text: 'Danh tính của máy chủ (địa chỉ MAC, WWPN, UUID, cấu hình BIOS, thứ tự khởi động, thẻ mạng ảo) không gắn vào phần cứng mà nằm trong một hồ sơ dịch vụ (service profile). Gắn hồ sơ vào bất kỳ blade nào thì blade đó trở thành "máy chủ" ấy. Blade hỏng thì gắn hồ sơ sang blade dự phòng, máy chủ trở lại với cùng danh tính.' },
       { t: 'ul', items: [
         'Mẫu hồ sơ (template) cho phép tạo nhiều máy chủ đồng nhất.',
@@ -513,6 +522,7 @@ export const MODULE3_D: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Máy chủ cần đĩa ở xa với độ tin cậy và độ trễ rất thấp, nên có hẳn mạng riêng cho lưu trữ. Bài m5-storage nói về loại đĩa và RAID; bài này nói về mạng nối máy chủ với kho lưu trữ, phần DCCOR hỏi.' },
       { t: 'h', text: 'Ba kiểu lưu trữ' },
+      { t: 'figure', id: 'storage-types' },
       { t: 'table', head: ['Kiểu', 'Cách truy cập', 'Ví dụ'], rows: [
         ['DAS (gắn trực tiếp)', 'Đĩa trong hoặc cắm thẳng vào máy chủ', 'Đĩa trong máy'],
         ['SAN', 'Truy cập theo khối (block) qua mạng riêng, máy chủ thấy như ổ đĩa cục bộ', 'Fibre Channel, iSCSI, NVMe-oF'],

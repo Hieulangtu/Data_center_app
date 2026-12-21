@@ -28,6 +28,7 @@ export const MODULE1E_B: Lesson[] = [
         ['Biến tần (VFD)', 'Gần dòng định mức hoặc thấp hơn', 'Điều khiển cả tần số và điện áp; khởi động êm nhất; còn điều chỉnh tốc độ khi chạy'],
       ] },
       { t: 'h', text: 'Biến tần hoạt động thế nào' },
+      { t: 'figure', id: 'vfd-blocks' },
       { t: 'ol', items: [
         'Bộ chỉnh lưu đổi điện xoay chiều lưới thành một chiều.',
         'Bộ tụ nối một chiều (DC link) làm phẳng điện áp.',
@@ -35,6 +36,7 @@ export const MODULE1E_B: Lesson[] = [
         'Giữ tỷ số điện áp trên tần số gần hằng (V/f) để từ thông động cơ ổn định khi đổi tốc độ.',
       ] },
       { t: 'h', text: 'Vì sao biến tần tiết kiệm điện với bơm và quạt' },
+      { t: 'figure', id: 'vfd-cube' },
       { t: 'p', text: 'Với bơm ly tâm và quạt, các luật tỷ lệ cho: lưu lượng Q tỷ lệ với tốc độ N, cột áp H tỷ lệ với N², công suất P tỷ lệ với N³. Giảm tốc độ xuống 80% thì lưu lượng còn 80% nhưng công suất chỉ còn khoảng 51%. Giảm xuống 50% thì công suất chỉ còn khoảng 12,5%. So với điều chỉnh bằng van tiết lưu (bơm chạy hết tốc độ rồi chặn bớt), biến tần tiết kiệm rất lớn. Đó là lý do hầu hết bơm nước lạnh và quạt CRAH hiện đại có biến tần.' },
       { t: 'table', head: ['Tốc độ', 'Lưu lượng', 'Cột áp', 'Công suất'], rows: [
         ['100%', '100%', '100%', '100%'],
@@ -318,6 +320,7 @@ export const MODULE1E_B: Lesson[] = [
       ] },
       { t: 'note', kind: 'verify', title: 'Số hiệu và phiên bản', text: 'Số hiệu tiêu chuẩn, năm ban hành và tiêu chuẩn Việt Nam tương ứng có thể đã đổi hoặc được thay thế. Đây là danh mục để biết nên tra gì, không phải trích dẫn. Hãy mua hoặc tra bản hiện hành qua công ty khi cần.' },
       { t: 'h', text: 'Đọc bản vẽ một sợi (single-line diagram, SLD)' },
+      { t: 'figure', id: 'sld-example' },
       { t: 'p', text: 'Bản vẽ một sợi vẽ mạch ba pha thành một đường duy nhất để thấy cấu trúc: nguồn, máy biến áp, máy cắt, thanh cái, ATS, UPS, PDU. Biết đọc SLD là kỹ năng cơ bản nhất của kỹ sư điện và của NOC giỏi.' },
       { t: 'ol', items: [
         'Bắt đầu từ nguồn (lưới và máy phát) rồi đi xuống tải.',

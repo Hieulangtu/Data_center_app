@@ -21,6 +21,7 @@ export const MODULE5: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Máy chủ là lý do tồn tại của cả data center: mọi thứ bạn học ở Điện, Lạnh, Mạng đều để một chiếc hộp kim loại này chạy liên tục. Bạn không cần là kỹ sư hệ thống, nhưng NOC phải đọc được đèn báo, hiểu máy chủ lấy điện, thải nhiệt và nối mạng như thế nào.' },
       { t: 'h', text: 'Các dạng máy chủ' },
+      { t: 'photo', id: 'blade-chassis' },
       { t: 'table', head: ['Dạng', 'Đặc điểm', 'Dùng ở đâu'], rows: [
         ['Rack (1U, 2U, 4U)', 'Gắn vào rack 19 inch; U (rack unit) cao 44,45 mm', 'Phổ biến nhất trong data center'],
         ['Blade', 'Nhiều khay mỏng cắm chung một khung (chassis) dùng chung nguồn, quạt, mạng', 'Mật độ cao, quản lý tập trung; khung hỏng ảnh hưởng nhiều khay'],
@@ -87,6 +88,7 @@ export const MODULE5: Lesson[] = [
         'Gửi cảnh báo qua SNMP trap hoặc email về hệ thống giám sát.',
       ] },
       { t: 'h', text: 'Mạng quản lý (out-of-band)' },
+      { t: 'figure', id: 'bmc-oob' },
       { t: 'p', text: 'Cổng BMC thường là một cổng RJ45 riêng, nối vào một switch quản lý riêng, tách hẳn mạng dữ liệu. Đó là mạng ngoài băng (OOB) bạn đã gặp ở mô-đun Mạng. Lý do: nếu mạng dữ liệu hỏng, bạn vẫn vào được máy để sửa. Và vì BMC có quyền cực lớn (bật tắt máy, cài lại hệ điều hành), mạng này phải được bảo vệ chặt.' },
       { t: 'note', kind: 'warn', title: 'Bảo mật BMC', text: 'Không để BMC ra Internet. Đổi mật khẩu mặc định ngay khi lắp, tắt dịch vụ không dùng, đặt mạng quản lý sau firewall, cập nhật firmware. BMC bị chiếm quyền cho phép kẻ tấn công kiểm soát máy ở tầng dưới hệ điều hành, nơi phần mềm bảo mật thông thường không thấy.' },
       { t: 'note', kind: 'colo', title: 'Trong colocation', text: 'BMC của máy chủ khách do khách quản lý. Nhà cung cấp chỉ cấp cổng mạng quản lý hoặc dịch vụ smart hands. Nếu khách nhờ khởi động lại máy bằng nút nguồn vật lý, cần có yêu cầu rõ ràng.' },
@@ -159,6 +161,7 @@ export const MODULE5: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Sao lưu không phải việc của NOC, nhưng sự cố sao lưu và khôi phục là việc NOC thường gặp, và câu hỏi "có sao lưu không, khôi phục mất bao lâu" luôn được hỏi sau mọi sự cố nặng. Một bản sao lưu chưa từng thử khôi phục thì chưa thể coi là bản sao lưu.' },
       { t: 'h', text: 'Quy tắc 3-2-1' },
+      { t: 'figure', id: 'backup-321' },
       { t: 'ul', items: [
         '3 bản dữ liệu: bản gốc cộng hai bản sao.',
         '2 loại phương tiện khác nhau (ví dụ đĩa và băng, hoặc đĩa và đám mây).',
@@ -166,6 +169,7 @@ export const MODULE5: Lesson[] = [
         'Biến thể hiện đại: 3-2-1-1-0, thêm một bản không thể sửa (immutable) hoặc ngoại tuyến, và 0 lỗi khi kiểm tra khôi phục.',
       ] },
       { t: 'h', text: 'Các loại sao lưu' },
+      { t: 'photo', id: 'tape-library' },
       { t: 'table', head: ['Loại', 'Sao lưu gì', 'Ưu', 'Nhược'], rows: [
         ['Toàn bộ (full)', 'Toàn bộ dữ liệu', 'Khôi phục đơn giản nhất', 'Chậm, tốn chỗ'],
         ['Tăng dần (incremental)', 'Chỉ phần thay đổi từ lần sao lưu gần nhất', 'Nhanh, nhỏ', 'Khôi phục phải ghép nhiều bản'],
@@ -175,6 +179,7 @@ export const MODULE5: Lesson[] = [
       ] },
       { t: 'note', kind: 'warn', title: 'Nhân bản không phải sao lưu', text: 'Nếu ai đó xóa nhầm bảng dữ liệu hoặc mã độc mã hóa tệp, nhân bản đồng bộ sẽ chép luôn thay đổi đó sang nơi dự phòng. Sao lưu có nhiều phiên bản theo thời gian mới cho phép quay về trước thời điểm sự cố.' },
       { t: 'h', text: 'RPO và RTO trong sao lưu' },
+      { t: 'figure', id: 'rpo-rto' },
       { t: 'table', head: ['Mục tiêu', 'Nghĩa', 'Ảnh hưởng đến thiết kế'], rows: [
         ['RPO 24 giờ', 'Chấp nhận mất tối đa một ngày dữ liệu', 'Sao lưu hằng đêm đủ'],
         ['RPO 15 phút', 'Chỉ chấp nhận mất 15 phút', 'Sao lưu nhật ký liên tục hoặc nhân bản gần thời gian thực'],
@@ -209,6 +214,7 @@ export const MODULE5: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Ngày nay phần lớn máy chủ thật chạy không phải một ứng dụng mà nhiều máy ảo hoặc container. Điều này thay đổi cách nghĩ về sự cố: một máy chủ vật lý hỏng có thể kéo theo hàng chục dịch vụ, và những dịch vụ này có thể tự chuyển sang máy khác nếu hạ tầng đủ tốt.' },
       { t: 'h', text: 'Ảo hóa máy chủ' },
+      { t: 'figure', id: 'virt-layers' },
       { t: 'p', text: 'Hypervisor là phần mềm chia một máy chủ vật lý thành nhiều máy ảo (VM), mỗi máy ảo có hệ điều hành riêng và tưởng mình là máy thật. Loại 1 (bare metal) chạy thẳng trên phần cứng: VMware ESXi, Microsoft Hyper-V, KVM (trong Linux), Xen. Loại 2 chạy như ứng dụng trên một hệ điều hành (VirtualBox, VMware Workstation), thường dùng để thử nghiệm và học.' },
       { t: 'table', head: ['Khái niệm', 'Nghĩa', 'Ví dụ'], rows: [
         ['Host', 'Máy chủ vật lý chạy hypervisor', 'ESXi host 03'],
@@ -273,6 +279,7 @@ export const MODULE5: Lesson[] = [
       { t: 'h', text: 'Nhật ký và tập trung hóa' },
       { t: 'p', text: 'Máy chủ ghi nhật ký cục bộ nhưng khi máy hỏng thì nhật ký mất theo. Vì vậy nhật ký được gửi về máy chủ tập trung (syslog, ELK, Splunk, Graylog). NOC dùng chúng để dựng dòng thời gian cho RCA. SOC dùng chúng (qua SIEM) để tìm hành vi đáng ngờ. Đồng bộ thời gian bằng NTP là điều kiện để dòng thời gian từ nhiều máy khớp nhau.' },
       { t: 'h', text: 'Vá lỗi và cập nhật' },
+      { t: 'figure', id: 'patch-cycle' },
       { t: 'ol', items: [
         'Thông báo lỗ hổng, đánh giá mức nghiêm trọng (điểm CVSS) và ảnh hưởng.',
         'Thử trên môi trường kiểm thử.',

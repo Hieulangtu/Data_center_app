@@ -22,4 +22,5 @@ export type * from './types.ts';
 export { PATHS } from './paths.ts';
 export type { LearningPath, Domain } from './paths.ts';
 export { PHOTOS } from './photos.ts';
+export { FIGURES } from './figures.ts';
 export type { Photo } from './photos.ts';

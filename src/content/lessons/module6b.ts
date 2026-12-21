@@ -299,6 +299,7 @@ export const MODULE6B: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Chiếu sáng là hệ thống ít được nhắc tới nhất trong data center, cho đến lúc cần thoát khỏi tòa nhà trong khói hoặc khi camera không nhìn thấy gì. Đèn hỏng ở lối thoát là lỗi an toàn, không phải lỗi bóng đèn.' },
       { t: 'h', text: 'Ba việc mà ánh sáng phải làm' },
+      { t: 'figure', id: 'lighting-three' },
       { t: 'table', head: ['Loại', 'Để làm gì', 'Nguồn điện'], rows: [
         ['Chiếu sáng làm việc', 'Đủ sáng để người đọc nhãn, đấu cáp, thao tác an toàn', 'Từ nguồn có máy phát dự phòng; thường không cấp từ UPS của tải IT để khỏi chiếm công suất UPS'],
         ['Chiếu sáng thoát hiểm', 'Giúp mọi người thấy đường ra khi mất nguồn chính', 'Ắc quy riêng (đèn tự thân hoặc bộ nguồn trung tâm), không dựa vào UPS của IT'],

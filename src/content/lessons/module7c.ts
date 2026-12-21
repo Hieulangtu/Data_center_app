@@ -42,6 +42,7 @@ export const MODULE7_C: Lesson[] = [
         'Nếu nhu cầu vượt năng lực, nói rõ khoảng cách và phương án (nâng cấp, tính phí khác, hạ kỳ vọng) trước khi ký.',
       ] },
       { t: 'h', text: 'SLA, OLA và hợp đồng nhà cung cấp phải khớp nhau' },
+      { t: 'figure', id: 'sla-ola-uc' },
       { t: 'table', head: ['Loại', 'Giữa ai với ai', 'Ví dụ'], rows: [
         ['SLA (Service Level Agreement)', 'Cơ sở và khách hàng', 'Phản hồi sự cố P1 trong 15 phút, khắc phục tạm trong 4 giờ'],
         ['OLA (Operational Level Agreement)', 'Hai đội trong cùng tổ chức', 'Đội điện nhận việc NOC chuyển trong 10 phút'],
@@ -58,6 +59,7 @@ export const MODULE7_C: Lesson[] = [
         'Quy trình sửa đổi SLA.',
       ] },
       { t: 'h', text: 'Phút gián đoạn cho phép' },
+      { t: 'figure', id: 'downtime-minutes' },
       { t: 'p', text: 'Độ sẵn sàng chuyển thành thời gian dừng tối đa trong tháng 30 ngày (43.200 phút) bằng phép tính: phút cho phép = 43.200 x (1 - độ sẵn sàng).' },
       { t: 'table', head: ['Độ sẵn sàng cam kết', 'Phút dừng tối đa mỗi tháng 30 ngày'], rows: [
         ['99,9%', '43,2 phút'],
@@ -159,6 +161,7 @@ export const MODULE7_C: Lesson[] = [
         ['Trượt, vấp, rơi', 'Sàn nâng mở tấm, cáp trên sàn', 'Rào chắn, đậy lại tấm sàn ngay, dọn dây'],
       ] },
       { t: 'h', text: 'Đánh giá rủi ro công việc' },
+      { t: 'figure', id: 'control-hierarchy' },
       { t: 'ol', items: [
         'Nhận diện mối nguy của công việc cụ thể (không chỉ mối nguy chung).',
         'Xác định ai có thể bị hại: người làm, người đi ngang, khách, nhà thầu khác.',
@@ -186,6 +189,7 @@ export const MODULE7_C: Lesson[] = [
         'Kế hoạch khẩn cấp và người liên hệ.',
       ] },
       { t: 'h', text: 'Giấy phép làm việc (permit to work)' },
+      { t: 'figure', id: 'ptw-flow' },
       { t: 'p', text: 'Giấy phép là tài liệu chính thức cho phép một công việc nguy hiểm bắt đầu, sau khi mọi biện pháp kiểm soát đã được kiểm tra. Thường dùng cho việc điện, làm việc trên cao, nóng (hàn, cắt), không gian hạn chế, mái nhà, thay đổi hệ thống chữa cháy.' },
       { t: 'ol', items: [
         'Người xin mô tả công việc, địa điểm, thời gian, mối nguy, biện pháp.',
@@ -238,6 +242,7 @@ export const MODULE7_C: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Bài về ra vào của NOC dạy bạn thực hiện thủ tục. Bài này nhìn từ góc người quản lý: làm sao bảo đảm thủ tục không bị bỏ qua và quyền ra vào không phình ra theo thời gian. Miền Managing Physical Security của CDFOM hỏi đúng điều này.' },
       { t: 'h', text: 'Vòng đời quyền ra vào: vào, chuyển, nghỉ' },
+      { t: 'figure', id: 'access-lifecycle' },
       { t: 'table', head: ['Sự kiện', 'Việc phải làm', 'Lỗi thường gặp'], rows: [
         ['Người mới / nhà thầu mới', 'Yêu cầu có phê duyệt, kiểm tra nhận dạng, cấp thẻ đúng khu vực và đúng thời hạn', 'Cấp quyền "mọi khu vực" cho tiện'],
         ['Chuyển bộ phận', 'Thu hồi quyền cũ, cấp quyền mới', 'Quyền cũ còn nguyên, quyền chồng quyền'],
@@ -363,6 +368,7 @@ export const MODULE7_C: Lesson[] = [
         'Cả hai đều có thể được tổ chức độc lập chứng nhận. Có chứng nhận giúp thuyết phục khách hàng lớn, nhưng điều quan trọng hơn là đội thật sự vận hành theo.',
       ] },
       { t: 'h', text: 'Chỉ số cần biết' },
+      { t: 'figure', id: 'env-metrics' },
       { t: 'table', head: ['Chỉ số', 'Ý nghĩa', 'Đơn vị'], rows: [
         ['PUE', 'Tổng điện cơ sở chia cho điện thiết bị IT', 'Không đơn vị, càng gần 1 càng tốt'],
         ['WUE', 'Nước dùng chia cho điện IT', 'Lít trên kWh'],
@@ -414,6 +420,7 @@ export const MODULE7_C: Lesson[] = [
         ['Tuân thủ (Compliance)', 'Quy định nào bắt buộc và ta chứng minh đã làm chưa?', 'Chứng nhận phòng cháy, hợp đồng bảo trì, nhật ký ra vào'],
       ] },
       { t: 'h', text: 'Bậc tài liệu: từ chính sách đến hướng dẫn công việc' },
+      { t: 'figure', id: 'doc-hierarchy' },
       { t: 'table', head: ['Bậc', 'Nội dung', 'Ví dụ', 'Ai duyệt'], rows: [
         ['Chính sách (policy)', 'Nguyên tắc và cam kết, ngắn gọn', 'Chính sách kiểm soát ra vào', 'Lãnh đạo cao nhất'],
         ['Tiêu chuẩn (standard)', 'Yêu cầu bắt buộc cụ thể', 'Thẻ phải khóa trong vòng một giờ khi báo mất', 'Quản lý cấp cao'],
@@ -432,6 +439,7 @@ export const MODULE7_C: Lesson[] = [
       ] },
       { t: 'note', kind: 'verify', title: 'Chu kỳ là ví dụ', text: 'Tần suất trong bảng là ví dụ minh họa. Chu kỳ thật phụ thuộc quy định địa phương, hợp đồng, hãng và chính sách công ty.' },
       { t: 'h', text: 'Mô hình ba tuyến' },
+      { t: 'figure', id: 'three-lines' },
       { t: 'ul', items: [
         'Tuyến một: các đội vận hành tự quản lý rủi ro và tuân thủ trong công việc hằng ngày (NOC, kỹ thuật, an ninh).',
         'Tuyến hai: bộ phận rủi ro, tuân thủ, an toàn đặt chuẩn, hướng dẫn và giám sát.',

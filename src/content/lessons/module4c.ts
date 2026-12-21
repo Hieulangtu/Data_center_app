@@ -63,6 +63,7 @@ export const MODULE4_C: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Người đi vào phòng máy vừa là khách hàng vừa là rủi ro lớn nhất. Phần lớn sự cố do con người không đến từ kẻ xấu mà từ người tốt làm sai: rút nhầm dây, mở nhầm cửa, để quên dụng cụ. An ninh vật lý vừa chống xâm nhập vừa kiểm soát người được phép.' },
       { t: 'h', text: 'Nhiều lớp từ ngoài vào trong' },
+      { t: 'figure', id: 'defense-rings' },
       { t: 'table', head: ['Lớp', 'Biện pháp thường gặp', 'Mục đích'], rows: [
         ['1. Ranh giới và khu đất', 'Hàng rào, cổng, chốt bảo vệ, camera, chiếu sáng, không biển hiệu lộ liễu', 'Ngăn tiếp cận, phát hiện sớm'],
         ['2. Tòa nhà', 'Cửa chính, sảnh, lễ tân, đăng ký khách, thẻ ra vào', 'Xác định ai vào'],
@@ -72,7 +73,9 @@ export const MODULE4_C: Lesson[] = [
         ['6. Tủ rack và thiết bị', 'Khóa tủ, cổng USB khóa, niêm phong', 'Bảo vệ từng thiết bị'],
       ] },
       { t: 'note', kind: 'tip', title: 'Cửa hai lớp (mantrap)', text: 'Một khoang giữa hai cánh cửa: cánh sau chỉ mở khi cánh trước đã đóng. Ngăn một người đi theo sau người khác (tailgating) mà không quẹt thẻ. Cân nặng hoặc cảm biến có thể kiểm tra số người.' },
+      { t: 'photos', ids: ['card-reader', 'dome-camera'] },
       { t: 'h', text: 'Quy trình cho khách và nhà thầu' },
+      { t: 'figure', id: 'visitor-flow' },
       { t: 'ol', items: [
         'Yêu cầu trước: tên, công ty, thời gian, lý do, thiết bị. Chỉ người nằm trong danh sách được phê duyệt của khách mới được vào cho khách đó.',
         'Tại sảnh: xuất trình giấy tờ, đối chiếu, nhận thẻ khách có ghi giờ.',
@@ -130,6 +133,7 @@ export const MODULE4_C: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Cháy ở phòng máy ít xảy ra nhưng hậu quả nặng nề. Nước làm hỏng thiết bị điện tử, khói làm hỏng ổ đĩa và bo mạch dù lửa chưa tới, còn thiết bị dừng cũng đồng nghĩa dịch vụ mất. Vì vậy mục tiêu của phòng cháy phòng máy là phát hiện cực sớm, dập nhanh mà không làm hỏng thiết bị, và luôn đặt an toàn người lên trước.' },
       { t: 'h', text: 'Ba bước: ngăn, phát hiện, dập' },
+      { t: 'figure', id: 'fire-three-steps' },
       { t: 'ul', items: [
         'Ngăn: giảm tải cháy (không để bìa các tông, vật liệu dễ cháy), cáp LSZH, ngăn cháy bằng tường và vách chịu lửa, thi công kín đường xuyên tường, bảo trì tốt (mối nối lỏng và ắc quy là nguồn cháy hay gặp).',
         'Phát hiện: khói là dấu hiệu đầu tiên, nhưng đầu báo khói thông thường có thể quá chậm cho phòng máy luồng khí mạnh.',
@@ -143,6 +147,7 @@ export const MODULE4_C: Lesson[] = [
         ['Phát hiện rò gas, ắc quy (khí hydro, khí Li-ion)', 'Cảm biến khí chuyên dụng', 'Phát hiện nguy cơ ở phòng ắc quy', 'Cần theo chuẩn nơi lắp'],
       ] },
       { t: 'p', text: 'Phòng máy thường dùng phát hiện hai vùng (cross-zone hay double-knock): chỉ khi hai đầu báo ở hai vùng khác nhau cùng báo thì hệ thống mới xả. Điều này giảm xả nhầm, vì một lần xả khí rất tốn kém và có thể nguy hiểm.' },
+      { t: 'photo', id: 'smoke-beam' },
       { t: 'h', text: 'Các hệ thống chữa cháy' },
       { t: 'table', head: ['Hệ thống', 'Nguyên lý', 'Ưu điểm', 'Hạn chế'], rows: [
         ['Khí sạch hóa học (ví dụ HFC-227ea, FK-5-1-12 như Novec 1230)', 'Hấp thụ nhiệt và cắt phản ứng cháy, nồng độ thiết kế thấp', 'Dập nhanh, không để lại cặn, an toàn cho thiết bị và cho người ở nồng độ thiết kế', 'Phải xả kín trong phòng đủ kín; có quy định về môi trường (các chất HFC đang bị hạn chế dần)'],
@@ -152,7 +157,9 @@ export const MODULE4_C: Lesson[] = [
         ['Bình chữa cháy xách tay', 'CO2 hoặc bột khí sạch cho thiết bị điện', 'Dập đám nhỏ ban đầu', 'Chỉ người được huấn luyện dùng, ưu tiên an toàn bản thân'],
       ] },
       { t: 'note', kind: 'verify', title: 'Cần đối chiếu', text: 'Halon 1301 từng là chất chuẩn nhưng đã bị loại bỏ theo Nghị định thư Montreal vì phá hủy tầng ozone. Việc dùng loại khí nào, nồng độ, thời gian xả (thường vài chục giây đến vài giây tùy loại), thời gian trễ trước xả, đều do thiết kế và quy chuẩn PCCC hiện hành quy định. Không nhớ số liệu cụ thể để đọc cho phỏng vấn; chỉ nắm nguyên lý và quy trình.' },
+      { t: 'photo', id: 'fm200' },
       { t: 'h', text: 'Chuỗi hoạt động khi có cháy' },
+      { t: 'figure', id: 'fire-sequence' },
       { t: 'ol', items: [
         'Đầu báo (ví dụ hút khói) báo mức 1 (cảnh báo): NOC đi kiểm tra, có thể chưa phải cháy thật.',
         'Mức 2 hoặc hai vùng báo: kích hoạt báo động, còi và đèn, tín hiệu sang tủ chữa cháy.',
@@ -163,6 +170,7 @@ export const MODULE4_C: Lesson[] = [
       ] },
       { t: 'note', kind: 'warn', title: 'An toàn người luôn đứng trước thiết bị', text: 'Nếu còi xả khí đã kêu hoặc đang đếm ngược, mọi người rời phòng ngay. Không ở lại để cứu thiết bị. Không bao giờ chặn cửa. Nút hủy chỉ được bấm khi biết chắc là báo nhầm và là việc của người được huấn luyện. Sau xả, khu vực không được vào cho đến khi được cho phép.' },
       { t: 'h', text: 'EPO: nút dừng khẩn cấp' },
+      { t: 'photo', id: 'estop' },
       { t: 'p', text: 'EPO (Emergency Power Off) là nút cắt toàn bộ điện của phòng máy để bảo vệ người (điện giật, cháy). Ở một số nơi, quy định yêu cầu nút EPO ở cửa phòng máy, nhưng nó cũng là nguyên nhân của nhiều sự cố do bấm nhầm hoặc bị chạm vô tình. Cơ sở hiện đại thường có nắp bảo vệ, báo động, và đôi khi thay bằng quy trình khác theo tiêu chuẩn.' },
       { t: 'ul', items: [
         'Biết chính xác EPO ở đâu, bấm nó làm mất gì (chỉ thiết bị IT, có cả làm lạnh không), ai được ủy quyền bấm.',
@@ -195,6 +203,7 @@ export const MODULE4_C: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Trong NOC, nói và viết rõ ràng quan trọng ngang với kỹ thuật. Một ticket mơ hồ làm mất mười phút của người nhận. Một email vội vàng có thể làm khách hiểu sai thành sự cố nghiêm trọng hơn. Bài này nói về cách làm tốt những việc nhỏ mà ảnh hưởng lớn.' },
       { t: 'h', text: 'Ticket tốt' },
+      { t: 'figure', id: 'ticket-anatomy' },
       { t: 'table', head: ['Phần', 'Ví dụ tốt', 'Ví dụ xấu'], rows: [
         ['Tiêu đề', '[Mạng] Cổng Gi1/0/12 SW-A3 lỗi CRC tăng, rack C-07', 'Mạng lỗi'],
         ['Hiện tượng', 'Từ 09:12 bộ đếm CRC tăng khoảng 300 lỗi mỗi phút, cổng vẫn up', 'Hình như có vấn đề'],
@@ -254,6 +263,7 @@ export const MODULE4_C: Lesson[] = [
     sources: SRC_OPS,
     blocks: [
       { t: 'p', text: 'Đọc từng kịch bản, che phần giải đáp, tự trả lời trước: Bạn thấy gì? Làm gì đầu tiên? Gọi ai? Rồi đối chiếu. Các bước ở đây là khung chung. Quy trình thật của cơ sở bạn làm luôn được ưu tiên.' },
+      { t: 'figure', id: 'scenario-loop' },
       { t: 'h', text: 'Kịch bản 1: Mất điện lưới' },
       { t: 'ul', items: [
         'Dấu hiệu: cảnh báo mất lưới vào, UPS báo "On battery", máy phát khởi động.',
@@ -337,6 +347,7 @@ export const MODULE4_C: Lesson[] = [
     sources: SRC_OPS,
     blocks: [
       { t: 'h', text: 'Kế hoạch ba tháng thực tập' },
+      { t: 'figure', id: 'ninety-days' },
       { t: 'table', head: ['Giai đoạn', 'Mục tiêu', 'Việc làm cụ thể'], rows: [
         ['Tháng 1: quan sát và học bản đồ', 'Biết cơ sở có gì, nằm ở đâu, ai là ai', 'Đi vòng phòng máy cùng người hướng dẫn. Vẽ lại chuỗi điện, chuỗi lạnh, sơ đồ mạng bằng tay. Đọc toàn bộ SOP, runbook, danh bạ. Học các màn hình giám sát. Thuộc vị trí EPO, lối thoát, bình chữa cháy.'],
         ['Tháng 2: làm có hướng dẫn', 'Xử lý cảnh báo cấp thấp độc lập, làm bàn giao', 'Mở và xử lý ticket P3 và P4 theo runbook. Viết bàn giao ca. Quan sát vài cuộc bảo trì. Bắt đầu viết ghi chú cải tiến tài liệu.'],
@@ -364,6 +375,7 @@ export const MODULE4_C: Lesson[] = [
       ] },
       { t: 'note', kind: 'verify', title: 'Kiểm chứng', text: 'Tên, mã thi, giá và điều kiện của chứng chỉ thay đổi. Luôn kiểm tra trên trang chính thức của đơn vị cấp trước khi đăng ký.' },
       { t: 'h', text: 'Từ NOC đi đâu' },
+      { t: 'figure', id: 'career-hub' },
       { t: 'table', head: ['Hướng', 'Cần thêm', 'Ghi chú'], rows: [
         ['SOC analyst (an ninh giám sát)', 'TCP/IP sâu, nhật ký, SIEM, kiến thức tấn công và phòng thủ (MITRE ATT&CK), Linux, Windows', 'NOC cho nền tốt: biết cái gì là bình thường để thấy bất thường'],
         ['CERT hoặc CSIRT (ứng phó sự cố an ninh)', 'Pháp y số, phân tích mã độc cơ bản, quy trình ứng phó, giao tiếp trong khủng hoảng', 'Cần kinh nghiệm SOC trước đó thường gặp'],

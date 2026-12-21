@@ -22,6 +22,7 @@ export const MODULE7_B: Lesson[] = [
       ] },
       { t: 'p', text: 'Hai công cụ cơ bản: cấu trúc phân việc (WBS) chia dự án thành các gói việc nhỏ, và sổ rủi ro dự án riêng. Trước khi làm, có tài liệu kế hoạch ngắn: mục tiêu, phạm vi, tiến độ, người chịu trách nhiệm, rủi ro và cách giảm, điều kiện nghiệm thu.' },
       { t: 'h', text: 'MAC: thêm, di chuyển, thay đổi' },
+      { t: 'figure', id: 'mac-flow' },
       { t: 'p', text: 'MAC (Moves, Adds, Changes) là việc hằng ngày của cơ sở colocation và doanh nghiệp: lắp thiết bị mới, dời qua rack khác, nâng cấp, đổi cổng. Đây là nguồn sai sót vì làm nhiều và lặp lại.' },
       { t: 'ol', items: [
         'Yêu cầu: khách hoặc đội CNTT gửi ticket với thông tin thiết bị (kích thước, công suất, số nguồn, cáp, tản nhiệt).',
@@ -90,6 +91,7 @@ export const MODULE7_B: Lesson[] = [
       ] },
       { t: 'note', kind: 'tip', title: 'Dùng công cụ TCO ở bài trước', text: 'Máy tính TCO trong mô-đun Thiết kế cho thấy mỗi 0,1 PUE đáng bao nhiêu tiền trong nhiều năm. Một dòng như vậy trong bản trình ngân sách giúp biện minh cho khoản đầu tư hiệu quả năng lượng.' },
       { t: 'h', text: 'Mua sắm và đấu thầu' },
+      { t: 'figure', id: 'procure-flow' },
       { t: 'table', head: ['Bước', 'Việc làm', 'Lưu ý'], rows: [
         ['Xác định nhu cầu', 'Yêu cầu kỹ thuật, số lượng, thời hạn, tiêu chí', 'Viết yêu cầu theo chức năng và hiệu năng, không chỉ chỉ định hãng'],
         ['Mời chào giá', 'Gửi cùng yêu cầu cho nhiều nhà cung cấp', 'Công bằng, cùng thông tin'],
@@ -176,6 +178,7 @@ export const MODULE7_B: Lesson[] = [
       ] },
       { t: 'note', kind: 'tip', title: 'Quy tắc ba điều', text: 'Mỗi thông báo cho khách nên có ba điều: chuyện gì đang xảy ra (và chưa biết gì), đang làm gì, khi nào cập nhật tiếp. Đừng hứa giờ khôi phục nếu chưa chắc; hứa giờ cập nhật tiếp thì giữ đúng.' },
       { t: 'h', text: 'Diễn tập: cách luyện' },
+      { t: 'figure', id: 'drill-types' },
       { t: 'table', head: ['Loại', 'Cách làm', 'Tần suất tham khảo'], rows: [
         ['Tabletop', 'Họp, đưa kịch bản, đi qua từng bước trên giấy', 'Vài lần mỗi năm'],
         ['Diễn tập chức năng', 'Làm thật một phần: gọi theo cây gọi, thử chuyển máy phát', 'Hằng năm hoặc theo thay đổi'],
@@ -239,6 +242,7 @@ export const MODULE7_B: Lesson[] = [
         'Theo dõi đến khi đóng và kiểm tra lại.',
       ] },
       { t: 'h', text: 'PDCA: vòng cải tiến liên tục' },
+      { t: 'figure', id: 'pdca' },
       { t: 'table', head: ['Bước', 'Làm gì', 'Ví dụ về bảo trì ắc quy'], rows: [
         ['Plan (lập kế hoạch)', 'Xác định vấn đề, mục tiêu, cách làm', 'Nhiều sự cố ắc quy yếu; mục tiêu phát hiện sớm'],
         ['Do (thực hiện)', 'Làm thử, thường quy mô nhỏ', 'Đo nội trở hằng quý thay vì hằng năm trên một dãy'],

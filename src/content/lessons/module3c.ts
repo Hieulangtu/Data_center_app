@@ -39,6 +39,7 @@ export const MODULE3_C: Lesson[] = [
         ['WPA3', 'AES với SAE thay thế PSK', 'Chống dò mật khẩu ngoại tuyến, hỗ trợ bảo vệ khung quản lý'],
       ] },
       { t: 'h', text: 'Ba kiểu kiến trúc' },
+      { t: 'figure', id: 'wlan-arch' },
       { t: 'table', head: ['Kiểu', 'Mô tả', 'Khi nào dùng'], rows: [
         ['Tự quản (autonomous)', 'Mỗi AP cấu hình riêng', 'Rất nhỏ'],
         ['Tập trung (lightweight AP với WLC)', 'Bộ điều khiển (Wireless LAN Controller) quản lý nhiều AP qua đường hầm CAPWAP', 'Doanh nghiệp'],
@@ -59,6 +60,7 @@ export const MODULE3_C: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Mạng data center có hàng trăm đến hàng nghìn switch. Cấu hình tay từng cái bằng CLI không bền: dễ sai, chậm, khó kiểm soát. Tự động hóa là xu hướng bắt buộc, và CCNA hiện có một miền kiến thức riêng về nó (khoảng một phần mười đề).' },
       { t: 'h', text: 'Ba mặt phẳng (planes)' },
+      { t: 'figure', id: 'three-planes' },
       { t: 'table', head: ['Mặt phẳng', 'Làm gì', 'Ví dụ'], rows: [
         ['Dữ liệu (data plane, forwarding plane)', 'Chuyển tiếp gói từ cổng vào ra cổng ra, rất nhanh, ở phần cứng', 'Tra bảng chuyển tiếp, thêm bớt tiêu đề, ACL'],
         ['Điều khiển (control plane)', 'Xây bảng định tuyến, bảng MAC, quyết định gói đi đâu', 'OSPF, BGP, STP, ARP'],
@@ -192,6 +194,7 @@ export const MODULE3_C: Lesson[] = [
       { t: 'code', text: 'router bgp 65001\n bgp router-id 10.0.0.1\n neighbor 192.0.2.2 remote-as 65002\n neighbor 192.0.2.2 description ISP-A\n address-family ipv4 unicast\n  network 203.0.113.0 mask 255.255.255.0\n  neighbor 192.0.2.2 activate\n  neighbor 192.0.2.2 route-map PREFER-A in\n!\nshow ip bgp summary\nshow ip bgp\nshow ip bgp neighbors 192.0.2.2 advertised-routes\nshow ip bgp neighbors 192.0.2.2 received-routes', caption: 'Router AS 65001 thiết lập eBGP với nhà mạng AS 65002 và quảng bá dải 203.0.113.0/24.' },
       { t: 'p', text: 'Trạng thái phiên BGP: Idle, Connect, Active, OpenSent, OpenConfirm, Established. Chỉ khi ở Established mới trao đổi tuyến. Nếu kẹt ở Active hoặc Idle thì xem: đường IP đến láng giềng có thông không, cổng TCP 179 có bị ACL chặn không, ASN và địa chỉ láng giềng cấu hình đúng không, xác thực MD5 có khớp không.' },
       { t: 'h', text: 'Kết nối ra Internet' },
+      { t: 'figure', id: 'bgp-dual-homed' },
       { t: 'table', head: ['Cách', 'Mô tả'], rows: [
         ['Một nhà mạng (single-homed)', 'Đường mặc định tĩnh, ít cần BGP; mất đường là mất Internet'],
         ['Hai đường một nhà mạng', 'Dự phòng một phần'],
@@ -223,6 +226,7 @@ export const MODULE3_C: Lesson[] = [
         'Cấu hình VLAN phải đồng nhất ở mọi switch trên đường.',
       ] },
       { t: 'h', text: 'VXLAN' },
+      { t: 'figure', id: 'vxlan-encap' },
       { t: 'p', text: 'VXLAN (Virtual eXtensible LAN) bọc khung Ethernet lớp 2 vào gói UDP (cổng đích 4789) để chuyển qua mạng IP. Có định danh 24 bit gọi là VNI (VXLAN Network Identifier), cho khoảng 16 triệu mạng logic. Thiết bị đóng và mở gói gọi là VTEP (VXLAN Tunnel Endpoint), thường chính là switch leaf (hoặc phần mềm ảo trên máy chủ).' },
       { t: 'ol', items: [
         'Máy chủ A (VLAN 10, ở leaf 1) gửi khung đến máy chủ B (cùng mạng logic, ở leaf 7).',
@@ -245,6 +249,7 @@ export const MODULE3_C: Lesson[] = [
         'Đa khách hàng: mỗi khách hàng một VRF (bảng định tuyến riêng) và các VNI riêng, cách ly hoàn toàn.',
       ] },
       { t: 'h', text: 'Cấu trúc đầy đủ của một fabric overlay' },
+      { t: 'figure', id: 'fabric-layers' },
       { t: 'table', head: ['Tầng', 'Làm gì', 'Công nghệ thường gặp'], rows: [
         ['Underlay', 'Cho mọi VTEP và spine ping được nhau bằng loopback, ECMP', 'eBGP hoặc OSPF hoặc IS-IS trên liên kết /31'],
         ['Overlay (mặt phẳng điều khiển)', 'Quảng bá MAC, IP, tiền tố', 'MP-BGP EVPN'],
@@ -276,6 +281,7 @@ export const MODULE3_C: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Khi nhận "mạng có vấn đề", người giỏi không đoán mò mà đi theo phương pháp. Mục tiêu đầu tiên là thu hẹp: lỗi ở đâu, từ khi nào, ảnh hưởng ai.' },
       { t: 'h', text: 'Phương pháp' },
+      { t: 'figure', id: 'bottom-up' },
       { t: 'ol', items: [
         'Làm rõ triệu chứng: ai, cái gì không chạy, từ lúc nào, có thay đổi nào gần đây không (thay đổi là nguyên nhân số một).',
         'Xác định phạm vi: một máy, một VLAN, một rack, một phòng, hay toàn bộ? Mọi dịch vụ hay một dịch vụ?',
@@ -336,6 +342,7 @@ export const MODULE3_C: Lesson[] = [
     sources: SRC_NET,
     blocks: [
       { t: 'p', text: 'Mỗi mục dưới đây gồm triệu chứng, câu hỏi đầu tiên, các bước kiểm tra, và lúc cần chuyển lên. Hãy tự tập mô tả bằng lời của mình.' },
+      { t: 'figure', id: 'scope-ladder' },
       { t: 'h', text: 'Tình huống 1: một máy chủ mất kết nối' },
       { t: 'ol', items: [
         'Cổng switch nối với nó up hay down? (show interfaces status)',

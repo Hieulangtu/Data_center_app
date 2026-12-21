@@ -87,6 +87,7 @@ export const MODULE4_B: Lesson[] = [
         'Ngắn mà đủ: một trang, quan trọng lên đầu.',
       ] },
       { t: 'h', text: 'Bàn giao những gì' },
+      { t: 'figure', id: 'handover-hub' },
       { t: 'table', head: ['Mục', 'Nội dung', 'Vì sao'], rows: [
         ['Sự cố đang mở', 'Mã ticket, mức ưu tiên, tình trạng, ai đang xử lý, việc kế tiếp, giờ hẹn', 'Người nhận tiếp tục ngay không phải hỏi lại'],
         ['Mất dự phòng hoặc thiết bị đang lỗi', 'Thiết bị nào đang chạy ở chế độ suy giảm, kể cả không có ticket', 'Rủi ro tăng, cần theo dõi sát'],
@@ -122,6 +123,7 @@ export const MODULE4_B: Lesson[] = [
     sources: SRC_OPS,
     blocks: [
       { t: 'p', text: 'Tại 3 giờ sáng, khi một cảnh báo hiện lên, người trực không còn thời gian đọc giáo trình. Họ cần một trang chỉ rõ: nhìn gì, làm gì trước, khi nào gọi ai. Tài liệu vận hành tốt là thứ biến kiến thức của chuyên gia thành việc làm được của người mới.' },
+      { t: 'figure', id: 'doc-types' },
       { t: 'table', head: ['Loại', 'Dùng khi', 'Đặc điểm', 'Ví dụ'], rows: [
         ['SOP (Standard Operating Procedure)', 'Việc lặp lại thường lệ', 'Quy trình chuẩn, ổn định, ít rủi ro', 'Vòng kiểm tra phòng máy, quy trình cho khách vào, đọc chỉ số hằng ngày'],
         ['MOP (Method of Procedure)', 'Một thay đổi hoặc bảo trì cụ thể', 'Từng bước chi tiết, có điểm dừng, kế hoạch lui', 'Bảo trì UPS-A tháng 6'],
@@ -143,6 +145,7 @@ export const MODULE4_B: Lesson[] = [
       ] },
       { t: 'code', caption: 'Ví dụ runbook rút gọn: "Nhiệt độ lối nóng dãy vượt ngưỡng" (minh họa, số liệu do cơ sở đặt)', text: 'RUNBOOK NHIỆT ĐỘ LỐI NÓNG - phiên bản 1.3, duyệt bởi: Quản lý vận hành\n\nKÍCH HOẠT: cảnh báo "Hot aisle temp high" ở bất kỳ dãy nào, kéo dài trên 3 phút.\n\nAN TOÀN: không mở cửa lối nóng khi nhiệt độ trên giới hạn an toàn cho người nếu chưa có người đi cùng.\n\n1. Xác nhận cảnh báo: nhìn cảm biến lân cận cùng dãy và camera. Một cảm biến lệch so với các cảm biến khác nhiều: có thể là cảm biến lỗi, ghi chú và đi kiểm tra.\n2. Mở ticket, ghi giờ và dãy ảnh hưởng.\n3. Xem trạng thái CRAH thuộc dãy đó: có tủ nào dừng hoặc báo lỗi quạt, van nước, mất nước lạnh không.\n4. Xem nhiệt độ nước lạnh cấp: có tăng không. Xem chiller đang chạy mấy máy so với kế hoạch.\n5. Kiểm tra bằng mắt tại hiện trường: cửa lối lạnh có mở, tấm chắn trống có thiếu, ô sàn thông gió có bị chặn không.\n6. Nếu tăng quá ngưỡng nghiêm trọng hoặc nhiều dãy cùng tăng: nâng mức P1 và gọi KT lạnh ngay.\n7. Nếu một CRAH hỏng: xác nhận CRAH dự phòng đã chạy. Báo KT lạnh.\n\nKHÔNG TỰ LÀM: chỉnh setpoint, đổi chế độ chiller, tắt bảo vệ.\n\nCHUYỂN BẬC: KT lạnh trực (số trong danh bạ ca), sau 10 phút không phản hồi gọi trưởng ca.\n\nGHI LẠI: giờ phát hiện, nhiệt độ cao nhất, hành động, giờ trở lại bình thường.' },
       { t: 'h', text: 'Vòng đời tài liệu' },
+      { t: 'figure', id: 'doc-lifecycle' },
       { t: 'ol', items: [
         'Soạn: chuyên gia viết, người mới thử đọc theo.',
         'Duyệt: người có thẩm quyền ký, ghi phiên bản, ngày, người duyệt.',
@@ -170,6 +173,7 @@ export const MODULE4_B: Lesson[] = [
       { t: 'h', text: 'Nguyên tắc: văn hóa không đổ lỗi (blameless)' },
       { t: 'p', text: 'Nếu mục tiêu của buổi họp là tìm ai sai, người ta sẽ giấu thông tin và lần sau sự cố khác vẫn xảy ra. Văn hóa postmortem không đổ lỗi giả định mọi người đã làm điều hợp lý nhất với thông tin họ có lúc đó. Câu hỏi đúng không phải "ai làm sai" mà là "hệ thống nào để một người bình thường mắc lỗi này" và "làm sao để lần sau lỗi tương tự không thể gây hại".' },
       { t: 'h', text: 'Bước làm RCA' },
+      { t: 'figure', id: 'rca-steps' },
       { t: 'ol', items: [
         'Thu thập dữ kiện: ticket, nhật ký giám sát, nhật ký thiết bị, ảnh chụp, lời kể của người có mặt, nhật ký thay đổi.',
         'Dựng dòng thời gian: sự kiện nào xảy ra lúc nào, ai làm gì. Đồng bộ múi giờ và nguồn đồng hồ.',
@@ -190,7 +194,9 @@ export const MODULE4_B: Lesson[] = [
         ['Vì sao không ai rà?', 'Quy trình thêm tải không có bước kiểm tra phối hợp bảo vệ.'],
       ] },
       { t: 'p', text: 'Nguyên nhân gốc ở đây là quy trình thêm tải thiếu một bước, không phải "máy chủ bị chập". Hành động phòng ngừa: thêm bước vào checklist thay đổi và rà lại cài đặt của cả dãy.' },
+      { t: 'figure', id: 'five-whys' },
       { t: 'h', text: 'Biểu đồ xương cá (Ishikawa)' },
+      { t: 'figure', id: 'fishbone' },
       { t: 'p', text: 'Khi chưa biết hướng, phân loại nguyên nhân khả dĩ vào các nhánh rồi loại trừ bằng dữ kiện. Các nhánh thường dùng cho data center:' },
       { t: 'ul', items: [
         'Con người: huấn luyện, mệt mỏi, giao tiếp, bàn giao.',
@@ -202,6 +208,7 @@ export const MODULE4_B: Lesson[] = [
       ] },
       { t: 'note', kind: 'warn', title: 'Bẫy phổ biến', text: '"Lỗi con người" hiếm khi là nguyên nhân gốc. Nó thường là triệu chứng của một quy trình, giao diện, tài liệu hoặc áp lực thời gian không an toàn. Dừng ở "do nhân viên sơ ý" là dừng quá sớm.' },
       { t: 'h', text: 'Cấu trúc báo cáo sự cố (postmortem)' },
+      { t: 'figure', id: 'postmortem-structure' },
       { t: 'table', head: ['Mục', 'Nội dung'], rows: [
         ['Tóm tắt', 'Ba đến năm câu cho người không chuyên'],
         ['Tác động', 'Ai, bao lâu, bao nhiêu, vi phạm SLA nào'],

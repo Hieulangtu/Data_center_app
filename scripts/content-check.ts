@@ -7,7 +7,7 @@ import { EQUIPMENT, EQUIP_BY_ID, SCENES, SCENE_BY_ROOM } from '../src/content/in
 import { PROC_ITEM_LINKS } from '../src/content/procLinks.ts';
 import { PROC_BY_ID } from '../src/content/procedures.ts';
 import { SPECS } from '../src/diagrams/specs.ts';
-import { DEVICES, ROOMS, DEVICE_BY_ID, ROOM_BY_ID, LESSONS, LESSON_BY_ID, MODULES, QUESTIONS, PHOTOS } from '../src/content/index.ts';
+import { DEVICES, ROOMS, DEVICE_BY_ID, ROOM_BY_ID, LESSONS, LESSON_BY_ID, MODULES, QUESTIONS, PHOTOS, FIGURES } from '../src/content/index.ts';
 import { PATHS } from '../src/content/paths.ts';
 
 const SIM_IDS = ['power-chain', 'dual-feed', 'gen-sequence', 'ups-modes', 'refrig-cycle', 'chilled-loop', 'aisle', 'spine-leaf', 'chiller-run', 'chiller-staging', 'elv-flow', 'sensor-quality', 'cctv-planner', 'cx-ladder', 'warranty-who'];
@@ -117,6 +117,7 @@ for (const l of LESSONS) {
     const bat = at + ' khối ' + (i + 1);
     if (b.t === 'photo' && !PHOTOS[b.id]) err(bat + ': ảnh không tồn tại (' + b.id + ')');
     if (b.t === 'photos') for (const id of b.ids) if (!PHOTOS[id]) err(bat + ': ảnh không tồn tại (' + id + ')');
+    if (b.t === 'figure' && !FIGURES[b.id]) err(bat + ': sơ đồ minh họa không tồn tại (' + b.id + ')');
     if (b.t === 'sim' && !SIM_IDS.includes(b.id)) err(bat + ': sơ đồ không tồn tại (' + b.id + ')');
     if (b.t === 'widget' && !WIDGET_IDS.includes(b.id)) err(bat + ': widget không tồn tại (' + b.id + ')');
     if (b.t === 'link') {

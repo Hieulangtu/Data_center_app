@@ -20,6 +20,7 @@ export const MODULE0B: Lesson[] = [
     sources: SRC_FOUND,
     blocks: [
       { t: 'p', text: 'Cách nhanh nhất để hiểu một data center là đi theo một việc cụ thể. Giả sử bạn mở ứng dụng ngân hàng trên điện thoại và bấm "Xem số dư". Việc nhỏ này huy động gần như mọi thứ bạn sẽ học. Khi giám đốc hỏi "cái này nằm ở đâu trong chuỗi", đây là chuỗi bạn cần có trong đầu.' },
+      { t: 'figure', id: 'click-journey' },
       { t: 'h', text: 'Chặng 1: yêu cầu đi tới data center' },
       { t: 'ol', items: [
         'Điện thoại gửi yêu cầu qua sóng di động hoặc Wi-Fi tới mạng của nhà mạng.',
@@ -68,6 +69,8 @@ export const MODULE0B: Lesson[] = [
     sources: SRC_FOUND,
     blocks: [
       { t: 'p', text: 'Biết data center đến từ đâu giúp hiểu vì sao các tiêu chuẩn và cách làm hiện nay như vậy, và đoán được hướng đi sắp tới. Mốc thời gian dưới đây chỉ là bức tranh chung, không phải niên đại chính xác.' },
+      { t: 'photos', ids: ['eniac', 'mainframe-room'] },
+      { t: 'figure', id: 'evolution-timeline' },
       { t: 'table', head: ['Thời kỳ', 'Đặc điểm', 'Hệ quả cho hạ tầng'], rows: [
         ['Máy tính lớn (mainframe), từ giữa thế kỷ 20', 'Một máy rất lớn trong phòng riêng, nhiều người dùng chung', 'Phòng sàn nâng, điều hòa chuyên dụng, nguồn riêng; nền tảng của "phòng máy tính"'],
         ['Máy chủ - khách (client-server), thập niên 1990', 'Nhiều máy chủ nhỏ rẻ, mỗi ứng dụng một máy', 'Số máy tăng mạnh; rack 19 inch, phòng máy mọc lên khắp nơi'],
@@ -108,6 +111,8 @@ export const MODULE0B: Lesson[] = [
     sources: SRC_FOUND,
     blocks: [
       { t: 'p', text: 'Khi bạn vào làm, bạn sẽ gặp rất nhiều người mà ban đầu chưa rõ ai lo việc gì. Biết sơ đồ tổ chức giúp bạn gọi đúng người và hiểu vì sao có những quy tắc cứng nhắc. Tên chức danh thay đổi theo công ty, bảng dưới là mô hình điển hình.' },
+      { t: 'photo', id: 'noc-room' },
+      { t: 'figure', id: 'roles-hub' },
       { t: 'table', head: ['Đội', 'Làm gì', 'NOC làm việc với họ khi'], rows: [
         ['Vận hành cơ sở (facility operations)', 'Điện, lạnh, tòa nhà, bảo trì, máy phát, nhà thầu', 'Cảnh báo điện, lạnh, rò nước, thay đổi và bảo trì'],
         ['Kỹ thuật thiết kế và dự án', 'Thiết kế, mở rộng, nâng cấp, nghiệm thu', 'Có công việc lớn hoặc cần hồ sơ thiết kế'],
@@ -185,6 +190,7 @@ export const MODULE0B: Lesson[] = [
         'Mỗi thêm một chữ số 9 thì thời gian cho phép ngừng giảm 10 lần.',
       ] },
       { t: 'h', text: 'Cách nhẩm nhanh' },
+      { t: 'figure', id: 'units-chain' },
       { t: 'ul', items: [
         'Rack 5 kW cần khoảng 5 kW lạnh, khoảng 1,4 RT.',
         'Một phòng 100 rack x 5 kW là 500 kW IT; với PUE 1,5 thì cả cơ sở khoảng 750 kW.',
@@ -229,6 +235,7 @@ export const MODULE0B: Lesson[] = [
       ] },
       { t: 'note', kind: 'verify', title: 'Tỷ lệ từng nhóm', text: 'Các khảo sát công bố hằng năm (ví dụ của Uptime Institute) thường cho thấy điện là nguyên nhân hàng đầu của sự cố nghiêm trọng, và sai sót của con người, quy trình đóng vai trò đáng kể. Tỷ lệ chính xác thay đổi theo năm và nguồn, hãy lấy từ báo cáo mới nhất nếu cần nêu con số.' },
       { t: 'h', text: 'Sự cố lan truyền (cascade)' },
+      { t: 'figure', id: 'cascade-flow' },
       { t: 'ol', items: [
         'Một kích hoạt nhỏ: lưới điện chớp.',
         'Điều kiện sẵn có làm nó nặng hơn: ắc quy UPS đã yếu nên không giữ đủ thời gian.',

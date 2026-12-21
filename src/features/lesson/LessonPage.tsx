@@ -7,6 +7,7 @@ import { QuizCard } from '../practice/QuizCard.tsx';
 import { Widget } from './Widgets.tsx';
 import { Photo, PhotoRow } from './Figures.tsx';
 import { Sim } from './Sims.tsx';
+import { Diagram } from './Diagrams.tsx';
 import styles from './LessonPage.module.css';
 
 const LESSON_ID = /\bm\d[a-z]?-[a-z0-9]+(?:-[a-z0-9]+)*\b/g;
@@ -68,6 +69,7 @@ function Blocks({ blocks }: { blocks: Block[] }) {
             );
           case 'widget': return <Widget key={i} id={b.id} />;
           case 'sim': return <Sim key={i} id={b.id} />;
+          case 'figure': return <Diagram key={i} id={b.id} caption={b.caption} />;
           case 'photo': return <Photo key={i} id={b.id} caption={b.caption} />;
           case 'photos': return <PhotoRow key={i} ids={b.ids} />;
           case 'link': return <p key={i}><Link className="btn btn-ghost" to={b.to}>{b.label}</Link></p>;

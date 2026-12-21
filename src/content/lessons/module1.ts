@@ -192,6 +192,7 @@ export const MODULE1: Lesson[] = [
     blocks: [
       { t: 'photo', id: 'ups-1' },
       { t: 'p', text: 'UPS (Uninterruptible Power Supply, bộ lưu điện) làm hai việc: giữ cho tải không mất điện trong khoảnh khắc lưới mất, và làm sạch điện (lọc nhiễu, ổn định điện áp và tần số). Nó không phát điện dài hạn: ắc quy chỉ là cầu nối cho tới khi máy phát nhận tải.' },
+      { t: 'photo', id: 'battery-bank' },
       { t: 'h', text: 'Ba kiểu UPS' },
       { t: 'table', head: ['Kiểu', 'Cách làm việc', 'Dùng ở đâu'], rows: [
         ['Offline (standby)', 'Tải nối thẳng lưới, UPS chỉ nhảy vào khi lưới mất', 'Máy tính cá nhân, thiết bị nhỏ'],
@@ -317,6 +318,7 @@ export const MODULE1: Lesson[] = [
         'Cháy: dây quá tải, đầu nối lỏng, thiết bị chập.',
       ] },
       { t: 'h', text: 'Khóa treo (LOTO)' },
+      { t: 'figure', id: 'loto-steps' },
       { t: 'p', text: 'LOTO (Lockout / Tagout, khóa và treo biển) là quy trình đảm bảo thiết bị đã được cô lập hết năng lượng trước khi làm việc, và không ai đóng lại nhầm.' },
       { t: 'ol', items: [
         'Thông báo cho những người liên quan.',
@@ -327,6 +329,7 @@ export const MODULE1: Lesson[] = [
         'Làm việc, rồi tháo khóa theo quy trình, mỗi người tháo khóa của mình.',
       ] },
       { t: 'h', text: 'Ai được làm gì' },
+      { t: 'figure', id: 'who-does-what' },
       { t: 'table', head: ['Việc', 'NOC', 'Kỹ thuật viên hạ tầng có phép'], rows: [
         ['Xem trạng thái, số đo trên giám sát', 'Có', 'Có'],
         ['Đọc đèn báo, nhìn mặt tủ từ xa', 'Có', 'Có'],

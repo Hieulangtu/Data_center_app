@@ -21,6 +21,7 @@ export const MODULE6: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Phần lớn chất lượng vận hành được quyết định từ lúc thiết kế. Người vận hành giỏi biết vì sao thiết kế như vậy, để khi có sự cố hiểu đó là hạn chế của thiết kế hay lỗi vận hành. Bài này đi qua vòng đời của một cơ sở, từ ý tưởng đến bàn giao cho NOC.' },
       { t: 'h', text: 'Vòng đời dự án' },
+      { t: 'figure', id: 'build-lifecycle' },
       { t: 'ol', items: [
         'Xác định nhu cầu: quy mô (kW IT), mức sẵn sàng (Tier hoặc Rated), loại khách hàng, ngân sách, lộ trình mở rộng theo giai đoạn.',
         'Chọn địa điểm.',
@@ -53,6 +54,7 @@ export const MODULE6: Lesson[] = [
       { t: 'note', kind: 'verify', title: 'Đối chiếu phiên bản', text: 'Các tiêu chuẩn này được cập nhật định kỳ (ví dụ TIA-942 đã có nhiều bản sửa đổi). Tên hạng mức, nội dung chi tiết và cách chứng nhận thay đổi theo bản. Khi dùng trong tài liệu chính thức hoặc phỏng vấn, kiểm tra bản mới nhất. Ở Việt Nam còn có tiêu chuẩn quốc gia (TCVN) và quy định PCCC, điện, xây dựng áp dụng riêng.' },
       { t: 'note', kind: 'tip', title: 'Cách nói về Tier và Rated', text: 'Uptime Institute là tổ chức chứng nhận Tier. TIA-942 là chuẩn, có đơn vị đánh giá độc lập. Tier và Rated tương tự về ý tưởng nhưng khác về chi tiết và quy trình chứng nhận. Nói "thiết kế theo tinh thần Tier III" khác với "được chứng nhận Tier III".' },
       { t: 'h', text: 'Nghiệm thu (commissioning)' },
+      { t: 'figure', id: 'commissioning-levels' },
       { t: 'p', text: 'Commissioning là quá trình chứng minh rằng hệ thống làm đúng điều thiết kế, trước khi khách hàng vào. Đây là cơ hội duy nhất để thử những thứ mà sau này không dám thử: ngắt lưới thật, hỏng một UPS, hỏng một chiller. Thường chia thành các mức (cách đánh số có thể khác giữa các hướng dẫn):' },
       { t: 'table', head: ['Mức', 'Nội dung'], rows: [
         ['Mức 1', 'Thử tại nhà máy (factory witness test): xem thiết bị đạt thông số trước khi giao'],
@@ -80,6 +82,7 @@ export const MODULE6: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Cáp có cấu trúc (structured cabling) là cách đi cáp theo một khuôn mẫu chuẩn: các điểm tập trung cố định, các tuyến đã định, dễ mở rộng và đổi thay mà không phải kéo lại cáp. Khác với "kéo dây trực tiếp từ máy này sang máy kia" gây ra mớ cáp rối khó quản lý và khó tìm lỗi.' },
       { t: 'h', text: 'Các khu vực theo TIA-942' },
+      { t: 'figure', id: 'structured-cabling' },
       { t: 'table', head: ['Khu vực', 'Tên đầy đủ', 'Vai trò'], rows: [
         ['ER', 'Entrance Room, phòng đầu vào', 'Nơi cáp của nhà mạng vào tòa nhà; ranh giới (demarcation) giữa nhà mạng và cơ sở'],
         ['MDA', 'Main Distribution Area, khu phân phối chính', 'Chứa switch lõi, router; trung tâm của hệ thống cáp'],
@@ -89,6 +92,7 @@ export const MODULE6: Lesson[] = [
       ] },
       { t: 'p', text: 'Có thể thấy các khu vực này phản chiếu chính xác kiến trúc spine-leaf đã học: MDA là spine và lõi, HDA là tầng tập hợp, EDA là các leaf cùng máy chủ. Hai kiểu bố trí leaf hay gặp: ToR (Top of Rack, switch ở đỉnh mỗi rack, cáp ngắn đến máy chủ) và EoR hay MoR (End of Row, Middle of Row: switch ở đầu hoặc giữa dãy, cáp dài hơn nhưng ít switch hơn).' },
       { t: 'h', text: 'Các loại cáp và giới hạn (tham khảo)' },
+      { t: 'photo', id: 'fiber-patch' },
       { t: 'table', head: ['Loại cáp', 'Tốc độ và khoảng cách thường nêu', 'Ghi chú'], rows: [
         ['Cat 5e', '1 Gb/s đến 100 m', 'Cũ, vẫn gặp'],
         ['Cat 6', '1 Gb/s đến 100 m; 10 Gb/s tới khoảng 55 m', 'Phổ biến'],
@@ -100,6 +104,7 @@ export const MODULE6: Lesson[] = [
       ] },
       { t: 'note', kind: 'verify', title: 'Giới hạn chiều dài', text: 'Khoảng cách tối đa phụ thuộc chuẩn Ethernet cụ thể (ví dụ 10GBASE-SR, 100GBASE-SR4) và cấp cáp. Các số trên chỉ để hình dung; tra bảng của chuẩn IEEE 802.3 và của hãng module khi thiết kế.' },
       { t: 'h', text: 'Nhãn dán và hồ sơ' },
+      { t: 'photo', id: 'cable-mgmt' },
       { t: 'ul', items: [
         'Theo ANSI/TIA-606, mọi cáp, cổng patch panel, rack và ổ cắm có nhãn duy nhất, dễ đọc, bền, dán cả hai đầu.',
         'Nhãn thường chứa vị trí đầu kia: ví dụ "R12-U20-P3 đến R30-U42-P1".',
@@ -107,6 +112,7 @@ export const MODULE6: Lesson[] = [
         'Màu cáp có thể dùng để phân loại (A/B, mạng quản lý, SAN) nhưng quy ước là của từng cơ sở và phải được ghi lại, vì màu một mình dễ nhầm.',
       ] },
       { t: 'h', text: 'Quản lý và thi công cáp' },
+      { t: 'photo', id: 'ladder-rack' },
       { t: 'ul', items: [
         'Tách đường cáp điện và cáp dữ liệu (khay riêng, hoặc cách nhau theo khuyến nghị) để tránh nhiễu.',
         'Không uốn cáp quá bán kính tối thiểu; cáp quang nhạy hơn đồng, uốn gập làm mất tín hiệu.',
@@ -242,6 +248,7 @@ export const MODULE6: Lesson[] = [
       ] },
       { t: 'note', kind: 'verify', title: 'Chính xác từng chứng nhận', text: 'Phạm vi, phiên bản và điều kiện cấp của từng chứng nhận thay đổi; cơ sở của bạn có những chứng nhận nào thì hỏi quản lý chất lượng và xem chứng chỉ hiệu lực. Không nói cơ sở "có" một chứng nhận nếu chưa xác nhận.' },
       { t: 'h', text: 'Kiểm toán diễn ra thế nào' },
+      { t: 'figure', id: 'audit-flow' },
       { t: 'ol', items: [
         'Lập phạm vi và kế hoạch với kiểm toán viên (nội bộ, bên ngoài, của khách).',
         'Xem tài liệu: chính sách, quy trình, hồ sơ.',

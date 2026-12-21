@@ -29,6 +29,7 @@ export const MODULE3_A: Lesson[] = [
         'Đường vào đi qua phòng Meet-Me Room (MMR) nơi các nhà mạng đưa cáp quang vào tòa nhà.',
         'Trên đường đi, firewall, bộ cân bằng tải (load balancer) và bộ lọc tấn công DDoS có thể được đặt xen vào.',
       ] },
+      { t: 'figure', id: 'dc-spine-leaf' },
       { t: 'h', text: 'Hai hướng lưu lượng' },
       { t: 'table', head: ['Hướng', 'Nghĩa', 'Ví dụ', 'Tác động thiết kế'], rows: [
         ['Bắc - Nam (north-south)', 'Giữa data center và bên ngoài', 'Người dùng truy cập web, API', 'Quan trọng cho băng thông Internet, firewall, cân bằng tải'],
@@ -62,6 +63,7 @@ export const MODULE3_A: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Mô hình lớp giúp chia nhỏ mạng thành các phần dễ hiểu: mỗi lớp làm một việc và chỉ nói chuyện với lớp ngay trên và ngay dưới. Khi xử lý sự cố, nó cho bạn một thứ tự kiểm tra: từ lớp thấp (cáp) lên lớp cao (ứng dụng).' },
       { t: 'h', text: 'Bảy lớp OSI' },
+      { t: 'figure', id: 'osi-stack' },
       { t: 'table', head: ['Lớp', 'Tên', 'Làm gì', 'Đơn vị dữ liệu (PDU)', 'Ví dụ'], rows: [
         ['7', 'Ứng dụng (Application)', 'Giao diện cho ứng dụng của người dùng', 'Dữ liệu', 'HTTP, DNS, SSH, DHCP'],
         ['6', 'Trình diễn (Presentation)', 'Mã hóa, nén, định dạng dữ liệu', 'Dữ liệu', 'TLS (một phần), JPEG'],
@@ -80,6 +82,7 @@ export const MODULE3_A: Lesson[] = [
         ['Truy cập mạng', '1, 2', 'Ethernet, Wi-Fi'],
       ] },
       { t: 'h', text: 'Đóng gói (encapsulation)' },
+      { t: 'figure', id: 'encapsulation' },
       { t: 'p', text: 'Khi gửi, mỗi lớp thêm tiêu đề (header) của mình vào dữ liệu từ lớp trên. Dữ liệu ứng dụng thành segment (thêm tiêu đề TCP có số cổng), thành gói IP (thêm địa chỉ IP nguồn và đích), thành khung Ethernet (thêm địa chỉ MAC và đuôi kiểm tra lỗi FCS), cuối cùng thành các bit trên cáp. Bên nhận làm ngược lại (giải đóng gói, de-encapsulation).' },
       { t: 'ul', items: [
         'Địa chỉ MAC đổi ở mỗi chặng (mỗi lần đi qua router), vì chỉ có ý nghĩa trong một mạng liên kết.',
@@ -94,6 +97,7 @@ export const MODULE3_A: Lesson[] = [
         ['Dùng cho', 'Web, email, SSH, truyền file, cơ sở dữ liệu', 'DNS, DHCP, VoIP, video trực tiếp, SNMP, syslog, NTP'],
       ] },
       { t: 'h', text: 'Bắt tay ba bước của TCP' },
+      { t: 'figure', id: 'tcp-handshake' },
       { t: 'ol', items: [
         'SYN: máy khách gửi gói mở kết nối kèm số thứ tự khởi đầu.',
         'SYN-ACK: máy chủ đồng ý và gửi số thứ tự của mình.',
@@ -144,6 +148,7 @@ export const MODULE3_A: Lesson[] = [
         ['200, 400, 800 Gb/s', 'QSFP56, QSFP-DD, OSFP', 'Spine, cụm AI'],
       ] },
       { t: 'h', text: 'Cáp đồng xoắn đôi' },
+      { t: 'photo', id: 'switch-patch' },
       { t: 'table', head: ['Loại', 'Tốc độ và khoảng cách điển hình', 'Dùng ở'], rows: [
         ['Cat5e', '1 Gb/s đến 100 m', 'Quản lý, cũ'],
         ['Cat6', '1 Gb/s đến 100 m; 10 Gb/s đến khoảng 55 m', 'Phổ thông'],
@@ -156,6 +161,7 @@ export const MODULE3_A: Lesson[] = [
         'PoE (Power over Ethernet) cấp điện qua cáp mạng: 802.3af khoảng 15 W, 802.3at khoảng 30 W, 802.3bt khoảng 60 đến 90 W. Dùng cho camera, điểm phát Wi-Fi, điện thoại IP.',
       ] },
       { t: 'h', text: 'Cáp quang' },
+      { t: 'photo', id: 'fiber-patch' },
       { t: 'p', text: 'Truyền tín hiệu bằng ánh sáng trong sợi thủy tinh. Ưu điểm: băng thông lớn, đi xa, không nhiễu điện từ, cách điện. Nhược điểm: đầu quang nhạy bụi, uốn cong quá mức gây suy hao.' },
       { t: 'table', head: ['Loại', 'Lõi', 'Màu vỏ thường gặp', 'Khoảng cách điển hình', 'Dùng ở'], rows: [
         ['Đa mode OM3', '50 µm', 'Xanh nước biển (aqua)', '10G: khoảng 300 m; 40G và 100G (SR): khoảng 100 m', 'Trong phòng máy, giữa các hàng'],
@@ -178,6 +184,7 @@ export const MODULE3_A: Lesson[] = [
       { t: 'h', text: 'Đọc ánh sáng quang: DOM' },
       { t: 'p', text: 'Module quang có chức năng chẩn đoán số (digital optical monitoring, DOM, DDM) báo nhiệt độ, điện áp, công suất phát (Tx) và công suất thu (Rx) tính bằng dBm. Lệnh xem trên Cisco: show interfaces transceiver detail (IOS XE) hoặc show interface ethernet 1/1 transceiver details (NX-OS). Công suất thu quá thấp thường là đầu bẩn, cáp gập, hoặc module phát yếu. Giá trị đạt chuẩn nằm trong bảng dữ liệu của module, hãy so với ngưỡng cảnh báo mà thiết bị hiển thị.' },
       { t: 'h', text: 'Đi cáp có cấu trúc' },
+      { t: 'photos', ids: ['ladder-rack', 'cable-mgmt'] },
       { t: 'ul', items: [
         'Cáp ngang (horizontal) từ rack đến tủ phân phối, cáp trục (backbone) giữa các khu vực.',
         'Bảng đấu nối (patch panel) giúp đổi kết nối bằng dây nhảy thay vì kéo cáp mới. Mỗi cổng phải có nhãn rõ ràng ở cả hai đầu.',
@@ -220,6 +227,7 @@ export const MODULE3_A: Lesson[] = [
         'Địa chỉ broadcast FF:FF:FF:FF:FF:FF gửi cho tất cả thiết bị trong cùng mạng lớp 2. Multicast gửi cho một nhóm.',
       ] },
       { t: 'h', text: 'Switch làm gì' },
+      { t: 'figure', id: 'mac-learning' },
       { t: 'ol', items: [
         'Học (learn): khi khung đến cổng nào, ghi MAC nguồn gắn với cổng đó vào bảng MAC.',
         'Chuyển tiếp (forward): nếu MAC đích đã có trong bảng, gửi ra đúng cổng đó.',
@@ -337,6 +345,7 @@ export const MODULE3_A: Lesson[] = [
         ['Tài liệu', '2001:db8::/32', 'Dành riêng cho ví dụ, tài liệu'],
       ] },
       { t: 'h', text: 'Cấu trúc và chia mạng' },
+      { t: 'figure', id: 'ipv6-anatomy' },
       { t: 'p', text: '64 bit đầu là tiền tố mạng (gồm tiền tố do nhà mạng cấp và số mạng con), 64 bit cuối là định danh giao diện (interface ID). Mạng LAN dùng /64, bất kể bao nhiêu máy; không cần tiết kiệm địa chỉ như IPv4. Doanh nghiệp thường được cấp /48 hoặc /56, đủ cho hàng nghìn đến 65 nghìn mạng con /64.' },
       { t: 'h', text: 'Cách máy lấy địa chỉ IPv6' },
       { t: 'table', head: ['Cách', 'Mô tả'], rows: [

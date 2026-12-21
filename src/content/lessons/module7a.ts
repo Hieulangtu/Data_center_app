@@ -41,6 +41,7 @@ export const MODULE7_A: Lesson[] = [
         'Nhà thầu bên ngoài: hãng UPS, máy phát, chiller, PCCC, vệ sinh.',
       ] },
       { t: 'h', text: 'RACI: ai chịu trách nhiệm việc gì' },
+      { t: 'figure', id: 'raci' },
       { t: 'p', text: 'RACI là bảng làm rõ vai trò cho từng việc: R (Responsible) người làm, A (Accountable) người chịu trách nhiệm cuối cùng và chỉ có một, C (Consulted) người được hỏi ý kiến, I (Informed) người được thông báo. Nhiều sự cố kéo dài vì không ai biết ai là A.' },
       { t: 'table', head: ['Việc', 'NOC', 'Kỹ thuật viên', 'Kỹ sư', 'Quản lý cơ sở', 'Nhà thầu'], rows: [
         ['Giám sát và xác minh cảnh báo', 'R', 'C', 'I', 'A', '-'],
