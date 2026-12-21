@@ -1,0 +1,98 @@
+/* Chế độ tối là mặc định (giao diện sản phẩm chuyên nghiệp); chế độ sáng: [data-theme='light'] */
+:root {
+  color-scheme: dark;
+
+  /* Nền và bề mặt */
+  --beton: #070b1c;          /* nền trang */
+  --beton-faint: #0d1330;    /* bề mặt phụ */
+  --beton-deep: #151d42;     /* bề mặt nổi, hover */
+  --surface: #0f1634;
+  --surface-hi: #18214a;
+
+  /* Chữ */
+  --ink: #eaeefb;
+  --ink-soft: #a9b3d1;
+  --ink-faint: #727da2;
+  --on-accent: #08102a;
+
+  /* Đường kẻ và nét bản vẽ */
+  --line: rgba(150, 168, 220, 0.22);
+  --line-strong: rgba(150, 168, 220, 0.42);
+  --draw: #93a3d6;
+
+  /* Hành động chính */
+  --primary: #4f7bff;
+  --primary-hi: #7a9bff;
+
+  /* Ba hệ thống */
+  --power: #f6b83a;
+  --power-ink: #f6b83a;
+  --power-wash: rgba(246, 184, 58, 0.16);
+  --cooling: #3aa9f2;
+  --cooling-ink: #5fbcf7;
+  --cooling-wash: rgba(58, 169, 242, 0.17);
+  --network: #c46ee0;
+  --network-ink: #d68ced;
+  --network-wash: rgba(196, 110, 224, 0.18);
+  --alert: #ff6b5e;
+  --ok: #4ade9b;
+
+  /* Chữ */
+  --font-display: 'Archivo Variable', 'Archivo', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  --step--1: 0.8125rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.625rem;
+  --step-3: 2.125rem;
+  --step-4: 2.875rem;
+  --step-5: 3.75rem;
+
+  --rule: 1px;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2.25rem;
+  --space-7: 3.5rem;
+  --space-8: 5rem;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px rgba(2, 5, 20, 0.45);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --beton: #e9ebf2;
+  --beton-faint: #dfe3ee;
+  --beton-deep: #d0d6e6;
+  --surface: #f6f7fb;
+  --surface-hi: #ffffff;
+  --ink: #131b2e;
+  --ink-soft: #46526d;
+  --ink-faint: #6b7794;
+  --on-accent: #ffffff;
+  --line: rgba(19, 27, 46, 0.2);
+  --line-strong: rgba(19, 27, 46, 0.45);
+  --draw: #28344f;
+  --primary: #2f5bea;
+  --primary-hi: #1f45c4;
+  --power: #e8a009;
+  --power-ink: #7a4f00;
+  --power-wash: rgba(232, 160, 9, 0.25);
+  --cooling: #1e78b4;
+  --cooling-ink: #0d4a73;
+  --cooling-wash: rgba(30, 120, 180, 0.2);
+  --network: #b03a8c;
+  --network-ink: #7a2161;
+  --network-wash: rgba(176, 58, 140, 0.2);
+  --alert: #c8372d;
+  --ok: #167a4d;
+  --shadow: 0 10px 28px rgba(19, 27, 46, 0.12);
+}
+
+[data-layer='power'] { --accent: var(--power); --accent-ink: var(--power-ink); --accent-wash: var(--power-wash); }
+[data-layer='cooling'] { --accent: var(--cooling); --accent-ink: var(--cooling-ink); --accent-wash: var(--cooling-wash); }
+[data-layer='network'] { --accent: var(--network); --accent-ink: var(--network-ink); --accent-wash: var(--network-wash); }

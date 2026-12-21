@@ -1,0 +1,27 @@
+.cpmWrap { display: grid; gap: var(--space-4); }
+.cpmTable { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
+.cpmTable th, .cpmTable td { padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+.cpmTable thead th { color: var(--ink-soft); font-weight: 600; }
+.cpmTable tbody th { font-weight: 500; }
+.cpmTable input { width: 4rem; font: inherit; background: var(--beton-deep); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 0.2rem 0.4rem; }
+.crit th, .crit td { background: color-mix(in srgb, var(--alert) 10%, transparent); }
+.tid { display: inline-block; min-width: 1.4rem; text-align: center; font-weight: 800; font-family: var(--font-display); }
+
+.gantt { display: grid; gap: 4px; }
+.gRow { display: grid; grid-template-columns: 1.4rem 1fr; gap: var(--space-2); align-items: center; }
+.gLabel { font-weight: 800; font-family: var(--font-display); text-align: center; }
+.gTrack { position: relative; height: 1.1rem; background: var(--beton-deep); border-radius: 3px; }
+.gBar { position: absolute; top: 0; bottom: 0; background: var(--primary); border-radius: 3px; }
+.gCrit { background: var(--alert); }
+.gSlack { position: absolute; top: 40%; height: 20%; background: repeating-linear-gradient(90deg, var(--ink-soft) 0 4px, transparent 4px 8px); opacity: 0.6; }
+.gAxis { display: flex; justify-content: space-between; margin-left: calc(1.4rem + var(--space-2)); font-size: var(--step--1); color: var(--ink-soft); }
+
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: var(--space-3); }
+.f { display: grid; gap: 0.25rem; font-size: var(--step--1); }
+.f span { color: var(--ink-soft); }
+.f input, .f select { font: inherit; background: var(--beton-deep); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--radius-sm); padding: 0.4rem 0.6rem; }
+
+@media (max-width: 40rem) {
+  .cpmWrap { overflow-x: auto; }
+  .cpmTable { min-width: 34rem; }
+}

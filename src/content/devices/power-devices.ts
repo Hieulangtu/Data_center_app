@@ -1,0 +1,133 @@
+import type { Device } from '../types.ts';
+
+const SRC_POWER = [
+  { title: 'Tài liệu kỹ thuật hãng về máy biến áp, ATS, máy phát', org: 'Schneider Electric, ABB, Eaton, Cummins, Caterpillar, Vertiv (whitepaper)', note: 'Diễn đạt lại; thông số thật theo nhãn và hồ sơ thiết bị của cơ sở.' },
+  { title: 'IEC 60076 (máy biến áp), IEC 60947-6-1 (thiết bị chuyển nguồn), ISO 8528 (tổ máy phát)', org: 'IEC, ISO', note: 'Chỉ nhắc để tra cứu; không chép nội dung chuẩn.' },
+];
+
+export const transformer: Device = {
+  id: 'transformer',
+  nameVi: 'Máy biến áp phân phối',
+  nameEn: 'Distribution transformer',
+  abbr: 'MBA',
+  pillar: 'power',
+  roomId: 'xfmr',
+  oneLiner: 'Hạ điện áp trung thế của lưới xuống hạ thế (khoảng 400 V ba pha) để cấp cho tủ điện của tòa nhà.',
+  upstream: [{ label: 'Đường dây và tủ trung thế từ lưới điện' }],
+  downstream: [{ label: 'Tủ hạ thế chính (MSB) rồi tới ATS và UPS' }],
+  parts: [
+    { id: 'primary', label: 'Cuộn sơ cấp', labelEn: 'Primary winding', role: 'Nối với phía trung thế. Dòng điện chạy trong cuộn tạo ra từ trường biến thiên trong lõi thép.' },
+    { id: 'core', label: 'Lõi thép', labelEn: 'Core', role: 'Dẫn từ trường từ cuộn sơ cấp sang thứ cấp. Làm bằng các lá thép mỏng ghép lại để giảm tổn hao do dòng xoáy.' },
+    { id: 'secondary', label: 'Cuộn thứ cấp', labelEn: 'Secondary winding', role: 'Từ trường trong lõi cảm ứng ra điện áp thấp hơn ở cuộn này, nối ra tủ hạ thế. Tỷ số vòng dây quyết định tỷ số điện áp.' },
+    { id: 'tap', label: 'Bộ đổi nấc', labelEn: 'Tap changer', role: 'Thay đổi nhẹ số vòng dây sơ cấp để bù điện áp lưới cao hay thấp hơn danh định. Loại thường gặp phải cắt điện mới đổi được.' },
+    { id: 'cooling', label: 'Làm mát', labelEn: 'Cooling', role: 'Máy ngâm dầu tản nhiệt qua cánh tản và có thể thêm quạt; máy khô (nhựa đúc) làm mát bằng không khí. Nhiệt độ cuộn dây giới hạn tuổi thọ cách điện.' },
+    { id: 'protect', label: 'Bảo vệ và cảm biến', labelEn: 'Protection', role: 'Cảm biến nhiệt độ cuộn dây và dầu, rơ-le bảo vệ (với máy dầu có thể có rơ-le khí Buchholz), tiếp điểm báo động và cắt.' },
+  ],
+  specs: [
+    { label: 'Công suất danh định', value: 'kVA (ví dụ vài trăm đến vài nghìn kVA)', note: 'Phải đủ cho tải tổng, có biên cho tải đỉnh và dự phòng.' },
+    { label: 'Điện áp sơ cấp / thứ cấp', value: 'Trung thế (ví dụ 22 kV) / 400 V', note: 'Cấp điện áp trung thế khác nhau theo lưới địa phương.', needsVerify: true },
+    { label: 'Tổ đấu dây', value: 'Thường Dyn11 (tam giác phía sơ cấp, sao có trung tính phía thứ cấp)', needsVerify: true },
+    { label: 'Tổn hao', value: 'Không tải (cố định) và có tải (tăng theo bình phương dòng)', note: 'Tổn hao biến thành nhiệt trong phòng và là một phần của PUE.' },
+    { label: 'Loại', value: 'Ngâm dầu hoặc khô (nhựa đúc)', note: 'Trong tòa nhà thường dùng máy khô vì an toàn cháy.' },
+  ],
+  failureModes: [
+    { mode: 'Quá nhiệt', signs: 'Cảnh báo nhiệt độ cuộn dây hoặc dầu; quạt làm mát chạy liên tục.', impact: 'Rút ngắn tuổi thọ cách điện; có thể cắt bảo vệ nếu vượt ngưỡng.', nocAction: 'Xem tải hiện tại và nhiệt độ phòng, báo bộ phận điện, cân nhắc giảm tải theo hướng dẫn. Không tự mở tủ.' },
+    { mode: 'Bảo vệ cắt (quá dòng, ngắn mạch, rò đất)', signs: 'Mất điện phía hạ thế, tủ trung thế báo cắt, hệ thống chuyển sang máy phát.', impact: 'Mất nguồn lưới cho cả nhánh; tải chạy bằng UPS rồi máy phát.', nocAction: 'Xác nhận máy phát khởi động và nhận tải, báo điện lực và bộ phận điện, ghi giờ, thông báo theo quy trình. Không đóng lại khi chưa tìm nguyên nhân.' },
+    { mode: 'Rò dầu hoặc cháy (máy dầu)', signs: 'Mùi dầu, vết dầu, rơ-le áp suất hoặc khí báo động.', impact: 'Nguy cơ cháy và ô nhiễm.', nocAction: 'Giữ người xa, báo PCCC và bộ phận điện ngay, theo quy trình khẩn cấp.' },
+    { mode: 'Quá tải kéo dài', signs: 'Dòng gần hoặc vượt định mức, nhiệt độ cao dần.', impact: 'Giảm tuổi thọ, nguy cơ cắt khi đỉnh tải.', nocAction: 'Báo quản lý công suất, ghi lại, không thêm tải mới.' },
+  ],
+  answer30s: 'Máy biến áp hạ điện áp trung thế của lưới xuống 400 V để cấp cho tủ hạ thế. Điện đi vào cuộn sơ cấp, từ trường chạy qua lõi thép, cảm ứng ra điện áp thấp ở cuộn thứ cấp. Bộ đổi nấc bù điện áp lưới, nhiệt độ cuộn dây là giới hạn chính nên có làm mát và cảm biến. Nếu bảo vệ cắt thì mất nguồn lưới của nhánh đó, UPS giữ tải rồi máy phát nhận. NOC kiểm tra máy phát có lên không và báo bộ phận điện, không tự đóng lại.',
+  faq: [
+    { q: 'Vì sao máy biến áp thường có hai máy?', a: 'Để có dự phòng: mỗi máy đủ cho cả tải hoặc chia tải, một máy hỏng hay bảo trì thì máy kia gánh. Đó là N+1 hoặc 2N ở tầng này.' },
+    { q: 'Tại sao không dùng điện trung thế trực tiếp vào rack?', a: 'Thiết bị IT dùng điện thấp. Điện áp cao truyền tải hiệu quả ít hao, nhưng phải hạ xuống trước khi phân phối trong nhà.' },
+    { q: 'Tổn hao không tải là gì?', a: 'Phần điện máy luôn tiêu thụ khi được cấp điện dù không có tải, để duy trì từ trường trong lõi. Máy hiệu suất cao có tổn hao này thấp hơn.' },
+  ],
+  sources: SRC_POWER,
+  colo: 'Ở colocation, máy biến áp thường thuộc nhà vận hành tòa nhà; khách chỉ quan tâm cam kết độ sẵn sàng điện trong SLA.',
+  enterprise: 'Ở doanh nghiệp, máy biến áp có thể do công ty hoặc chủ tòa nhà sở hữu; cần biết ai chịu trách nhiệm bảo trì và liên hệ khi sự cố.',
+};
+
+export const ats: Device = {
+  id: 'ats',
+  nameVi: 'Bộ chuyển nguồn tự động',
+  nameEn: 'Automatic Transfer Switch',
+  abbr: 'ATS',
+  pillar: 'power',
+  roomId: 'switch',
+  oneLiner: 'Tự phát hiện mất điện lưới, ra lệnh khởi động máy phát rồi chuyển tải sang máy phát, không bao giờ nối hai nguồn cùng lúc.',
+  upstream: [{ label: 'Nguồn thường: điện lưới qua tủ hạ thế' }, { label: 'Nguồn dự phòng: máy phát diesel', deviceId: 'genset' }],
+  downstream: [{ label: 'Tải được bảo vệ: UPS và hệ thống lạnh', deviceId: 'ups-online' }],
+  parts: [
+    { id: 'normal', label: 'Cổng nguồn thường', labelEn: 'Normal source', role: 'Nhận điện lưới. Bộ điều khiển đo điện áp và tần số ở đây để biết lưới còn tốt không.' },
+    { id: 'emergency', label: 'Cổng nguồn dự phòng', labelEn: 'Emergency source', role: 'Nhận điện máy phát. Bộ điều khiển chỉ chuyển sang khi điện áp và tần số máy phát đạt ngưỡng ổn định.' },
+    { id: 'switch', label: 'Cơ cấu đóng cắt', labelEn: 'Switching mechanism', role: 'Chuyển tiếp điểm giữa hai nguồn. Có khóa liên động cơ khí và điện để không thể đóng cả hai cùng lúc.' },
+    { id: 'controller', label: 'Bộ điều khiển', labelEn: 'Controller', role: 'Giám sát hai nguồn, phát lệnh khởi động máy phát, quản lý các thời gian trễ, quyết định chuyển và chuyển về, ghi sự kiện.' },
+    { id: 'load', label: 'Cổng ra tải', labelEn: 'Load', role: 'Đường điện ra tới tải được bảo vệ (thường là nhánh cấp cho UPS và hệ thống lạnh).' },
+    { id: 'bypass', label: 'Bypass bảo dưỡng', labelEn: 'Maintenance bypass', role: 'Đường vòng thủ công để cô lập ATS khi bảo trì mà tải vẫn có điện. Chỉ thao tác theo MOP.' },
+  ],
+  specs: [
+    { label: 'Dòng định mức', value: 'A (theo tải)', note: 'Chọn theo dòng tải lớn nhất cộng biên.' },
+    { label: 'Kiểu chuyển', value: 'Mở trước đóng sau (open transition) hoặc đóng trước mở sau (closed transition)', note: 'Kiểu đóng trước mở sau chỉ dùng khi hai nguồn đồng bộ và được phép.', needsVerify: true },
+    { label: 'Thời gian chuyển', value: 'Vài mili giây đến vài giây tùy kiểu', needsVerify: true },
+    { label: 'Thời gian trễ cài đặt', value: 'Trễ trước khi khởi động, trễ khi chuyển, trễ khi chuyển về', note: 'Tránh chuyển vì chớp lưới ngắn và để lưới ổn định rồi mới quay về.' },
+    { label: 'Số cực', value: '3 hoặc 4 cực (có đóng cắt trung tính)', note: '4 cực được dùng khi cần chuyển cả trung tính.' },
+  ],
+  failureModes: [
+    { mode: 'Không chuyển khi mất lưới', signs: 'Lưới mất, máy phát chạy nhưng tải vẫn ở nguồn thường (mất điện) hoặc ATS báo lỗi.', impact: 'Tải chỉ còn UPS, hết ắc quy là mất điện.', nocAction: 'Báo bộ phận điện khẩn, xác nhận UPS còn bao lâu, chuẩn bị leo thang. Chỉ chuyển thủ công theo MOP bởi người được ủy quyền.' },
+    { mode: 'Máy phát không khởi động', signs: 'ATS báo chờ nguồn dự phòng, thời gian khởi động vượt quá.', impact: 'Không có nguồn thay thế.', nocAction: 'Xem trạng thái máy phát, báo điện, đếm giờ ắc quy UPS, thông báo khách theo quy trình.' },
+    { mode: 'Cơ cấu kẹt hoặc hỏng tiếp điểm', signs: 'Báo lỗi cơ cấu, nóng bất thường, thao tác thử thất bại.', impact: 'Mất khả năng chuyển nguồn.', nocAction: 'Ghi lại, báo điện, lên kế hoạch bảo trì khẩn, kiểm tra dự phòng còn đủ không.' },
+    { mode: 'Chuyển qua lại liên tục (flapping)', signs: 'Nhiều lần chuyển trong thời gian ngắn khi lưới chập chờn.', impact: 'Gây nhiễu điện và mòn cơ cấu.', nocAction: 'Báo điện để kiểm tra cài đặt trễ; xem tình trạng lưới.' },
+  ],
+  answer30s: 'ATS là công tắc chuyển nguồn tự động giữa lưới và máy phát. Bộ điều khiển đo điện áp và tần số lưới, khi mất thì ra lệnh khởi động máy phát, chờ máy phát ổn định rồi chuyển tải sang, và khi lưới ổn định lại thì chuyển về sau một thời gian trễ. Khóa liên động đảm bảo không nối hai nguồn cùng lúc. Trong lúc đó UPS giữ tải nên không bị gián đoạn. NOC theo dõi máy phát lên chưa, ATS đã chuyển chưa, và leo thang nếu không.',
+  faq: [
+    { q: 'Vì sao ATS không được nối hai nguồn cùng lúc?', a: 'Hai nguồn không đồng bộ về pha, nối cùng nhau gây dòng rất lớn, hỏng thiết bị và nguy hiểm. Khóa liên động ngăn việc đó.' },
+    { q: 'Tại sao có thời gian trễ trước khi khởi động máy phát?', a: 'Để bỏ qua các lần chớp lưới ngắn vài giây; UPS đã đủ che. Nếu không sẽ khởi động máy phát không cần thiết.' },
+    { q: 'Tại sao khi lưới về còn phải chờ rồi mới chuyển lại?', a: 'Lưới vừa về có thể chưa ổn định. Chờ một lúc tránh chuyển qua lại, và để máy phát có thời gian làm nguội.' },
+  ],
+  sources: SRC_POWER,
+  colo: 'Ở colocation, thử chuyển nguồn là sự kiện cần báo khách trước vì có rủi ro dù nhỏ.',
+  enterprise: 'Ở doanh nghiệp, ATS có thể cấp cả điện chiếu sáng, thang máy; cần biết phạm vi tải ATS cấp.',
+};
+
+export const genset: Device = {
+  id: 'genset',
+  nameVi: 'Tổ máy phát điện diesel',
+  nameEn: 'Diesel generator set',
+  abbr: 'Genset',
+  pillar: 'power',
+  roomId: 'gen',
+  oneLiner: 'Động cơ diesel kéo máy phát để cấp điện khi lưới mất, nhận tải trong vài chục giây và chạy được hàng giờ đến hàng ngày nếu còn dầu.',
+  upstream: [{ label: 'Bồn dầu ngày và bồn dầu chính' }, { label: 'Ắc quy khởi động và tín hiệu khởi động từ ATS', deviceId: 'ats' }],
+  downstream: [{ label: 'Bộ chuyển nguồn ATS rồi UPS và hệ thống lạnh', deviceId: 'ats' }],
+  parts: [
+    { id: 'fuel', label: 'Bồn dầu ngày', labelEn: 'Day tank', role: 'Bồn nhỏ cạnh máy nuôi động cơ, được bơm đầy từ bồn dầu chính. Mức dầu là chỉ số quan trọng nhất khi mất lưới kéo dài.' },
+    { id: 'engine', label: 'Động cơ diesel', labelEn: 'Diesel engine', role: 'Đốt dầu tạo cơ năng quay trục. Có bộ điều tốc giữ tốc độ ổn định vì tốc độ quyết định tần số điện (50 Hz).' },
+    { id: 'alternator', label: 'Đầu phát', labelEn: 'Alternator', role: 'Nối trục động cơ, biến cơ năng thành điện xoay chiều. Bộ điều áp (AVR) giữ điện áp ổn định khi tải thay đổi.' },
+    { id: 'cooling', label: 'Két nước và quạt', labelEn: 'Radiator', role: 'Tản nhiệt của động cơ. Thiếu nước làm mát hoặc két bẩn là nguyên nhân thường gặp khiến máy phát tự tắt khi chạy lâu.' },
+    { id: 'battery', label: 'Ắc quy khởi động', labelEn: 'Starter battery', role: 'Cấp điện cho động cơ khởi động. Ắc quy yếu là nguyên nhân hàng đầu khiến máy phát không nổ khi cần. Có bộ sạc giữ đầy.' },
+    { id: 'controller', label: 'Bộ điều khiển', labelEn: 'Genset controller', role: 'Nhận lệnh khởi động, giám sát áp suất dầu, nhiệt độ, điện áp, tần số, bảo vệ và báo lỗi lên hệ thống giám sát.' },
+    { id: 'breaker', label: 'Máy cắt đầu ra', labelEn: 'Output breaker', role: 'Đóng cấp điện ra tủ khi điện áp và tần số đạt, và bảo vệ máy phát khi quá tải hoặc ngắn mạch.' },
+  ],
+  specs: [
+    { label: 'Công suất', value: 'kVA/kW, thường hai mức: liên tục (prime) và dự phòng (standby)', note: 'Nhãn hiệu mức công suất theo chuẩn ISO 8528; chọn theo mức phù hợp cách dùng.', needsVerify: true },
+    { label: 'Thời gian khởi động đến nhận tải', value: 'Khoảng 10 đến 15 giây là mục tiêu thường gặp', needsVerify: true },
+    { label: 'Mức tiêu thụ nhiên liệu', value: 'Phụ thuộc kích thước và tải', note: 'Tra bảng của hãng để tính thời gian chạy từ dung tích bồn.' },
+    { label: 'Thời gian dự trữ nhiên liệu', value: 'Theo thiết kế, ví dụ vài giờ đến vài chục giờ ở đầy tải', note: 'Phải có hợp đồng tiếp dầu khẩn cấp.', needsVerify: true },
+    { label: 'Thử định kỳ', value: 'Chạy có tải theo lịch', note: 'Chạy không tải kéo dài có hại cho máy.' },
+  ],
+  failureModes: [
+    { mode: 'Không khởi động', signs: 'Lưới mất, ATS chờ nguồn dự phòng, báo lỗi khởi động.', impact: 'Mất nguồn dự phòng; UPS cạn dần.', nocAction: 'Báo điện khẩn, xem trạng thái ắc quy khởi động, nhiên liệu, nút dừng khẩn; báo thời gian UPS còn; leo thang.' },
+    { mode: 'Chạy nhưng không nhận tải', signs: 'Điện áp hoặc tần số chưa đạt, máy cắt không đóng, ATS không chuyển.', impact: 'Giống không có máy phát.', nocAction: 'Xem thông số trên bộ điều khiển, báo điện, đếm giờ ắc quy UPS.' },
+    { mode: 'Tự tắt khi đang chạy', signs: 'Báo nhiệt độ cao, áp suất dầu thấp, hết dầu.', impact: 'Mất nguồn giữa chừng.', nocAction: 'Báo điện khẩn, kiểm tra nhiên liệu và nước làm mát, xem còn máy phát khác không.' },
+    { mode: 'Sắp hết nhiên liệu', signs: 'Mức dầu bồn ngày thấp khi mất lưới kéo dài.', impact: 'Nguy cơ dừng.', nocAction: 'Báo quản lý, kích hoạt hợp đồng tiếp dầu, tính thời gian còn lại, giảm tải nếu được phê duyệt.' },
+  ],
+  answer30s: 'Tổ máy phát gồm động cơ diesel kéo đầu phát. Khi lưới mất, ATS gửi lệnh khởi động, động cơ nổ nhờ ắc quy khởi động, đạt điện áp và tần số khoảng 10 đến 15 giây rồi máy cắt đóng và ATS chuyển tải sang. Trong lúc chờ, UPS giữ tải. Các điểm hỏng thường gặp là ắc quy khởi động yếu, thiếu dầu, thiếu nước làm mát. NOC xác nhận máy phát lên, theo dõi mức dầu và leo thang nếu không nhận tải.',
+  faq: [
+    { q: 'Vì sao máy phát hay hỏng khi cần nhất?', a: 'Vì ít chạy: ắc quy yếu, dầu cũ, rò rỉ, lỗi nhỏ tích tụ. Chạy thử có tải theo lịch và bảo trì đúng giúp phát hiện sớm.' },
+    { q: 'Vì sao cần UPS khi đã có máy phát?', a: 'Máy phát mất vài chục giây để nhận tải. UPS lấp khoảng trống đó và lọc điện.' },
+    { q: 'Vì sao chạy không tải lâu có hại?', a: 'Động cơ không đủ nóng để cháy hết nhiên liệu, gây đóng muội và cặn. Nên chạy có tải đủ để đạt nhiệt độ làm việc.' },
+  ],
+  sources: SRC_POWER,
+  colo: 'Ở colocation, khách thường hỏi cam kết thời gian chạy máy phát (số giờ nhiên liệu); NOC cần biết con số đó và mức dầu hiện tại.',
+  enterprise: 'Ở doanh nghiệp, máy phát có thể dùng chung cho cả tòa nhà; cần biết tải nào được ưu tiên.',
+};

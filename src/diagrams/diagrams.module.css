@@ -1,0 +1,35 @@
+.svg { width: 100%; height: auto; max-width: 52rem; }
+/* Trên màn hình hẹp giữ cỡ tối thiểu để chữ đọc được; khung chứa cuộn ngang. */
+@media (max-width: 44rem) { .svg { min-width: 40rem; } }
+
+.hot { cursor: pointer; outline: none; }
+.hit { fill: var(--beton); stroke: var(--draw); stroke-width: 1.5; transition: fill 0.12s; }
+.hot:hover .hit { fill: var(--beton-deep); }
+.hotOn .hit, .hot:focus-visible .hit { fill: var(--accent-wash); stroke-width: 3.5; }
+.hot:focus-visible .hit { stroke-dasharray: 8 4; }
+
+.t { font-family: var(--font-display); font-weight: 700; font-stretch: 80%; font-size: 17px; fill: var(--ink); pointer-events: none; }
+.tSmall { font-family: var(--font-display); font-weight: 600; font-stretch: 90%; font-size: 14px; fill: var(--ink-soft); pointer-events: none; }
+.tNote { font-family: var(--font-display); font-weight: 600; font-size: 14.5px; fill: var(--ink-soft); }
+
+.line { fill: none; stroke: var(--draw); stroke-width: 2; }
+.lineThin { fill: none; stroke: var(--draw); stroke-width: 1.4; }
+.lineDash { fill: none; stroke: var(--draw); stroke-width: 2; stroke-dasharray: 7 5; }
+.fill { fill: var(--draw); }
+.part { fill: none; stroke: var(--draw); stroke-width: 1.5; pointer-events: none; }
+.partSolid { fill: var(--ink); stroke: var(--draw); pointer-events: none; }
+.partWash { fill: var(--accent-wash); stroke: var(--draw); stroke-width: 1.5; pointer-events: none; }
+
+/* Dòng chảy */
+.pulse { fill: none; stroke: var(--power); stroke-width: 5; stroke-dasharray: 3 13; stroke-linecap: round; animation: pulse 1s linear infinite; pointer-events: none; }
+.coldAir { fill: none; stroke: var(--cooling); stroke-width: 3.5; stroke-dasharray: 14 9; animation: drift 1.8s linear infinite; pointer-events: none; }
+.hotAir { fill: none; stroke: var(--alert); stroke-width: 3.5; stroke-dasharray: 14 9; animation: drift 1.8s linear infinite; pointer-events: none; }
+.water { fill: none; stroke: var(--cooling); stroke-width: 4; stroke-dasharray: 22 10; animation: drift32 2.6s linear infinite; pointer-events: none; }
+.waterBack { fill: none; stroke: var(--cooling-ink); stroke-width: 4; stroke-dasharray: 22 10; animation: drift-back 2.6s linear infinite; pointer-events: none; }
+.packet { fill: none; stroke: var(--network); stroke-width: 5; stroke-dasharray: 0.1 11; stroke-linecap: round; animation: packets 0.9s linear infinite; pointer-events: none; }
+
+@keyframes pulse { to { stroke-dashoffset: -16; } }
+@keyframes drift { to { stroke-dashoffset: -23; } }
+@keyframes drift32 { to { stroke-dashoffset: -32; } }
+@keyframes drift-back { to { stroke-dashoffset: 32; } }
+@keyframes packets { to { stroke-dashoffset: -11.1; } }

@@ -1,0 +1,163 @@
+.page {
+  display: grid;
+  grid-template-columns: 23rem minmax(0, 1fr);
+  min-height: calc(100vh - 3.5rem);
+}
+
+/* ---------- Bảng điều khiển ---------- */
+.panel {
+  border-right: var(--rule) solid var(--line);
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.title { font-size: var(--step-3); }
+.lede { color: var(--ink-soft); max-width: 36ch; }
+
+.switches { display: grid; gap: var(--space-3); }
+
+.switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  grid-template-areas: 'sample name' 'sample en';
+  align-items: center;
+  column-gap: var(--space-4);
+  text-align: left;
+  background: var(--beton);
+  border: var(--rule) solid var(--line);
+  padding: var(--space-3) var(--space-4);
+}
+.switch::after {
+  /* đèn báo của công tắc */
+  content: '';
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  width: 0.6rem;
+  height: 0.6rem;
+  border: var(--rule) solid var(--line);
+  background: transparent;
+}
+.switch[aria-pressed='true']::after { background: var(--ink); }
+.switch:hover { background: var(--beton-deep); }
+
+.switch_power[aria-pressed='true'] { background: var(--power); color: var(--ink); }
+.switch_cooling[aria-pressed='true'] { background: var(--cooling); color: #fff; }
+.switch_network[aria-pressed='true'] { background: var(--network); color: #fff; }
+.switch_cooling[aria-pressed='true']::after,
+.switch_network[aria-pressed='true']::after { background: #fff; border-color: #fff; }
+.switch_cooling[aria-pressed='true'] .flowCoolingSupply { stroke: #fff; }
+.switch_cooling[aria-pressed='true'] .flowCoolingReturn { stroke: var(--cooling-wash); }
+.switch_network[aria-pressed='true'] .flowNetwork { stroke: #fff; }
+.switch_power[aria-pressed='true'] .flowPower { stroke: var(--draw); }
+
+.sample { grid-area: sample; width: 4.5rem; height: 1rem; overflow: visible; }
+.sampleConduit { fill: none; stroke: var(--draw); stroke-width: 1.5; opacity: 0.5; }
+.switchName {
+  grid-area: name;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 78%;
+  font-size: var(--step-2);
+  line-height: 1;
+}
+.switchEn { grid-area: en; font-size: var(--step--1); opacity: 0.8; }
+
+.readout { display: grid; gap: var(--space-3); max-width: 40ch; min-height: 11rem; }
+.readoutHead { font-size: var(--step-1); }
+.ifLost { border-top: var(--rule) solid var(--line); padding-top: var(--space-3); }
+.hint, .focusMeta { color: var(--ink-soft); }
+.focus { display: grid; gap: var(--space-2); }
+
+.legend { font-size: var(--step--1); color: var(--ink-soft); margin-top: auto; display: flex; gap: var(--space-2); align-items: baseline; }
+.legendBadge {
+  display: inline-grid; place-items: center; width: 1.2rem; height: 1.2rem;
+  background: var(--ink); color: var(--beton); font-weight: 800; font-size: 0.75rem;
+}
+
+/* ---------- Bản vẽ ---------- */
+.drawing { padding: var(--space-5) var(--space-5) var(--space-6); overflow-x: auto; }
+.scrollHint { display: none; font-size: var(--step--1); color: var(--ink-soft); margin-bottom: var(--space-2); }
+.svg { width: 100%; min-width: 760px; height: auto; max-height: calc(100vh - 6rem); }
+
+.groundLine { stroke: var(--draw); stroke-width: 3; }
+.hatchLine { stroke: var(--ink-faint); stroke-width: 1; }
+
+.roomBox { fill: var(--beton); stroke: var(--draw); stroke-width: 1.5; transition: fill 0.15s; }
+.roomStatic { fill: var(--beton-faint); stroke: var(--draw); stroke-width: 1.5; }
+.room { cursor: pointer; outline: none; transition: opacity 0.2s; }
+.roomDim { opacity: 0.38; }
+.labelDim { opacity: 0.38; }
+.page[data-layer] .roomRelevant .roomBox { fill: var(--accent-wash); }
+.page .roomFocus .roomBox { fill: var(--beton-deep); stroke-width: 3.5; }
+.page[data-layer] .roomFocus .roomBox { fill: var(--accent-wash); }
+
+.label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-stretch: 78%;
+  font-size: 16px;
+  fill: var(--ink);
+  stroke: var(--surface);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  pointer-events: none;
+}
+.labelMuted { font-family: var(--font-display); font-size: 15px; font-weight: 600; font-stretch: 85%; fill: var(--ink-faint); }
+.floorLabel { font-family: var(--font-display); font-size: 14px; font-weight: 700; font-stretch: 85%; fill: var(--ink-soft); }
+.edgeNote { font-family: var(--font-display); font-size: 13px; font-weight: 600; fill: var(--ink-soft); }
+.badgeBox { fill: var(--draw); }
+.badgeText { fill: var(--beton); font-family: var(--font-display); font-weight: 800; font-size: 15px; pointer-events: none; }
+
+.glyphs { fill: none; stroke: var(--draw); stroke-width: 1.4; opacity: 0.5; pointer-events: none; }
+
+/* ---------- Ba kiểu đường dẫn ---------- */
+.flowGroup { pointer-events: none; transition: opacity 0.25s; }
+.flowOff { opacity: 0.12; }
+.flowOff path { animation-play-state: paused; }
+
+.conduit { fill: none; stroke: var(--draw); stroke-width: 1.5; opacity: 0.55; }
+.fiber { fill: none; stroke: var(--draw); stroke-width: 1; opacity: 0.4; }
+
+/* Điện: xung ngắn chạy trên dây liền */
+.flowPower {
+  fill: none; stroke: var(--power); stroke-width: 4;
+  stroke-dasharray: 3 13; stroke-linecap: round;
+  animation: pulse 1s linear infinite;
+}
+.flowOn .flowPower { stroke-width: 5.5; }
+.nodePower { fill: var(--draw); }
+
+/* Lạnh: hai nét song song, cấp và hồi chạy ngược chiều, chậm */
+.flowCoolingSupply, .flowCoolingReturn { fill: none; stroke-width: 3.5; stroke-dasharray: 22 10; stroke-linecap: butt; }
+.flowCoolingSupply { stroke: var(--cooling); animation: drift 2.6s linear infinite; }
+.flowCoolingReturn { stroke: var(--cooling-ink); animation: drift-back 2.6s linear infinite; }
+.flowOn .flowCoolingSupply, .flowOn .flowCoolingReturn { stroke-width: 5; }
+.nodeCooling { fill: var(--beton); stroke: var(--cooling); stroke-width: 3; }
+
+/* Mạng: chấm rời, gói dữ liệu */
+.flowNetwork {
+  fill: none; stroke: var(--network); stroke-width: 5;
+  stroke-dasharray: 0.1 11; stroke-linecap: round;
+  animation: packets 0.9s linear infinite;
+}
+.flowOn .flowNetwork { stroke-width: 7; }
+.nodeNetwork { fill: var(--network); }
+
+@keyframes pulse { to { stroke-dashoffset: -16; } }
+@keyframes drift { to { stroke-dashoffset: -32; } }
+@keyframes drift-back { to { stroke-dashoffset: 32; } }
+@keyframes packets { to { stroke-dashoffset: -11.1; } }
+
+@media (max-width: 900px) {
+  .page { grid-template-columns: 1fr; }
+  .panel { border-right: 0; border-bottom: var(--rule) solid var(--line); }
+  .switches { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .switch { grid-template-columns: 1fr; grid-template-areas: 'sample' 'name' 'en'; row-gap: var(--space-1); }
+  .readout { min-height: 0; }
+  .scrollHint { display: block; }
+}

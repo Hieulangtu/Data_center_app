@@ -1,0 +1,148 @@
+export interface Domain {
+  name: string;
+  /** Trọng số trong đề thi (nếu có công bố), ví dụ "20%" */
+  weight?: string;
+  topics: string[];
+  /** Mô-đun hoặc bài trong app phủ nội dung này (id mô-đun) */
+  module?: string;
+  /** Các bài cụ thể phủ miền này (id bài học) */
+  lessons?: string[];
+  /** Phần của miền này chưa có bài riêng trong app (nói thẳng để người học biết học thêm ở đâu) */
+  gaps?: string;
+}
+
+export interface LearningPath {
+  id: string;
+  title: string;
+  cert: string;
+  blurb: string;
+  /** 'ready': đã có bài; 'building': đang dựng; 'planned': đã lên kế hoạch */
+  status: 'ready' | 'building' | 'planned';
+  /** Mô-đun bài học thuộc lộ trình này (id trong lessons) */
+  modules: string[];
+  accent: 'power' | 'cooling' | 'network' | 'primary';
+  /** Blueprint chính thức, dùng để đối chiếu độ phủ. Luôn cần kiểm chứng với nguồn chính thức. */
+  blueprint: Domain[];
+  blueprintSource: string;
+  honestNote: string;
+}
+
+export const PATHS: LearningPath[] = [
+  {
+    id: 'dc-core',
+    title: 'Nền tảng Data Center',
+    cert: 'Nền cho CDCP và phỏng vấn NOC',
+    blurb: 'Tổng quan, ba trụ cột, bố cục, Tier, dự phòng, PUE. Điểm xuất phát cho mọi thứ còn lại.',
+    status: 'ready',
+    modules: ['m0', 'm1', 'm1e', 'm2', 'm3', 'm4', 'm5', 'm6'],
+    accent: 'primary',
+    blueprint: [],
+    blueprintSource: '',
+    honestNote: 'Đã có 17 bài tổng quan, 8 bài Điện, 10 bài Điện nâng cao, 15 bài Lạnh (gồm nguyên lý điều hòa, chiller vận hành từng bước, staging và free cooling), 30 bài Mạng (CCNA, CCNP và mạng data center), 17 bài Vận hành NOC (gồm cả an ninh ra vào, chữa cháy và EPO), 7 bài Máy chủ, lưu trữ, ảo hóa và 5 bài Thiết kế, cáp, bền vững, chi phí, tuân thủ. Phần luyện tập có câu hỏi trắc nghiệm và phỏng vấn, ca trực mô phỏng, hàng đợi ticket và lab mạng.',
+  },
+  {
+    id: 'cdcp',
+    title: 'CDCP: Certified Data Centre Professional',
+    cert: 'EPI (Enterprise Products Integration)',
+    blurb: 'Chứng chỉ nền về thiết kế, hạ tầng và vận hành data center.',
+    status: 'ready',
+    modules: ['m0', 'm1', 'm1e', 'm2', 'm3', 'm4', 'm5', 'm6'],
+    accent: 'primary',
+    blueprint: [
+      { name: 'Tổng quan và khái niệm data center', topics: ['Các loại và thành phần', 'Tier và dự phòng', 'Các chuẩn liên quan'], module: 'm0' },
+      { name: 'Điện', topics: ['Phân phối, UPS, máy phát, nối đất', 'Dự phòng và giám sát điện'], module: 'm1e' },
+      { name: 'Làm mát', topics: ['Luồng khí', 'CRAC/CRAH, chiller', 'Môi trường (nhiệt độ, độ ẩm)'], module: 'm2' },
+      { name: 'Cáp và kết nối', topics: ['Cáp có cấu trúc', 'Quang và đồng', 'Quản lý cáp'], module: 'm6' },
+      { name: 'Phòng cháy, an ninh, an toàn', topics: ['Phát hiện và chữa cháy', 'Kiểm soát ra vào'], module: 'm4' },
+      { name: 'Vận hành và bảo trì', topics: ['Quy trình', 'Giám sát', 'Quản lý thay đổi'], module: 'm4' },
+    ],
+    blueprintSource: 'Danh sách chủ đề là tổng hợp theo mô tả công khai của chương trình CDCP. Cần đối chiếu với đề cương chính thức của EPI trước khi coi là đầy đủ.',
+    honestNote: 'Chương trình CDCP có giáo trình riêng, có bản quyền. App này dạy các chủ đề tương ứng bằng lời diễn đạt riêng; nó không thay thế giáo trình chính thức và không đảm bảo đạt chứng chỉ.',
+  },
+  {
+    id: 'cdfom',
+    title: 'CDFOM: Certified Data Centre Facilities Operations Manager',
+    cert: 'EPI, chứng nhận bởi EXIN',
+    blurb: 'Chứng chỉ cho người quản lý vận hành cơ sở data center. Khóa 3 ngày; thi 60 câu trắc nghiệm trong 90 phút, đóng tài liệu, cần đúng 42 câu (70%); hiệu lực 3 năm. Nên học CDCP trước.',
+    status: 'ready',
+    modules: ['m4', 'm6', 'm7'],
+    accent: 'primary',
+    blueprint: [
+      { name: 'Service Level Management', topics: ['Danh mục dịch vụ, phân tích nhu cầu', 'SLA, OLA, hợp đồng nhà cung cấp', 'Cải tiến dịch vụ (SIP), báo cáo'], module: 'm7', lessons: ['m7-service', 'm4-sla', 'm4-itil'] },
+      { name: 'The Data Center Organization', topics: ['Vai trò, RACI, cơ cấu đội', 'Ca kíp, kỹ năng, đào tạo', 'Thuê ngoài'], module: 'm7', lessons: ['m7-fm-role', 'm7-people', 'm7-staffing', 'm4-role'] },
+      { name: 'Managing Safety & Statutory Requirements', topics: ['Đánh giá rủi ro công việc, RAMS', 'Giấy phép làm việc, LOTO', 'Yêu cầu pháp lý, phòng cháy'], module: 'm7', lessons: ['m7-ohs', 'm1-safe', 'm4-fire'] },
+      { name: 'Managing Physical Security', topics: ['Quyền ra vào, rà soát', 'Kỹ thuật xã hội', 'Sự cố an ninh'], module: 'm7', lessons: ['m7-secmgmt', 'm4-access', 'm6-security-tech'] },
+      { name: 'Facilities Management', topics: ['Chiến lược bảo trì, CMMS', 'Công suất, tài sản, vòng đời', 'Ngân sách, nhà thầu'], module: 'm7', lessons: ['m7-maintenance', 'm4-capacity', 'm7-budget', 'm6-warranty', 'm6-commissioning'] },
+      { name: 'Data Center Operations', topics: ['Quy trình sự cố, thay đổi, vấn đề', 'Bàn giao ca, tài liệu SOP', 'MAC, nghiệm thu'], module: 'm4', lessons: ['m4-incident', 'm4-change', 'm4-handover', 'm4-docs', 'm4-rca', 'm7-projects', 'm6-commissioning'] },
+      { name: 'Monitoring / Reporting / Control', topics: ['BMS, DCIM, ngưỡng cảnh báo', 'Chỉ số và báo cáo', 'Kiểm toán, PDCA'], module: 'm7', lessons: ['m4-monitor', 'm7-kpi', 'm4-sla', 'm6-elv', 'm6-sensing'] },
+      { name: 'Project Management', topics: ['WBS, đường găng, Gantt', 'Theo dõi EV, SPI, CPI', 'Kiểm soát thay đổi phạm vi'], module: 'm7', lessons: ['m7-projects', 'm7-schedule'] },
+      { name: 'Environment Sustainability', topics: ['PUE, WUE, CUE', 'ISO 14001 và 50001', 'Chất làm lạnh, rác thải điện tử'], module: 'm6', lessons: ['m6-green', 'm7-envmgmt'] },
+      { name: 'Organizational Resilience', topics: ['Kế hoạch liên tục kinh doanh', 'Ứng phó khẩn cấp, diễn tập'], module: 'm4', lessons: ['m4-risk', 'm7-emergency'] },
+      { name: 'Governance, Risk and Compliance', topics: ['Chính sách, sổ tuân thủ', 'Kiểm toán nội bộ, ba tuyến', 'Chứng nhận và kiểm toán ngoài'], module: 'm7', lessons: ['m7-grc', 'm6-compliance', 'm4-risk'] },
+    ],
+    blueprintSource: 'Tên 11 miền, thời lượng và thông tin thi lấy từ trang công khai của EPI (epi-ap.com/cdfom) và trang của EXIN. Hai trang này chỉ liệt kê miền và một vài ý nhỏ; giáo trình chi tiết có bản quyền, chỉ có khi đăng ký khóa học. Chủ đề con trong bảng là suy luận từ tên miền và thực hành ngành, cần đối chiếu với giáo trình chính thức.',
+    honestNote: 'Cả 11 miền đã có bài tương ứng ở m4, m6, m7. Điều chưa làm được: xác nhận từng chủ đề con theo giáo trình chính thức, vì giáo trình chỉ phát cho người học khóa. Nên học CDCP trước. Trước kỳ thi, hãy đăng ký khóa chính thức hoặc xin đề cương chi tiết từ đơn vị đào tạo, rồi đánh dấu chủ đề còn thiếu. Con số thi (60 câu, 90 phút, 42 câu đúng) lấy từ EPI và EXIN; một số trang đơn vị đào tạo ghi 45 câu, hãy xác nhận khi đăng ký.',
+  },
+  {
+    id: 'ccna',
+    title: 'CCNA 200-301',
+    cert: 'Cisco Certified Network Associate',
+    blurb: 'Nền tảng mạng: từ OSI đến định tuyến, dịch vụ IP, bảo mật và tự động hóa.',
+    status: 'ready',
+    modules: ['m3'],
+    accent: 'network',
+    blueprint: [
+      { name: 'Network Fundamentals', weight: '20%', topics: ['Vai trò thiết bị mạng', 'Mô hình TCP/IP và OSI', 'Cáp và giao diện', 'IPv4, IPv6', 'Ảo hóa, wireless cơ bản'], lessons: ['m3-intro', 'm3-osi', 'm3-phys', 'm3-switch', 'm3-ip', 'm3-ipv6'] },
+      { name: 'Network Access', weight: '20%', topics: ['VLAN, trunk 802.1Q', 'STP/RSTP', 'EtherChannel/LACP', 'CDP, LLDP', 'Wireless AP, WLC'], lessons: ['m3-vlan', 'm3-stp', 'm3-wlan'] },
+      { name: 'IP Connectivity', weight: '25%', topics: ['Bảng định tuyến', 'Static route', 'OSPFv2 đơn vùng', 'FHRP'], lessons: ['m3-routing'] },
+      { name: 'IP Services', weight: '10%', topics: ['NAT/PAT', 'NTP', 'DHCP, DNS', 'SNMP, syslog', 'QoS cơ bản'], lessons: ['m3-services'] },
+      { name: 'Security Fundamentals', weight: '15%', topics: ['Khái niệm bảo mật', 'ACL', 'Port security, DHCP snooping, DAI', 'VPN, wireless security'], lessons: ['m3-security', 'm3-wlan'] },
+      { name: 'Automation and Programmability', weight: '10%', topics: ['SDN, controller', 'REST API, JSON', 'Công cụ quản lý cấu hình'], lessons: ['m3-auto'] },
+    ],
+    blueprintSource: 'Trọng số theo blueprint CCNA 200-301 (phiên bản 1.1) mà tôi biết. Cisco có thể đã cập nhật; phải đối chiếu với trang chính thức của Cisco trước khi dựa vào.',
+    honestNote: 'Để thi CCNA, đọc lý thuyết là chưa đủ: bạn cần thực hành cấu hình và làm đề thử. App có các bài phần CCNA (kèm máy tính mạng con và sơ đồ spine-leaf) phủ cả sáu miền, và phòng thực hành lệnh mô phỏng (Ôn tập, Lab mạng, 28 bài, gồm cả lab CCNP). Lab mô phỏng chỉ luyện lệnh; phần cấu hình trên Packet Tracer hoặc CML và đề thử chính thức bạn vẫn phải làm riêng.',
+  },
+  {
+    id: 'ccnp',
+    title: 'CCNP Enterprise / Data Center',
+    cert: 'Cisco Certified Network Professional',
+    blurb: 'Tầng chuyên sâu: kiến trúc, hạ tầng, bảo đảm mạng, bảo mật và tự động hóa. Nhánh Data Center thêm DCCOR.',
+    status: 'ready',
+    modules: ['m3'],
+    accent: 'network',
+    blueprint: [
+      { name: 'ENCOR 350-401: Architecture', weight: '15%', topics: ['Thiết kế mạng doanh nghiệp', 'Wireless', 'Khái niệm SD-WAN và SD-Access'], lessons: ['m3-dcnet', 'm3-wlan', 'm3-sdwan'] },
+      { name: 'ENCOR: Virtualization', weight: '10%', topics: ['Máy ảo, container', 'VRF, GRE, IPsec tunnel'], lessons: ['m5-virt', 'm3-tunnel'] },
+      { name: 'ENCOR: Infrastructure', weight: '30%', topics: ['L2: STP, EtherChannel', 'L3: OSPF, EIGRP, BGP', 'Wireless', 'IP services (NTP, NAT, FHRP, multicast)'], lessons: ['m3-stp', 'm3-routing', 'm3-ospf-adv', 'm3-eigrp', 'm3-bgp', 'm3-services', 'm3-multicast', 'm3-qos'] },
+      { name: 'ENCOR: Network Assurance', weight: '10%', topics: ['Chẩn đoán, SPAN', 'IP SLA, NetFlow, SNMP, syslog'], lessons: ['m3-assurance', 'm3-ops'] },
+      { name: 'ENCOR: Security', weight: '20%', topics: ['Bảo mật thiết bị, ACL', 'AAA, 802.1X', 'Bảo mật wireless'], lessons: ['m3-security', 'm3-wlan'] },
+      { name: 'ENCOR: Automation', weight: '15%', topics: ['Python cơ bản', 'JSON, REST, NETCONF, RESTCONF', 'Ansible, Terraform (khái niệm)'], lessons: ['m3-auto', 'm3-python'] },
+      { name: 'DCCOR 350-601: Network', weight: '25%', topics: ['VXLAN EVPN', 'vPC', 'Fabric, ACI'], lessons: ['m3-dcnet', 'm3-stp', 'm3-vxlan', 'm3-aci'] },
+      { name: 'DCCOR: Compute', weight: '25%', topics: ['UCS', 'Ảo hóa'], lessons: ['m3-ucs', 'm5-virt', 'm5-server'] },
+      { name: 'DCCOR: Storage Network', weight: '20%', topics: ['Fibre Channel, FCoE', 'Zoning, VSAN'], lessons: ['m3-storagenet', 'm5-storage'] },
+      { name: 'DCCOR: Automation', weight: '15%', topics: ['API, công cụ tự động hóa'], lessons: ['m3-auto', 'm3-python'] },
+      { name: 'DCCOR: Security', weight: '15%', topics: ['Bảo mật data center'], lessons: ['m3-security', 'm3-aci'] },
+    ],
+    blueprintSource: 'Trọng số theo blueprint ENCOR 350-401 và DCCOR 350-601 mà tôi biết; chứng chỉ CCNP còn cần một kỳ thi chuyên đề (concentration) ngoài kỳ thi core. Cần đối chiếu với Cisco vì có thể đã cập nhật.',
+    honestNote: 'CCNP rộng và sâu hơn CCNA rất nhiều, cần lab nhiều. Mục tiêu thực tế: làm CCNA trước. App có bài cho từng miền ENCOR (OSPF nhiều vùng, EIGRP, multicast, QoS, VRF-GRE-IPsec, SD-WAN và SD-Access, giám sát, Python) và DCCOR (VXLAN EVPN, ACI, UCS, mạng lưu trữ). Đây là bài khái niệm để hiểu và trả lời phỏng vấn; để thi cần lab cấu hình thật và đề cương Cisco hiện hành.',
+  },
+  {
+    id: 'noc',
+    title: 'Vận hành NOC',
+    cert: 'Kỹ năng nghề, không phải chứng chỉ',
+    blurb: 'Giám sát, quản lý sự cố, escalation, bàn giao ca. Phần trực tiếp cho thực tập và phỏng vấn.',
+    status: 'ready',
+    modules: ['m4'],
+    accent: 'cooling',
+    blueprint: [
+      { name: 'Vai trò, ca trực, giám sát', topics: ['NOC, SOC, CERT, các bậc hỗ trợ', 'BMS, EPMS, DCIM, NMS, SNMP, Modbus, BACnet', 'Cảnh báo và chống mệt mỏi vì cảnh báo'], module: 'm4' },
+      { name: 'Quản lý sự cố và escalation', topics: ['Vòng đời sự cố, P1-P4, bridge', 'Cây gọi, chuyển bậc, thông báo'], module: 'm4' },
+      { name: 'Quản lý thay đổi và rủi ro', topics: ['Thay đổi chuẩn, thông thường, khẩn cấp, CAB, MOP', 'Sổ rủi ro, SPOF, FMEA, BIA, RTO, RPO, DR'], module: 'm4' },
+      { name: 'Bàn giao, tài liệu, RCA, SLA', topics: ['Bàn giao ca', 'SOP, MOP, EOP, runbook, KB', 'RCA và postmortem', 'SLA, MTTR, MTBF'], module: 'm4' },
+      { name: 'Công suất, an ninh, an toàn', topics: ['Công suất, CMDB, vòng đời', 'Ra vào, smart hands, giấy phép làm việc', 'Phát hiện và chữa cháy, EPO'], module: 'm4' },
+      { name: 'Thực hành và nghề nghiệp', topics: ['Tám kịch bản xử lý', 'Giao tiếp, tiếng Anh', 'Lộ trình 90 ngày, chứng chỉ, sang SOC/CERT'], module: 'm4' },
+    ],
+    blueprintSource: 'Đây là khung năng lực tổng hợp, không phải chứng chỉ. Tham chiếu: ITIL 4, ISO/IEC 20000-1, ISO 31000, ISO 22301.',
+    honestNote: 'Có 17 bài. Quy trình thật (tên mức ưu tiên, thời gian SLA, mẫu biểu, công cụ) khác nhau ở từng nơi: hãy hỏi tài liệu nội bộ của công ty và coi bài học là khung để hiểu.',
+  },
+];
