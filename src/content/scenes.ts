@@ -42,8 +42,8 @@ export const SCENES: Scene[] = [
 
   scene('fuel', 4, 2,
     [['fill-point', 0, 0, 'valve'], ['bulk-tank', 1, 0, 'tank', 2, 1], ['fuel-level', 3, 0, 'level'],
-      ['fuel-bund', 0, 1, 'bund'], ['fuel-polish', 1, 1, 'filter'], ['fuel-pump', 2, 1, 'pump']],
-    [['fill-point', 'bulk-tank', 'fuel', 'Xe bồn'], ['fuel-level', 'bulk-tank', 'signal', 'Mức dầu'], ['bulk-tank', 'fuel-polish', 'fuel'], ['bulk-tank', 'fuel-pump', 'fuel', 'Lên bể ngày']]),
+      ['fuel-bund', 0, 1, 'bund'], ['fuel-polish', 1, 1, 'filter'], ['fuel-pump', 2, 1, 'pump'], ['foam-system', 3, 1, 'chem']],
+    [['fill-point', 'bulk-tank', 'fuel', 'Xe bồn'], ['fuel-level', 'bulk-tank', 'signal', 'Mức dầu'], ['bulk-tank', 'fuel-polish', 'fuel'], ['bulk-tank', 'fuel-pump', 'fuel', 'Lên bể ngày'], ['foam-system', 'bulk-tank', 'signal', 'Bọt khi có cháy']]),
 
   scene('ups', 5, 2,
     [['ups-input', 0, 0, 'cabinet'], ['ups-online', 1, 0, 'ups', 2, 1], ['db-ups', 3, 0, 'esdb'], ['epo', 4, 0, 'box'],
@@ -97,10 +97,12 @@ export const SCENES: Scene[] = [
       ['water-treat', 2, 1, 'chem'], ['free-cool', 5, 1, 'hx']],
     [['chiller', 'cwp', 'cooling', 'Nước giải nhiệt'], ['cwp', 'cooling-tower', 'cooling'], ['water-treat', 'cwp', 'cooling', 'Hóa chất'], ['plant-ctrl', 'cooling-tower', 'signal'], ['free-cool', 'cooling-tower', 'cooling']]),
 
-  scene('fire', 4, 2,
-    [['smoke-det', 0, 0, 'detector'], ['vesda', 1, 0, 'detector'], ['preaction', 2, 0, 'valve'],
-      ['facp', 0, 1, 'facp', 2, 1], ['gas-release', 2, 1, 'dcpanel'], ['gas-cyl', 3, 1, 'cylinder']],
-    [['smoke-det', 'facp', 'signal', 'Báo khói'], ['vesda', 'facp', 'signal'], ['facp', 'gas-release', 'signal', 'Lệnh xả'], ['gas-release', 'gas-cyl', 'signal'], ['gas-release', 'preaction', 'signal']]),
+  scene('fire', 4, 3,
+    [['smoke-det', 0, 0, 'detector'], ['vesda', 1, 0, 'detector'], ['preaction', 2, 0, 'valve'], ['sounder-strobe', 3, 0, 'sensor'],
+      ['facp', 0, 1, 'facp', 2, 1], ['gas-release', 2, 1, 'dcpanel'], ['gas-cyl', 3, 1, 'cylinder'],
+      ['gas-nozzle', 0, 2, 'valve'], ['relief-vent', 1, 2, 'box'], ['fire-damper', 2, 2, 'valve'], ['abort-manual', 3, 2, 'box']],
+    [['smoke-det', 'facp', 'signal', 'Báo khói'], ['vesda', 'facp', 'signal'], ['facp', 'gas-release', 'signal', 'Lệnh xả'], ['gas-release', 'gas-cyl', 'signal'], ['gas-release', 'preaction', 'signal'],
+      ['facp', 'sounder-strobe', 'signal', 'Còi đèn'], ['facp', 'fire-damper', 'signal', 'Đóng van gió'], ['abort-manual', 'gas-release', 'signal', 'Hủy hoặc xả tay']]),
 
   scene('water', 3, 2,
     [['water-tank', 0, 0, 'tank', 1, 2], ['makeup-pump', 1, 0, 'pump'], ['fire-pump', 1, 1, 'pump'], ['jockey-pump', 2, 1, 'pump']],

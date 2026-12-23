@@ -210,6 +210,20 @@ export const FIGURES_OPS: Record<string, Figure> = {
       ],
     },
   },
+  'foam-chain': {
+    alt: 'Chuỗi tạo bọt chữa cháy từ nước và chất tạo bọt đến lớp bọt phủ mặt dầu',
+    caption: 'Bọt chữa cháy là nước trộn chất tạo bọt, hút không khí để nở thành bọt, rồi phủ lên mặt dầu để cách ly không khí. Dùng cho dầu diesel, không dùng cho phòng máy chủ.',
+    spec: {
+      kind: 'flow',
+      nodes: [
+        { t: 'Nước chữa cháy', s: 'từ bể và bơm chữa cháy', tone: 'cooling' },
+        { t: 'Bộ định lượng', s: 'trộn chất tạo bọt theo tỷ lệ cài sẵn (proportioner)', tone: 'primary' },
+        { t: 'Dung dịch bọt', s: 'nước cộng chất tạo bọt, chưa có không khí', tone: 'neutral' },
+        { t: 'Buồng bọt hoặc đầu phun', s: 'hút không khí vào để nở thành bọt', tone: 'power' },
+        { t: 'Lớp bọt phủ mặt dầu', s: 'cách ly không khí, chặn hơi, làm mát', tone: 'ok' },
+      ],
+    },
+  },
   'fire-sequence': {
     alt: 'Chuỗi hoạt động khi có cháy trong phòng máy',
     caption: 'Hệ chữa cháy khí cho phép người rời đi và có nút giữ hoặc hủy (hold, abort) trước khi xả. Không vào lại cho đến khi có người được phép đo và cho phép.',

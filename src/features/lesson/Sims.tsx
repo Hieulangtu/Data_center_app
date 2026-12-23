@@ -5,6 +5,8 @@ import { ChillerRun, ChillerStaging } from './ChillerSims.tsx';
 import { ElvFlow, SensorQuality, CctvPlanner } from './ElvSims.tsx';
 import { CxLadder, WarrantyWho } from './CxSims.tsx';
 import { SpineLeaf } from './NetworkSims.tsx';
+import { GasRoom } from './GasSims.tsx';
+import { PreactionSim } from './WaterFireSims.tsx';
 
 export function Sim({ id }: { id: SimId }) {
   switch (id) {
@@ -23,5 +25,7 @@ export function Sim({ id }: { id: SimId }) {
     case 'cctv-planner': return <CctvPlanner />;
     case 'cx-ladder': return <CxLadder />;
     case 'warranty-who': return <WarrantyWho />;
+    case 'gas-room': return <GasRoom />;
+    case 'preaction-valve': return <PreactionSim />;
   }
 }
