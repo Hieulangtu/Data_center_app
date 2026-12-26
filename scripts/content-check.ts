@@ -10,8 +10,8 @@ import { SPECS } from '../src/diagrams/specs.ts';
 import { DEVICES, ROOMS, DEVICE_BY_ID, ROOM_BY_ID, LESSONS, LESSON_BY_ID, MODULES, QUESTIONS, PHOTOS, FIGURES } from '../src/content/index.ts';
 import { PATHS } from '../src/content/paths.ts';
 
-const SIM_IDS = ['power-chain', 'dual-feed', 'gen-sequence', 'ups-modes', 'refrig-cycle', 'chilled-loop', 'aisle', 'spine-leaf', 'chiller-run', 'chiller-staging', 'elv-flow', 'sensor-quality', 'cctv-planner', 'cx-ladder', 'warranty-who', 'gas-room', 'preaction-valve'];
-const WIDGET_IDS = ['availability', 'pue', 'redundancy', 'units', 'power3', 'battery', 'airflow', 'chwflow', 'cop', 'voltdrop', 'scc', 'pfc', 'subnet', 'oversub', 'priority', 'risk', 'raid', 'tco', 'glossary', 'pmplan', 'rackplan', 'cpm', 'shiftstaff'];
+const SIM_IDS = ['power-chain', 'dual-feed', 'gen-sequence', 'ups-modes', 'refrig-cycle', 'chilled-loop', 'aisle', 'spine-leaf', 'chiller-run', 'chiller-staging', 'elv-flow', 'sensor-quality', 'cctv-planner', 'cx-ladder', 'warranty-who', 'gas-room', 'preaction-valve', 'home-switch', 'home-meter', 'home-motor', 'home-fault'];
+const WIDGET_IDS = ['availability', 'pue', 'redundancy', 'units', 'power3', 'battery', 'airflow', 'chwflow', 'cop', 'voltdrop', 'scc', 'pfc', 'subnet', 'oversub', 'priority', 'risk', 'raid', 'tco', 'glossary', 'pmplan', 'rackplan', 'cpm', 'shiftstaff', 'houseload'];
 
 const errors: string[] = [];
 const err = (m: string) => errors.push(m);

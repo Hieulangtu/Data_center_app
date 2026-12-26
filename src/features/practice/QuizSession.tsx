@@ -6,7 +6,7 @@ import { useProgress } from '../../lib/progress.ts';
 import { QuizCard } from './QuizCard.tsx';
 import styles from './Practice.module.css';
 
-const TOPICS: { id: 'all' | Question['pillar']; label: string }[] = [
+const TOPICS: { id: 'all' | 'home' | Question['pillar']; label: string }[] = [
   { id: 'all', label: 'Tất cả' },
   { id: 'facility', label: 'Tổng quan' },
   { id: 'power', label: 'Điện' },
@@ -14,7 +14,11 @@ const TOPICS: { id: 'all' | Question['pillar']; label: string }[] = [
   { id: 'network', label: 'Mạng' },
   { id: 'ops', label: 'Vận hành NOC' },
   { id: 'safety', label: 'An toàn' },
+  { id: 'home', label: 'Điện dân dụng' },
 ];
+
+/** Câu điện dân dụng có chủ đề riêng, không trộn vào "Điện" của data center */
+const isHome = (q: Question) => q.lessonId?.startsWith('m1h-') ?? false;
 const COUNTS = [5, 10, 20];
 
 function pick<T>(arr: T[], n: number): T[] {
@@ -34,7 +38,7 @@ export function QuizSession() {
   const [i, setI] = useState(0);
   const [score, setScore] = useState(0);
 
-  const pool = QUESTIONS.filter((q) => q.kind === 'mcq' && (topic === 'all' || q.pillar === topic));
+  const pool = QUESTIONS.filter((q) => q.kind === 'mcq' && (topic === 'all' || (topic === 'home' ? isHome(q) : q.pillar === topic && !isHome(q))));
 
   if (!run) {
     return (

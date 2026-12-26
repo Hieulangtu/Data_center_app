@@ -13,6 +13,7 @@ import { QUESTIONS12 } from './bank12.ts';
 import { QUESTIONS13 } from './bank13.ts';
 import { QUESTIONS14 } from './bank14.ts';
 import { QUESTIONS15 } from './bank15.ts';
+import { QUESTIONS16 } from './bank16.ts';
 
 /* ---------- Trắc nghiệm ---------- */
 const MCQ: Question[] = [
@@ -363,5 +364,5 @@ const INTERVIEW: Question[] = [
   },
 ];
 
-export const QUESTIONS: Question[] = [...MCQ, ...INTERVIEW, ...QUESTIONS2, ...QUESTIONS3, ...QUESTIONS4, ...QUESTIONS5, ...QUESTIONS6, ...QUESTIONS7, ...QUESTIONS8, ...QUESTIONS9, ...QUESTIONS10, ...QUESTIONS11, ...QUESTIONS12, ...QUESTIONS13, ...QUESTIONS14, ...QUESTIONS15];
+export const QUESTIONS: Question[] = [...MCQ, ...INTERVIEW, ...QUESTIONS2, ...QUESTIONS3, ...QUESTIONS4, ...QUESTIONS5, ...QUESTIONS6, ...QUESTIONS7, ...QUESTIONS8, ...QUESTIONS9, ...QUESTIONS10, ...QUESTIONS11, ...QUESTIONS12, ...QUESTIONS13, ...QUESTIONS14, ...QUESTIONS15, ...QUESTIONS16];
 export const QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));

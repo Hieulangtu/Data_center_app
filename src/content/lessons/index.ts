@@ -27,6 +27,8 @@ import { MODULE8_A } from './module8a.ts';
 import { MODULE8_B } from './module8b.ts';
 import { MODULE9_A } from './module9a.ts';
 import { MODULE9_B } from './module9b.ts';
+import { MODULE1H_A } from './module1h.ts';
+import { MODULE1H_B } from './module1h2.ts';
 
 export const MODULES: ModuleMeta[] = [
   { id: 'm0', title: 'Tổng quan Data Center', blurb: 'Data center là gì, lịch sử, các loại, vai trò, ba trụ cột, hành trình điện-lạnh-mạng, bố cục, rack và nhãn, phòng cháy chữa cháy (khí sạch, nước, bọt), Tier, dự phòng, PUE, vòng đời, đơn vị, sự cố điển hình, ngày đầu đi làm, bảng thuật ngữ.' },
@@ -40,6 +42,7 @@ export const MODULES: ModuleMeta[] = [
   { id: 'm7', title: 'Quản lý vận hành cơ sở (nền cho CDFOM)', blurb: 'Theo 11 miền của CDFOM: mức dịch vụ và SLA, vai trò và RACI, bảo trì và CMMS, con người, ca kíp và đào tạo, an toàn lao động và giấy phép làm việc, an ninh và kỹ thuật xã hội, dự án và đường găng, ngân sách và nhà thầu, ứng phó khẩn cấp, môi trường, quản trị rủi ro và tuân thủ, chỉ số và kiểm toán, kế hoạch ôn thi.' },
   { id: 'm8', title: 'SOC Tier 1: triage và vận hành cảnh báo', blurb: 'Từ NOC sang SOC. Vai trò SOC và ba bậc, nền an ninh, Kill Chain và MITRE ATT&CK, nhật ký Windows và Linux, SIEM, triage cảnh báo, phân tích mạng, máy trạm và EDR, email lừa đảo, threat intelligence, chuyển giao sự cố cho Tier 2.' },
   { id: 'm9', title: 'SOC Tier 2: điều tra và ứng phó sự cố', blurb: 'Tư duy điều tra, pivot và dòng thời gian, Windows và Active Directory, mã độc cơ bản, pháp y số, ngăn chặn và khôi phục, kỹ thuật phát hiện và SOAR, an ninh riêng của data center, chỉ số và báo cáo, lộ trình và chứng chỉ. Nên học sau Tier 1.' },
+  { id: 'm1h', title: 'Điện dân dụng thực hành: nghề tay trái', blurb: 'Cho việc sửa điện gia đình và kiếm thêm: an toàn, dụng cụ và đo, dây và mối nối, tủ aptomat, chọn dây, công tắc và đèn cầu thang, thiết bị công suất lớn, nối đất, đi dây, khởi động từ, tìm lỗi, nhận việc. Không nằm trong lộ trình NOC.' },
 ];
 
 /** Các mô-đun sẽ có (chưa có bài). Hiển thị ở trang Bài học để người học thấy lộ trình. */
@@ -76,5 +79,5 @@ const M9_ORDER = ['m9-t2-role', 'm9-investigation', 'm9-windows-ad', 'm9-malware
 const M9_ALL = [...MODULE9_A, ...MODULE9_B];
 const m9Sorted = M9_ORDER.map((id) => M9_ALL.find((l) => l.id === id)).filter((l): l is Lesson => l !== undefined);
 
-export const LESSONS: Lesson[] = [...m0Sorted, ...MODULE1, ...MODULE1E_A, ...MODULE1E_B, ...m2Sorted, ...m3Sorted, ...MODULE4_A, ...MODULE4_B, ...MODULE4_C, ...MODULE5, ...m6Sorted, ...m7Sorted, ...m8Sorted, ...m9Sorted];
+export const LESSONS: Lesson[] = [...m0Sorted, ...MODULE1, ...MODULE1E_A, ...MODULE1E_B, ...m2Sorted, ...m3Sorted, ...MODULE4_A, ...MODULE4_B, ...MODULE4_C, ...MODULE5, ...m6Sorted, ...m7Sorted, ...m8Sorted, ...m9Sorted, ...MODULE1H_A, ...MODULE1H_B];
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(LESSONS.map((l) => [l.id, l]));

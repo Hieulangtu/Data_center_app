@@ -1,12 +1,16 @@
 // Máy chủ nhỏ lưu tiến độ học vào SQLite. Chỉ dành cho một người dùng, chỉ nghe ở máy này.
-// Không cần cài thêm gói nào: dùng http và node:sqlite có sẵn trong Node 22 trở lên.
+// Phần tiến độ không cần gói ngoài: dùng http và node:sqlite có sẵn trong Node 22 trở lên.
+// Riêng chat AI (server/chat.mjs) cần @anthropic-ai/sdk và chỉ nạp khi có câu hỏi.
 import { createServer } from 'node:http';
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync, existsSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, extname, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { handleChat } from './chat.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+// .env.local (không đưa lên git) chứa ANTHROPIC_API_KEY cho phần chat. Không có file thì bỏ qua.
+try { process.loadEnvFile(join(ROOT, '.env.local')); } catch { /* không có file */ }
 const PORT = Number(process.env.API_PORT ?? 3001);
 const HOST = '127.0.0.1';
 const DB_FILE = process.env.DB_FILE ?? join(ROOT, 'data', 'progress.db');
@@ -88,6 +92,8 @@ const server = createServer(async (req, res) => {
     const url = new URL(req.url ?? '/', 'http://localhost');
 
     if (url.pathname === '/api/health') return send(res, 200, { ok: true, db: DB_FILE });
+
+    if (url.pathname === '/api/chat') return await handleChat(req, res, { readBody, send });
 
     if (url.pathname === '/api/progress') {
       if (req.method === 'GET') {

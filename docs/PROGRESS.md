@@ -11,6 +11,15 @@ Người dùng yêu cầu rõ ràng, thay cho định hướng "bản vẽ kỹ 
 
 Đã làm theo: giao diện tối chuyên nghiệp (có chế độ sáng), bộ máy học hoàn chỉnh (xem dưới). **Chưa làm xong**: nội dung CDCP/CDFOM/CCNA/CCNP và nâng cấp hình minh họa. Xem "Việc tiếp theo".
 
+## Cập nhật phiên 3 (2026-12-26): chat AI và mô-đun Điện dân dụng
+Người dùng yêu cầu chatbox dùng Haiku 5.5 có công tắc tắt/bật (máy phụ có thể không chạy, máy chính sẽ chạy) và mô-đun điện dân dụng để làm nghề tay trái.
+- **Chat AI**: `server/chat.mjs` (POST `/api/chat`, trả NDJSON từng đoạn, SDK chỉ nạp khi có câu hỏi), `src/lib/ai.ts`, `src/features/chat/ChatDock.tsx`, công tắc "AI" ở `App.tsx` (mặc định tắt). Gửi kèm nội dung bài đang mở. Chỉ nhận yêu cầu từ localhost, tối đa 12 lượt, 2 câu cùng lúc. **Chưa gọi thử API thật** (máy này không có đăng nhập); đã thử với API giả và thử nhánh chưa đăng nhập.
+- **Mô-đun `m1h`** (không gộp vào "Điện nâng cao" `m1e` vì `m1e` gắn với CDCP): 13 bài (`module1h.ts`, `module1h2.ts`), 9 sơ đồ (`figures-home.ts`), mô phỏng công tắc và đèn cầu thang, đo ổ cắm, khởi động từ, 5 ca tìm lỗi (`HomeElecSims.tsx`), công cụ chọn dây và aptomat (`HouseLoad.tsx`), logic thuần có test ở `src/lib/homeElec.ts`, 29 câu trắc nghiệm (`bank16.ts`), lộ trình `dien-nha`, chủ đề trắc nghiệm "Điện dân dụng" (tách khỏi chủ đề "Điện").
+- **Cần đối chiếu**: quy chuẩn và nghị định (chưa đọc bản toàn văn chính thức), điều kiện thẻ an toàn điện, bảng chọn dây (thiên an toàn, không phải bảng tiêu chuẩn), màu dây, số liệu ép tim, khoảng cách trong phòng tắm.
+- **Kiểm tra**: `tsc -b`, `lint`, `test` (151), `content:check`, `build` đều sạch. Đã xem bằng Chrome (desktop 1280 và điện thoại 390): bài mới, mô phỏng, chat bật/tắt. Đã sửa khung chat bị tràn ngang và lỗi máy chủ bị ghi đè thành "Mất kết nối". Chưa xem hết mọi sơ đồ ở cả hai nền sáng tối.
+- **Máy khác sau khi kéo mã**: chạy `npm install` (thêm `@anthropic-ai/sdk`), rồi đăng nhập `ant auth login` hoặc đặt `ANTHROPIC_API_KEY` trong `.env.local`, khởi động lại app.
+- **Việc tiếp**: gọi thử chat thật trên máy chính; người trong nghề rà nội dung `m1h`.
+
 ## Cập nhật phiên 2, lượt 7 (2026-12-23): phòng chữa cháy khí tương tác (FM-200, HSSD, nút hủy)
 Người dùng hỏi app đã có chữa cháy (nước, bọt, FM-200, HSSD) chưa, rồi hỏi phòng FM-200 đã có hình hay sơ đồ chưa. Rà soát: có bài `m4-fire`, ảnh `fm200`, sơ đồ khối `fire-sequence`, cảnh phòng PCCC; chưa có sơ đồ bố cục phòng, chưa có HSSD, khí trơ chỉ nằm trong bảng. Người dùng yêu cầu **sơ đồ tương tác bấm được nút hủy (abort), làm mọi thứ cần thiết**. Đã làm:
 - **Mô phỏng `gas-room`** (`src/features/lesson/GasSims.tsx` + `GasSims.module.css`, dữ liệu bộ phận và hướng dẫn giai đoạn ở `gasParts.ts`; gắn vào bài `m4-fire` ngay sau ảnh `fm200`): mặt bằng và mặt cắt đứng cùng một hình SVG (phòng máy hai vùng A/B, ống hút VESDA, đầu báo trần và dưới sàn, đường ống xả, bốn đầu phun, cửa xả áp, van gió, tủ xả khí, phòng bình khí, biển cảnh báo, còi đèn, người đi ra cửa). 13 bộ phận bấm được, mỗi bộ phận trả lời năm câu (là gì, làm gì, nằm đâu, hỏng thì sao, NOC làm gì) kèm liên kết sang phòng PCCC.

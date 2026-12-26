@@ -6,6 +6,7 @@ import { FIGURES_M0 } from './figures-m0.ts';
 import { FIGURES_OPS } from './figures-ops.ts';
 import { FIGURES_TECH } from './figures-tech.ts';
 import { FIGURES_SOC } from './figures-soc.ts';
+import { FIGURES_HOME } from './figures-home.ts';
 
 export type Tone = 'power' | 'cooling' | 'network' | 'ok' | 'alert' | 'primary' | 'neutral';
 
@@ -43,4 +44,4 @@ export interface Figure {
   spec: FigureSpec;
 }
 
-export const FIGURES: Record<string, Figure> = { ...FIGURES_M0, ...FIGURES_OPS, ...FIGURES_TECH, ...FIGURES_SOC };
+export const FIGURES: Record<string, Figure> = { ...FIGURES_M0, ...FIGURES_OPS, ...FIGURES_TECH, ...FIGURES_SOC, ...FIGURES_HOME };

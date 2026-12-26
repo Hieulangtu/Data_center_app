@@ -177,4 +177,21 @@ export const PATHS: LearningPath[] = [
     blueprintSource: 'Khung năng lực tổng hợp từ công việc SOC Tier 2 phổ biến và các khung công khai (NIST SP 800-61, MITRE ATT&CK), không phải đề cương của một chứng chỉ. Nên học Tier 1 trước.',
     honestNote: 'Có 10 bài. App dạy khái niệm và phương pháp điều tra; để thành thạo cần thực hành trên dữ liệu thật hoặc phòng lab (Atomic Red Team, bộ dữ liệu công khai, nền tảng blue team). Phần liên quan luật thông báo, phiên bản chuẩn (ATT&CK, NIST) và mã đề chứng chỉ đều cần đối chiếu nguồn hiện hành.',
   },
+  {
+    id: 'dien-nha',
+    title: 'Điện dân dụng: nghề tay trái',
+    cert: 'Kỹ năng nghề; nền cho chứng chỉ sơ cấp điện dân dụng',
+    blurb: 'Sửa và lắp điện trong nhà: an toàn, đo, đấu công tắc và thiết bị, chọn dây, tìm lỗi, nhận việc.',
+    status: 'ready',
+    modules: ['m1h'],
+    accent: 'power',
+    blueprint: [
+      { name: 'An toàn và đo lường', topics: ['Cắt, khóa, thử không còn điện', 'Sơ cứu', 'Đồng hồ vạn năng, ampe kìm'], module: 'm1h', lessons: ['m1h-start', 'm1h-safety', 'm1h-tools'] },
+      { name: 'Vật liệu, tủ điện, chọn dây', topics: ['Dây và mối nối', 'MCB, RCCB, RCBO', 'Tính tải và sụt áp'], module: 'm1h', lessons: ['m1h-join', 'm1h-panel', 'm1h-size'] },
+      { name: 'Lắp đặt', topics: ['Công tắc, đèn, ổ cắm', 'Bình nóng lạnh, bếp, máy bơm', 'Nối đất, đi dây'], module: 'm1h', lessons: ['m1h-switch', 'm1h-socket', 'm1h-earth', 'm1h-conduit'] },
+      { name: 'Điều khiển, sửa chữa, nhận việc', topics: ['Khởi động từ', 'Tìm lỗi', 'Báo giá và bàn giao'], module: 'm1h', lessons: ['m1h-motor', 'm1h-fault', 'm1h-job'] },
+    ],
+    blueprintSource: 'Khung năng lực tổng hợp từ công việc thợ điện dân dụng phổ biến, không phải chương trình đào tạo chính thức. Quy chuẩn tham chiếu: QCVN 12:2014/BXD, TCVN 9206, TCVN 7447 (cần đối chiếu bản hiện hành).',
+    honestNote: 'Có 13 bài và các mô phỏng. App giúp hiểu nguyên lý và luyện tìm lỗi; tay nghề phải học trên bảng thật và đi phụ thợ. Số liệu chọn dây là để học, làm cho khách phải tra catalogue và quy chuẩn hiện hành.',
+  },
 ];
