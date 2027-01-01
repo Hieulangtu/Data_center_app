@@ -19,10 +19,10 @@ Người dùng duy nhất là chủ dự án (tự học), không cần đăng n
 | `docs/DESIGN_DIRECTION.md` | Định hướng thiết kế, cách tránh "AI slop", quy trình dùng skill `frontend-design` |
 | `docs/CONTENT_GUIDE.md` | Cách viết và kiểm chứng nội dung, mẫu bài, quy tắc nguồn |
 | `docs/ROADMAP.md` | Các giai đoạn và tiêu chí hoàn thành từng giai đoạn |
-| `docs/PROGRESS.md` | **Nhật ký bàn giao**: đã làm gì, đang làm gì, việc tiếp theo, quyết định đã chốt. **Đọc phần "Đổi hướng quan trọng" đầu tiên.** |
+| `docs/PROGRESS.md` | **Nhật ký bàn giao**: đã làm gì, đang làm gì, việc tiếp theo, quyết định đã chốt. **Đọc phần "BẮT ĐẦU TỪ ĐÂY" ở đầu file trước, rồi "Đổi hướng quan trọng".** |
 
 ## Quy tắc làm việc
-1. **Cuối mỗi phiên, cập nhật `docs/PROGRESS.md`** (đã xong, đang dở, bước kế tiếp, quyết định mới). Đây là cách các phiên sau tiếp tục được.
+1. **Cuối mỗi phiên, cập nhật `docs/PROGRESS.md`**, gồm cả khối "BẮT ĐẦU TỪ ĐÂY" ở đầu file (đã xong, đang dở, bước kế tiếp, quyết định mới). Đây là cách các phiên sau tiếp tục được.
 2. **Ngôn ngữ giao diện: tiếng Việt**, giữ nguyên thuật ngữ tiếng Anh chuẩn ngành (UPS, PDU, CRAH, spine-leaf…). Lần đầu gặp một thuật ngữ thì ghi cả tiếng Anh và giải thích tiếng Việt.
 3. **Dùng skill `frontend-design`** (`.claude/skills/frontend-design/`) trước khi làm hoặc sửa giao diện. Đọc `docs/DESIGN_DIRECTION.md`. Không làm giao diện kiểu mẫu mặc định.
 4. **Nội dung phải đúng.** Kiến thức này dùng để trả lời phỏng vấn và đứng trước giám đốc. Không bịa số liệu. Con số nào chưa chắc thì đánh dấu `needsVerify` theo `docs/CONTENT_GUIDE.md`. Không chép nguyên văn tài liệu có bản quyền (giáo trình CDCP/CDFOM, bản chuẩn TIA/Uptime); diễn đạt lại bằng lời của mình.

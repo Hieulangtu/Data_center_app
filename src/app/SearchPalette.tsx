@@ -5,7 +5,7 @@ import { GLOSSARY } from '../content/glossary.ts';
 import { PROCEDURES } from '../content/procedures.ts';
 import styles from './SearchPalette.module.css';
 
-type Kind = 'Bài học' | 'Thiết bị' | 'Phòng' | 'Quy trình' | 'Thuật ngữ';
+type Kind = 'Thực hành' | 'Bài học' | 'Thiết bị' | 'Phòng' | 'Quy trình' | 'Thuật ngữ';
 interface Entry { key: string; kind: Kind; title: string; sub: string; to: string; hay: string }
 
 /** Bỏ dấu và đổi về chữ thường để gõ "chiller" hay "nguon dien" đều tìm được. */
@@ -20,10 +20,16 @@ function buildIndex(): Entry[] {
   for (const r of ROOMS) out.push({ key: `r:${r.id}`, kind: 'Phòng', title: r.nameVi, sub: r.oneLiner, to: `/phong/${r.id}`, hay: fold(`${r.nameVi} ${r.nameEn} ${r.oneLiner}`) });
   for (const p of PROCEDURES) out.push({ key: `p:${p.id}`, kind: 'Quy trình', title: p.title, sub: p.purpose, to: `/quy-trinh/${p.id}`, hay: fold(`${p.title} ${p.purpose}`) });
   for (const g of GLOSSARY) out.push({ key: `g:${g.term}`, kind: 'Thuật ngữ', title: `${g.term}: ${g.en}`, sub: g.vi, to: '/hoc/m0-glossary', hay: fold(`${g.term} ${g.en} ${g.vi}`) });
+  for (const [to, title, sub] of [
+    ['/thuc-hanh/lap-may-chu', 'Lắp một thiết bị vào rack', 'Ốc lồng, ray trượt, nâng, đấu cáp, đóng điện, ghi hồ sơ'],
+    ['/thuc-hanh/lap-rack', 'Dựng tủ rack 42U', 'Xếp thiết bị, PDU A/B, switch ToR, cắt thử một nhánh'],
+    ['/thuc-hanh/dieu-tra', 'Phòng điều tra CERT', 'Web shell, ransomware, BMC và BMS, lừa đảo chuyển tiền: tự phân tích nhật ký'],
+    ['/thuc-hanh/xay-dc', 'Xây data center', 'Mặt bằng, UPS, máy phát, chiller, CRAH, spine, mô phỏng sự cố'],
+  ]) out.push({ key: `b:${to}`, kind: 'Thực hành', title, sub, to, hay: fold(`${title} ${sub}`) });
   return out;
 }
 
-const KIND_ORDER: Kind[] = ['Thiết bị', 'Bài học', 'Quy trình', 'Phòng', 'Thuật ngữ'];
+const KIND_ORDER: Kind[] = ['Thiết bị', 'Thực hành', 'Bài học', 'Quy trình', 'Phòng', 'Thuật ngữ'];
 
 /** Điểm: khớp đầu tên cao nhất, khớp trong tên, rồi khớp trong mô tả. Mọi từ gõ vào đều phải có mặt. */
 function score(e: Entry, words: string[]): number {

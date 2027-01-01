@@ -24,6 +24,12 @@ const PointMode = lazy(() => import('../features/practice/PointMode.tsx').then((
 const ShiftSim = lazy(() => import('../features/practice/ShiftSim.tsx').then((m) => ({ default: m.ShiftSim })));
 const TicketQueue = lazy(() => import('../features/practice/TicketQueue.tsx').then((m) => ({ default: m.TicketQueue })));
 const NetLab = lazy(() => import('../features/practice/NetLab.tsx').then((m) => ({ default: m.NetLab })));
+const BuildHub = lazy(() => import('../features/build/BuildHub.tsx').then((m) => ({ default: m.BuildHub })));
+const RackLab = lazy(() => import('../features/build/RackLab.tsx').then((m) => ({ default: m.RackLab })));
+const InstallLab = lazy(() => import('../features/build/InstallLab.tsx').then((m) => ({ default: m.InstallLab })));
+const CaseHub = lazy(() => import('../features/build/CaseLab.tsx').then((m) => ({ default: m.CaseHub })));
+const CasePage = lazy(() => import('../features/build/CaseLab.tsx').then((m) => ({ default: m.CasePage })));
+const DcBuilder = lazy(() => import('../features/build/DcBuilder.tsx').then((m) => ({ default: m.DcBuilder })));
 import styles from './App.module.css';
 
 type Theme = 'dark' | 'light';
@@ -62,7 +68,7 @@ function useTheme(): [Theme, () => void] {
 function ScrollTop() {
   const { pathname, hash } = useLocation();
   useEffect(() => {
-    if (!hash) { window.scrollTo(0, 0); return; }
+    if (!hash) { window.scrollTo({ top: 0, behavior: 'instant' }); return; }
     const id = decodeURIComponent(hash.slice(1));
     let tries = 0;
     let timer = 0;
@@ -70,7 +76,7 @@ function ScrollTop() {
       const el = document.getElementById(id);
       if (!el) { if (tries++ < 20) timer = window.setTimeout(go, 50); return; }
       for (let p: HTMLElement | null = el; p; p = p.parentElement) if (p instanceof HTMLDetailsElement) p.open = true;
-      el.scrollIntoView({ block: 'start' });
+      el.scrollIntoView({ block: 'start', behavior: 'instant' });
     };
     timer = window.setTimeout(go, 0);
     return () => window.clearTimeout(timer);
@@ -93,6 +99,7 @@ const ICONS = {
   book: <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5zM4 5.5V21M9 8h7" />,
   list: <path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" />,
   cards: <path d="M7 4h10a2 2 0 0 1 2 2v11H5V6a2 2 0 0 1 2-2zM8 20h8M9 9h6M9 13h4" />,
+  build: <path d="M6 3h12v18H6zM6 8h12M6 13h12M9 5.5h.01M9 10.5h.01M9 16h6M9 18.5h6" />,
   search: <><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></>,
 };
 function Icon({ n, size = 20 }: { n: keyof typeof ICONS; size?: number }) {
@@ -103,6 +110,7 @@ const NAV: { to: string; label: string; icon: keyof typeof ICONS; end?: boolean 
   { to: '/', label: 'Tổng quan', icon: 'home', end: true },
   { to: '/toa-nha', label: 'Tòa nhà', icon: 'building' },
   { to: '/hoc', label: 'Bài học', icon: 'book' },
+  { to: '/thuc-hanh', label: 'Thực hành', icon: 'build' },
   { to: '/quy-trinh', label: 'Quy trình', icon: 'list' },
   { to: '/on-tap', label: 'Ôn tập', icon: 'cards' },
 ];
@@ -205,6 +213,12 @@ function Shell() {
           <Route path="/on-tap/ca-truc" element={<ShiftSim />} />
           <Route path="/on-tap/ticket" element={<TicketQueue />} />
           <Route path="/on-tap/lab-mang" element={<NetLab />} />
+          <Route path="/thuc-hanh" element={<BuildHub />} />
+          <Route path="/thuc-hanh/lap-may-chu" element={<InstallLab />} />
+          <Route path="/thuc-hanh/lap-rack" element={<RackLab />} />
+          <Route path="/thuc-hanh/dieu-tra" element={<CaseHub />} />
+          <Route path="/thuc-hanh/dieu-tra/:id" element={<CasePage />} />
+          <Route path="/thuc-hanh/xay-dc" element={<DcBuilder />} />
           <Route path="/quy-trinh" element={<ProceduresHub />} />
           <Route path="/quy-trinh/:procId" element={<ProcedurePage />} />
           <Route path="/chi-tay" element={<PointMode />} />

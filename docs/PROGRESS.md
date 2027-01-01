@@ -2,6 +2,28 @@
 
 > Cập nhật cuối MỖI phiên. Phiên sau đọc file này đầu tiên (sau `CLAUDE.md`).
 
+## BẮT ĐẦU TỪ ĐÂY (cập nhật 2027-01-01, cuối phiên 3)
+Mục này là trạng thái mới nhất. Chỗ nào bên dưới nói khác thì tin mục này.
+
+**App đang có:** 184 bài (m0 đến m11, kèm m1e), 821 câu hỏi, 14 thẻ thiết bị, 103 thiết bị nhỏ, 20 phòng, 52 quy trình, 9 lộ trình (gồm soc1, soc2, cert), 4 vụ điều tra, 189 test. 86 giá trị còn cờ `needsVerify`.
+
+**Git:** commit cuối là `875363b`. Toàn bộ phiên 3 (Thực hành, CERT m10 và m11, phòng điều tra, hai bài lắp rack, giao diện bài học mới) **còn nằm trong cây làm việc, chưa commit**. Đừng xóa hay checkout đè. Chỉ commit và đẩy khi người dùng yêu cầu, không ghi Co-Authored-By.
+
+**Việc tiếp theo, theo thứ tự đề xuất (chưa được người dùng chốt):**
+1. Hỏi người dùng đã giải thử các vụ ở `/thuc-hanh/dieu-tra` và đọc m11 chưa, sửa theo góp ý. Người dùng từng chê m10 "quá sơ sài": nội dung nghề phải có công cụ, lệnh, bằng chứng thật, không chỉ khái niệm.
+2. Hàng đợi cảnh báo SOC, tương tự `/on-tap/ticket`.
+3. Thêm vụ cho phòng điều tra (DDoS, nhân viên lấy dữ liệu, thiết bị biên); lab viết luật Sigma.
+4. Đối chiếu các điểm "Cần xác nhận" của phiên 3 và các cờ `needsVerify`.
+5. Thêm đề cho xưởng rack; tăng câu hỏi lên 1000+.
+
+**Thêm một bài học thì sửa ở đâu:** viết bài trong `src/content/lessons/moduleX.ts`, nối trong `lessons/index.ts`; hình ở `figures-*.ts`; câu hỏi ở `questions/bankN.ts` rồi gộp trong `bank.ts`; gắn vào miền trong `paths.ts`. Thêm widget thì sửa đủ ba nơi: `WidgetId` (`types.ts`), `Widgets.tsx`, `WIDGET_IDS` (`scripts/content-check.ts`).
+
+**Thêm một vụ điều tra:** viết `CaseFile` trong `src/content/cases-*.ts`, bảng bằng chứng dùng `table()` (mỗi dòng đủ số cột, dòng dẫn chứng có tiền tố `id# `), thêm vào `CASES` ở cuối `cases-b.ts`. Test `caseLab.test.ts` tự kiểm tra cấu trúc.
+
+**Kiểm tra trước khi báo xong:** `npx tsc -b`, `npm run lint`, `npm test`, `npm run content:check`, `npm run build`, rồi xem bằng mắt bằng playwright-cli.
+
+**Không làm bẩn tiến độ thật của người dùng khi thử giao diện:** chặn API trước lần tải trang đầu bằng `page.context().route('**/api/**', r => r.abort())`, hoặc chạy API riêng với `API_PORT` và `DB_FILE` trỏ tới file tạm. So md5 của `data/progress.db` trước và sau.
+
 ## Đổi hướng quan trọng (2026-12-20, giữa phiên 1)
 Người dùng yêu cầu rõ ràng, thay cho định hướng "bản vẽ kỹ thuật phong cách riêng" ban đầu:
 1. **Giao diện chuyên nghiệp như mẫu họ gửi** (datacentertraining.app: nền tối xanh đen, bề mặt có chiều sâu, nút bầu dục, thẻ khóa học).
@@ -10,6 +32,38 @@ Người dùng yêu cầu rõ ràng, thay cho định hướng "bản vẽ kỹ 
 4. Ứng dụng học **hoàn chỉnh** (không chỉ là một sơ đồ).
 
 Đã làm theo: giao diện tối chuyên nghiệp (có chế độ sáng), bộ máy học hoàn chỉnh (xem dưới). **Chưa làm xong**: nội dung CDCP/CDFOM/CCNA/CCNP và nâng cấp hình minh họa. Xem "Việc tiếp theo".
+
+## Cập nhật phiên 3, lượt 3 (2027-01-01): thiết kế lại trang bài học
+Người dùng: giao diện bài học "rối và loạn, dễ bị nhầm, chưa rõ ràng". Viết lại `LessonPage.tsx`, `LearnPage.tsx` cùng CSS; logic chia phần ở `src/lib/lessonLayout.ts` (có test). Nội dung bài không đổi. Quy ước ở cuối `docs/DESIGN_DIRECTION.md`.
+- Sửa kèm: đổi trang giờ mở ngay ở đầu thay vì trượt từ vị trí cũ (`App.tsx`); bỏ mục "BMS" trùng trong từ điển.
+- Đã kiểm tra: 184 bài ở 1280 và 390 px không tràn ngang; chấm điểm câu hỏi; sáng và tối; tsc, lint, 189 test, content:check, build.
+- Chưa làm: giao diện bên trong từng mô phỏng và các trang khác (Tòa nhà, Quy trình, Ôn tập) giữ nguyên.
+- Git: chưa commit.
+
+## Cập nhật phiên 3, lượt 2 (2027-01-01): CERT thực chiến (m11) và phòng điều tra
+Người dùng nhận xét phần CERT (m10) "quá sơ sài", thiếu công cụ, thiết bị, tình huống xử lý và phân tích chuyên nghiệp. Đã làm:
+- **Mô-đun m11**, 16 bài (`module11a.ts`, `module11b.ts`): bộ công cụ, thiết bị, thu thập; đọc bằng chứng Windows và AD, bộ nhớ, mạng, Linux và ESXi, danh tính, BMC/BMS/thiết bị biên; tư duy phân tích; playbook ransomware, web shell và thiết bị biên, lừa chuyển tiền và rò dữ liệu, DDoS, hạ tầng data center; mẫu báo cáo. 17 sơ đồ (`figures-cert2.ts`), công cụ `evidencecalc`, 42 câu hỏi (`bank17.ts`), 15 thuật ngữ, gắn vào lộ trình `cert`.
+- **Phòng điều tra** `/thuc-hanh/dieu-tra` (`CaseLab.tsx`, logic `src/lib/caseLab.ts`): bốn vụ `webshell`, `bec`, `bmc`, `ransom`. Lọc nhật ký, chỉnh độ lệch đồng hồ, ghim vào dòng thời gian UTC, trả lời theo chặng, viết báo cáo rồi so bản mẫu. Lưu ở khóa `case:<id>`.
+- **Nhật ký trong các vụ là dựng lại**, IP dùng dải tài liệu (192.0.2.0/24, 198.51.100.0/24, 203.0.113.0/24).
+- **Cần xác nhận:** tên cột phiên trong KQL, giấy phép từng công cụ, tham số ewfacquire, tốc độ ổ trong `evidencecalc` (số điển hình), phiên bản công cụ đổi nhanh. Các lệnh **chưa chạy thử trên máy thật**.
+- **Đã kiểm tra:** tsc, lint, 186 test, content:check, build; tự động chơi trọn bốn vụ trên trình duyệt; 16 bài ở 1280 và 390 px không tràn ngang; xem bằng mắt 17 sơ đồ và vụ ransomware.
+- Git: chưa commit.
+
+## Cập nhật phiên 3 (2027-01-01): mục Thực hành và khóa CERT (mô-đun m10)
+Người dùng muốn học thành chuyên gia CERT ngay trên app, có phần tự dựng data center, và quan trọng nhất là mô phỏng lắp đặt thiết bị trong phòng máy và tủ rack.
+- **Mục "Thực hành"** (`/thuc-hanh`, `src/features/build/`), ba xưởng, lưu tự động, có hoàn tác:
+  - `/thuc-hanh/lap-may-chu` (InstallLab, logic `src/lib/installLab.ts`, dữ liệu `src/content/installJobs.ts`): ba phiếu việc, làm từng bước, chọn sai thấy hậu quả, chấm điểm.
+  - `/thuc-hanh/lap-rack` (RackLab, logic `src/lib/rackLab.ts`): kéo thả hoặc bàn phím vào rack 42U, điện A/B, mạng, BMC, tấm che, nhãn; kiểm tra lỗi; cắt thử nhánh điện và switch; bốn đề và chế độ tự do.
+  - `/thuc-hanh/xay-dc` (DcBuilder, logic `src/lib/dcBuilder.ts`): vẽ mặt bằng, chọn chuỗi điện và lạnh, thử hỏng từng phần; ba đề và tự do.
+- **Hai bài lắp rack** `m5-rackmount`, `m5-rackpower` (`module5b.ts`), đứng sau `m5-server`.
+- **Mô-đun m10 CERT**, 14 bài (`module10a.ts`, `module10b.ts`), 30 sơ đồ (`figures-cert.ts`, gồm cả hình lắp rack), ba công cụ `ssvc`, `sim3`, `reportclock` (`CertWidgets.tsx`, logic `src/lib/cert.ts`), câu hỏi `questions/bank18.ts`, ba kịch bản `scenarios-cert.ts`, 14 thuật ngữ, lộ trình `cert`.
+- **Lưu tiến độ**: thêm trường `saves` (khóa `rack:*`, `dc:*`, `install:*`, `cert:sim3`), bản mới hơn thắng khi gộp (`merge.ts`). Đã thử ghi và đọc qua API với cơ sở dữ liệu tạm (`DB_FILE`), không đụng `data/progress.db`.
+- **Số minh họa, không phải của hãng**: kg, W, kW mỗi loại máy, tải rack, công suất chiller và CRAH, thời gian nóng lên. Ngưỡng 80% là cách lập kế hoạch thường gặp.
+- **Cần xác nhận**: SIM3 v2 bản chính thức đã ra chưa; EPSS v5; nửa sau Nghị định 333/2026 chưa đọc; thông tin VNCERT lấy từ báo chí; số người nâng theo cân nặng; lực siết ốc M6.
+- **Gợi ý làm tiếp**: hàng đợi cảnh báo SOC, lab nhật ký và SIEM, mô phỏng điều tra sự cố nhiều máy, thêm đề dựng rack.
+- **Đã kiểm tra:** `tsc -b`, lint, 172 test, `content:check`, build đều đạt. Trên trình duyệt: mở 16 bài mới ở 1280 và 390 px, không tràn ngang, không lỗi console; thao tác thử ba xưởng. Xem kỹ bằng mắt sáu bài (`m5-rackmount`, `m10-build`, `m10-law`, `m10-lifecycle`, `m10-vuln`, `m10-malware`).
+- **Chưa kiểm tra:** chưa xem kỹ ảnh chụp mười bài mới còn lại; hai phiếu việc switch ToR và tủ đĩa chưa chơi hết trên trình duyệt; ba kịch bản CERT mới mở bước đầu của kịch bản ransomware.
+- Git: chưa commit lượt này (chờ người dùng yêu cầu).
 
 ## Cập nhật phiên 2, lượt 7 (2026-12-23): phòng chữa cháy khí tương tác (FM-200, HSSD, nút hủy)
 Người dùng hỏi app đã có chữa cháy (nước, bọt, FM-200, HSSD) chưa, rồi hỏi phòng FM-200 đã có hình hay sơ đồ chưa. Rà soát: có bài `m4-fire`, ảnh `fm200`, sơ đồ khối `fire-sequence`, cảnh phòng PCCC; chưa có sơ đồ bố cục phòng, chưa có HSSD, khí trơ chỉ nằm trong bảng. Người dùng yêu cầu **sơ đồ tương tác bấm được nút hủy (abort), làm mọi thứ cần thiết**. Đã làm:
@@ -171,7 +225,7 @@ Người dùng hỏi về cơ sở dữ liệu cho tiến độ, nơi học nguy
 - **Công cụ mới:** máy tính RAID, máy tính TCO (`OpsWidgets.tsx`). Câu hỏi: 324 (`bank5.ts`, `bank6.ts`).
 - **Lộ trình:** CDCP trỏ `m0, m1, m1e, m2, m3, m4, m5, m6`; CDFOM trỏ `m4, m6`; DCCOR Compute và Storage trỏ `m5`.
 
-## Trạng thái hiện tại (cuối lượt 11, phiên 1)
+## Trạng thái cũ (cuối lượt 11, phiên 1; số liệu đã lỗi thời, xem "BẮT ĐẦU TỪ ĐÂY")
 (Số liệu mới nhất: 122 bài, 495 câu, 14 thẻ thiết bị, 97 thiết bị nhỏ, 20 phòng, 52 quy trình, 28 lab CLI, 89 test; đoạn dưới là của lượt cũ.)
 100 bài (m0:13, m1:8, m1e:10, m2:13, m3:19, m4:17, m5:7, m6:5, m7:8), 9 thẻ thiết bị, 6 kịch bản ca trực, 393 câu hỏi, 36 cờ cần kiểm chứng. Build, lint, kiểm tra nội dung, 20 test đều sạch. Các dòng "73 bài", "254 câu" bên dưới là của lượt trước.
 Build, lint, `content:check` (73 bài, 254 câu, hợp lệ) và 20 bài kiểm thử `vitest` đều sạch. Dòng cũ dưới đây về "23 bài" đã lỗi thời.
@@ -186,6 +240,7 @@ Build, lint, `content:check` và 9 bài kiểm thử `vitest` đều sạch. Đ�
 | `/thiet-bi/:id` | Thẻ thiết bị với sơ đồ bấm được | `features/device-card/`, `diagrams/` |
 | `/hoc` | Danh sách bài, mô-đun sắp có, bảng độ phủ blueprint chứng chỉ | `features/learn/` |
 | `/hoc/:lessonId` | Bài học: bảng, ghi chú, máy tính, mô phỏng, "trả lời 30 giây", kiểm tra nhanh | `features/lesson/` |
+| `/thuc-hanh` | Ba xưởng: `/lap-may-chu`, `/lap-rack`, `/xay-dc` (phiên 3) | `features/build/` |
 | `/on-tap` | Trung tâm ôn tập: thống kê, xuất/nhập/xóa tiến độ | `features/practice/` |
 | `/on-tap/the` | Thẻ ghi nhớ lặp lại ngắt quãng (SM-2 rút gọn) | |
 | `/on-tap/quiz` | Trắc nghiệm theo chủ đề, giải thích sau mỗi câu | |
@@ -272,6 +327,7 @@ Dự kiến: colocation, doanh nghiệp, hoặc lai (định hướng của giá
 - Có muốn `git init` không?
 
 ## Nhật ký phiên
+- **2027-01-01 (phiên 3):** mục Thực hành (ba xưởng), khóa CERT m10 (14 bài), hai bài lắp rack, ba công cụ CERT, ba kịch bản, trường `saves` trong tiến độ. Chưa commit.
 - **2026-12-21 (phiên 2, lượt 6):** đẩy GitHub; khóa SOC Tier 1 (m8, 11 bài) và Tier 2 (m9, 10 bài), 25 sơ đồ, 69 câu hỏi, đối chiếu chuẩn (ATT&CK v19, NIST 800-61 r3, luật VN 2025-2026, CySA+ V4); tách lộ trình soc1 và soc2; commit `a80a100`, `8549f99`.
 - **2026-12-20 (phiên 1, lượt 8):** (1) **CDFOM theo đề cương công khai:** lấy 11 miền, thông tin thi (60 câu, 90 phút, đúng 42/60 = 70%, hiệu lực 3 năm) từ trang EPI-AP và EXIN; `paths.ts` có trường `lessons` cho từng miền, trang Bài học liên kết thẳng tới bài; bài `m7-exam` viết lại theo 11 miền; sửa nhận định sai trước đó là "không có đề cương". Đối chiếu từ khóa tìm ra khoảng trống nên thêm **7 bài m7 mới** (module7c.ts): mức dịch vụ và SLA, ca kíp và đào tạo, an toàn lao động và giấy phép làm việc (RAMS, LOTO), quản lý an ninh và kỹ thuật xã hội, tiến độ dự án (đường găng, EV), quản lý môi trường, GRC; widget mới `cpm` (đường găng) và `shiftstaff` (số người cho vị trí 24/7); `src/lib/cpm.ts` có test; 37 câu hỏi mới (bank8.ts). m7 xếp theo thứ tự 11 miền (`M7_ORDER`). (2) **Thư viện quy trình NOC** tại `/quy-trinh` (mục Quy trình trên thanh điều hướng): 41 bản mẫu trong `src/content/procedures.ts` gồm checklist, runbook cho từng loại sự cố (mất lưới, máy phát, mất nhánh A/B, nhiệt cao, CRAH, chiller, rò nước, báo cháy, uplink, ISP, mất giám sát, điện giật), quy trình hoạt động (phân loại cảnh báo, leo thang, thay đổi, bảo trì, ra vào, smart hands, lắp và gỡ thiết bị, ticket, thông báo khách, RCA, SLA, onboarding, sơ tán, sơ cứu) và biểu mẫu sao chép được. Mỗi bản ghi ranh giới vai trò NOC. Tick từng bước lưu localStorage (`mat-cat-proc-v1`), có in. 15 bài học được gắn liên kết sang thư viện. content-check kiểm id, bài tham chiếu, biểu mẫu có mẫu. **Quy trình là bản mẫu chung, SOP thật của công ty được ưu tiên.** (3) **Rà soát lỗi hiển thị hình:** chạy kiểm tra tự động 133 trang ở 390, 768, 1024, 1280, 1366 px (ảnh tải được, tràn ngang, chữ SVG đè nhau, chữ quá nhỏ, mã HTTP lỗi). Ảnh thật không lỗi trong dev. Lỗi thật đã sửa: `m3-ipv6` tràn ngang ở 390 px (chuỗi IPv6 dài trong câu hỏi, lưới `1fr` thay vì `minmax(0,1fr)`), chữ sơ đồ thiết bị quá nhỏ trên điện thoại (nay giữ cỡ tối thiểu và cuộn ngang), nhãn bản đồ tòa nhà bị đường dẫn cắt và huy hiệu đè chữ (nhãn vẽ lớp trên cùng có viền nền). Gia cố: ảnh tự thử lại 2 lần và có nút Tải lại, ảnh phóng to chỉ tải khi mở, máy chủ trả 404 thật cho tệp có đuôi bị thiếu (trước đây trả HTML giả), content-check kiểm tệp ảnh đúng định dạng và có alt.
 - **2026-12-20 (phiên 1, lượt 7):** m0 "nền tảng" lên 17 bài (thêm rack, nhãn và đặt tên, vòng đời, ngày đầu đi làm; widget `rackplan`); **Lab mạng mô phỏng** tại `/on-tap/lab-mang`: bộ máy CLI kiểu Cisco IOS trong `src/lib/cli/` (net, device, show, commands, engine), 9 bài lab trong `src/content/labs.ts` (router cơ bản, VLAN và trunk, SVI quản lý, static route, OSPF đơn vùng, SSH, ACL mở rộng, port security, xử lý sự cố), giao diện `NetLab.tsx`, 39 test vitest (kể cả chạy lời giải từng lab). Giới hạn: một thiết bị mỗi bài, ping giả lập theo danh sách host và bảng route, chỉ là tập con của IOS. 17 câu hỏi mới.

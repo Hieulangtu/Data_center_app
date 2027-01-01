@@ -1,6 +1,8 @@
 // Kịch bản ca trực mô phỏng. Mỗi kịch bản có vài bước; mỗi bước có tình huống, vài lựa chọn và phản hồi.
 // Đáp án mang tính thực hành chung, quy trình thật phụ thuộc nơi làm việc.
 
+import { SCENARIOS_CERT } from './scenarios-cert.ts';
+
 export type Verdict = 'best' | 'ok' | 'bad';
 export type Level = 'rất cao' | 'cao' | 'trung bình';
 
@@ -253,4 +255,5 @@ export const SCENARIOS: Scenario[] = [
     ],
     takeaway: 'Cháy: phát hiện sớm là cơ hội, không bấm EPO bừa bãi, an toàn người trước, theo EOP, báo đúng người đúng lúc.',
   },
+  ...SCENARIOS_CERT,
 ];

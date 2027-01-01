@@ -39,6 +39,7 @@ export const MODULE0C: Lesson[] = [
         ['Tải trọng', 'kg', 'Nguy cơ hỏng rack hoặc sàn', 'Kỹ thuật tòa nhà'],
       ] },
       { t: 'widget', id: 'rackplan' },
+      { t: 'link', label: 'Dựng cả tủ rack: điện A/B, mạng, rồi cắt thử một nhánh', to: '/thuc-hanh/lap-rack' },
       { t: 'photo', id: 'rack-rear-nersc' },
       { t: 'h', text: 'Bố trí trong một rack' },
       { t: 'ul', items: [

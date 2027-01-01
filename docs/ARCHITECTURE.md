@@ -110,3 +110,6 @@ interface SourceRef { title: string; url?: string; note?: string }
 ## Khối `figure` và sơ đồ minh họa
 Bài học có khối `{ t: 'figure', id }` trỏ tới bảng `FIGURES` (`src/content/figures.ts`, gộp từ `figures-m0.ts`, `figures-ops.ts`, `figures-tech.ts`). Mỗi hình có `alt` (cho trình đọc màn hình), `caption` và `spec`. `spec.kind`: `flow`, `lanes`, `stack`, `timeline`, `compare`, `bars`, `hub`, `steps`, `graph` (dựng từ dữ liệu, bộ vẽ ở `src/features/lesson/Diagrams.tsx`) và `custom` (SVG vẽ tay trong `DiagramsCustom.tsx`, id thuộc `CUSTOM_FIGURE_IDS`). Màu theo `Tone` (power, cooling, network, ok, alert, primary, neutral), dùng chung biến màu của giao diện nên tự đổi theo chủ đề sáng/tối. `content:check` báo lỗi khi `figure` trỏ tới id không tồn tại.
 
+
+## Xưởng thực hành (phiên 3)
+`src/lib/{rackLab,dcBuilder,installLab,cert,caseLab}.ts` là hàm thuần có test; giao diện ở `src/features/build/`. Trạng thái lưu qua hook `useSaved(key, init)` trong `progress.ts`, vào trường `saves` của tiến độ.

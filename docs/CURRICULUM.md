@@ -132,3 +132,16 @@ Chuẩn và chứng chỉ chính để đối chiếu: Uptime Institute Tier, AN
 - Công thức điện: P = √3 × V × I × PF (3 pha); kVA vs kW.
 - Chuẩn quang: OM3 (aqua), OM4 (aqua/erika), OM5 (lime), OS2 (vàng).
 Toàn bộ đều phải đối chiếu nguồn trước khi đưa vào app.
+
+## Mô-đun 10 - CERT: ứng phó và điều phối sự cố an ninh (mô-đun m10 trong app)
+Học sau SOC Tier 1 và Tier 2. 14 bài:
+- Nền tảng: CERT là gì, dịch vụ theo FIRST, dựng đội (RFC 2350, SIM3), pháp lý Việt Nam 2026
+- Nghiệp vụ: vòng đời và chỉ huy sự cố, điều phối và TLP, tình báo mối đe dọa, lỗ hổng (CVSS, EPSS, KEV, SSVC, CVD), pháp y diện rộng, mã độc, khủng hoảng và ransomware, diễn tập
+- Hướng đi: CERT trong data center, lộ trình nghề
+
+## Mô-đun 11 - CERT thực chiến (mô-đun m11 trong app)
+- Công cụ và thiết bị: bộ công cụ theo việc, write blocker, TAP, túi ứng cứu, lệnh thu thập
+- Đọc bằng chứng: Windows và AD, bộ nhớ, mạng, Linux và ESXi, danh tính đám mây, BMC, BMS, thiết bị biên
+- Phân tích: giả thuyết cạnh tranh, độ tin cậy, khoảng trống
+- Playbook: ransomware và giành lại AD, web shell và thiết bị biên, lừa chuyển tiền và rò dữ liệu, DDoS, hạ tầng data center
+- Viết: sitrep, báo cáo lãnh đạo, báo cáo kỹ thuật, gói chỉ dấu

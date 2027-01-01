@@ -87,3 +87,13 @@ Cùng ngôn ngữ này lặp ở: đường kẻ bên trái tiêu đề thiết 
 - Thẻ bấm được (`a.panel`, `button.panel`) có hover nâng 2px và active lún; không thêm hoạt họa vào thẻ không bấm được.
 - Trang bài học: thanh tiến độ đọc, hộp "Trong bài này", mục lục mô-đun bên trái.
 
+## CẬP NHẬT 2027-01-01: trang bài học và danh sách bài (thay mục "Trang bài học" của lượt 2026-12-21)
+Người dùng chê trang bài học "rối, loạn, dễ bị nhầm". Nguyên nhân: hai mục lục cùng lúc, mọi thứ đều là khung bo góc giống nhau, ghi chú không hiện loại. Quy ước mới, giữ nhất quán khi thêm nội dung:
+- **Một thanh dẫn đường duy nhất** bên trái: các phần trong bài, tô đậm phần đang đọc. Bấm "Đổi bài" thì thay bằng danh sách bài của mô-đun, không hiện cả hai. Dưới 960 px nó là một dòng dính dưới đầu trang.
+- **Bài là một tờ giấy liền**, phần cách nhau bằng đường kẻ. Chữ rộng tối đa 46rem; hình, bảng, mô phỏng dùng hết bề ngang.
+- **Mỗi loại nội dung một hình dạng:** chữ và bảng nằm trần; nền xám nhạt là hình; viền xanh có nhãn "Tự tay thử" là thao tác được; nền màu kèm biểu tượng và tên loại là ghi chú (Mẹo, Lưu ý, Góc nhìn thực tế; viền đứt là Cần kiểm chứng); nền tối là lệnh, chú thích đứng trên, có nút Chép; dải xanh tràn lề là "Trả lời 30 giây".
+- Không thêm khung, bóng hay nút bầu dục cho thứ không bấm được. Liên kết trong bài là chữ gạch chân dưới "Xem thêm".
+- Câu kiểm tra hiện từng câu một. Chỉ có một nút chính ở cuối bài: "Học xong, sang bài tiếp".
+- Bảng trên điện thoại: mỗi hàng thành một khối có nhãn cột, không kéo ngang.
+- `/hoc`: chọn mô-đun hoặc chứng chỉ ở trái, chỉ nội dung mục đó hiện ở phải (địa chỉ `/hoc#mod-m1`, `/hoc#cert`). Mô-đun mới phải thêm vào `PLAN` trong `LearnPage.tsx`, nếu quên sẽ rơi vào nhóm "Khác".
+- Tên bài viết dạng "Tên ngắn: giải thích"; phần trước dấu hai chấm là tên hiện trong danh sách và không được trùng trong cùng mô-đun (có test).

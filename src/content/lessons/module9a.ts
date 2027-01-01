@@ -304,6 +304,7 @@ export const MODULE9_A: Lesson[] = [
         'Khi nghi vấn liên quan nhân viên, hay có khả năng khởi kiện hoặc báo cơ quan chức năng, báo ngay quản lý, pháp chế và nhân sự; làm đúng thủ tục để bằng chứng có giá trị.',
         'Không "săn lùng" kẻ tấn công bằng cách xâm nhập ngược (hack back): đó là hành vi bất hợp pháp ở hầu hết nơi.',
       ] },
+      { t: 'link', label: 'Lệnh thu thập và phân tích chi tiết ở phần CERT thực chiến', to: '/hoc/m11-collect' },
       { t: 'answer30', text: 'Khi thu thập bằng chứng tôi giữ nguyên trạng thái, làm trên bản sao và ghi chuỗi bảo quản. Tôi thu dữ liệu dễ mất trước theo thứ tự biến động: bộ nhớ và kết nối, rồi đĩa và nhật ký. Trên Windows tôi nhìn nhật ký sự kiện, Prefetch, Amcache, registry và MFT; trên Linux nhìn auth log, cron, systemd, khóa SSH và thư mục tạm. Việc tắt máy hay để bật là quyết định của người dẫn dắt ứng phó.' },
     ],
   },

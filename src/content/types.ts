@@ -146,7 +146,7 @@ export interface PillarMeta {
 }
 
 /* ---------- Bài học ---------- */
-export type WidgetId = 'availability' | 'pue' | 'redundancy' | 'units' | 'power3' | 'battery' | 'airflow' | 'chwflow' | 'cop' | 'voltdrop' | 'scc' | 'pfc' | 'subnet' | 'oversub' | 'priority' | 'risk' | 'raid' | 'tco' | 'glossary' | 'pmplan' | 'rackplan' | 'cpm' | 'shiftstaff';
+export type WidgetId = 'availability' | 'pue' | 'redundancy' | 'units' | 'power3' | 'battery' | 'airflow' | 'chwflow' | 'cop' | 'voltdrop' | 'scc' | 'pfc' | 'subnet' | 'oversub' | 'priority' | 'risk' | 'raid' | 'tco' | 'glossary' | 'pmplan' | 'rackplan' | 'cpm' | 'shiftstaff' | 'ssvc' | 'sim3' | 'reportclock' | 'evidencecalc';
 export type SimId = 'power-chain' | 'dual-feed' | 'gen-sequence' | 'ups-modes' | 'refrig-cycle' | 'chilled-loop' | 'aisle' | 'spine-leaf' | 'chiller-run' | 'chiller-staging' | 'elv-flow' | 'sensor-quality' | 'cctv-planner' | 'cx-ladder' | 'warranty-who' | 'gas-room' | 'preaction-valve';
 
 export type Block =

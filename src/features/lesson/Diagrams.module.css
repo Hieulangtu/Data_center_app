@@ -1,7 +1,7 @@
 /* Sơ đồ minh họa trong bài học. Màu theo "tông" (data-tone) và tự đổi theo chế độ sáng/tối nhờ biến trong tokens.css. */
-.fig { margin: var(--space-5) 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; container-type: inline-size; }
-.body { padding: var(--space-5) var(--space-5) var(--space-4); }
-.cap { padding: var(--space-3) var(--space-5) var(--space-4); border-top: 1px solid var(--line); color: var(--ink-soft); font-size: var(--step--1); line-height: 1.55; background: var(--beton-faint); }
+.fig { margin: 0; container-type: inline-size; }
+.body { padding: var(--space-5); background: var(--beton-faint); border-radius: var(--radius); overflow: hidden; }
+.cap { padding: var(--space-2) 0 0; max-width: 46rem; color: var(--ink-soft); font-size: 0.9rem; line-height: 1.55; }
 .cap strong { color: var(--ink); }
 
 [data-tone] { --c: var(--line-strong); }

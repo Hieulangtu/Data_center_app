@@ -1,120 +1,101 @@
-import { useRef } from 'react';
-import { Link } from 'react-router-dom';
-import { LESSONS, LESSON_BY_ID, MODULES, PATHS, UPCOMING } from '../../content/index.ts';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { LESSONS, LESSON_BY_ID, MODULES, PATHS } from '../../content/index.ts';
+import { splitTitle } from '../../lib/lessonLayout.ts';
 import { useProgress } from '../../lib/progress.ts';
 import styles from './LearnPage.module.css';
 
+const short = (title: string) => splitTitle(title).main;
+const CERTS = PATHS.filter((p) => p.blueprint.length > 0);
+/** Nhóm mô-đun theo việc làm. Mô-đun chưa xếp nhóm rơi vào "Khác" để không bị mất. */
+const PLAN: [string, string[]][] = [
+  ['Bắt đầu', ['m0']],
+  ['Hạ tầng', ['m1', 'm1e', 'm2', 'm3', 'm5', 'm6']],
+  ['Vận hành', ['m4', 'm7']],
+  ['An ninh', ['m8', 'm9', 'm10', 'm11']],
+];
+const placed = PLAN.flatMap(([, ids]) => ids);
+const GROUPS = [...PLAN, ['Khác', MODULES.map((m) => m.id).filter((id) => !placed.includes(id))] as [string, string[]]]
+  .map(([name, ids]) => ({ name, mods: ids.flatMap((id) => MODULES.find((m) => m.id === id) ?? []) }))
+  .filter((g) => g.mods.length > 0);
+
+/** Danh sách bài: chọn một mô-đun hoặc một chứng chỉ ở trái, chỉ nội dung của mục đó hiện ở phải. */
 export function LearnPage() {
   const lessonsDone = useProgress((s) => s.lessonsDone);
-  const pageRef = useRef<HTMLElement>(null);
-  const setAll = (open: boolean) => pageRef.current?.querySelectorAll<HTMLDetailsElement>('details[data-mod]').forEach((d) => { d.open = open; });
-  // mô-đun đầu tiên còn bài chưa học được mở sẵn
-  const firstOpen = MODULES.find((m) => LESSONS.some((l) => l.module === m.id && !lessonsDone[l.id]))?.id ?? MODULES[0]?.id;
+  const navigate = useNavigate();
+  const key = decodeURIComponent(useLocation().hash.slice(1));
+  const upNext = GROUPS.flatMap((g) => g.mods).flatMap((m) => LESSONS.filter((l) => l.module === m.id)).find((l) => !lessonsDone[l.id]);
+  const cert = CERTS.find((p) => p.id === key);
+  const mod = MODULES.find((m) => `mod-${m.id}` === key) ?? MODULES.find((m) => m.id === upNext?.module) ?? MODULES[0];
+  const active = cert ? cert.id : `mod-${mod.id}`;
+  const count = (id: string) => { const ls = LESSONS.filter((l) => l.module === id); return `${ls.filter((l) => lessonsDone[l.id]).length}/${ls.length}`; };
+  const item = (id: string, label: string, side?: string) => (
+    <li key={id}><Link to={`/hoc#${id}`} aria-current={id === active ? 'true' : undefined}><span>{label}</span>{side && <small>{side}</small>}</Link></li>
+  );
+
   return (
-    <main className={styles.page} ref={pageRef}>
+    <main className={styles.page}>
       <header className={styles.head}>
         <h1>Bài học</h1>
-        <p className={styles.lede}>Bài ngắn, có hình, bảng và công cụ tính. Mỗi bài kết thúc bằng đáp án nói 30 giây và câu kiểm tra.</p>
+        {upNext && <Link to={`/hoc/${upNext.id}`} className="btn">Học tiếp: {short(upNext.title)}</Link>}
       </header>
 
-      <nav className={styles.jump} aria-label="Đi nhanh tới một mục">
-        <div>
-          <span className={styles.jumpLabel}>Theo chứng chỉ</span>
-          <ul>
-            {PATHS.filter((p) => p.blueprint.length > 0).map((p) => (<li key={p.id}><Link to={`/hoc#${p.id}`} className="chip">{p.title.split(':')[0]}</Link></li>))}
-          </ul>
-        </div>
-        <div>
-          <span className={styles.jumpLabel}>Theo mô-đun</span>
-          <ul>
-            {MODULES.map((m) => (<li key={m.id}><Link to={`/hoc#mod-${m.id}`} className="chip">{m.title.split(':')[0]}</Link></li>))}
-          </ul>
-        </div>
-        <div className={styles.jumpBtns}>
-          <button type="button" className="btn btn-ghost" onClick={() => setAll(true)}>Mở hết mô-đun</button>
-          <button type="button" className="btn btn-ghost" onClick={() => setAll(false)}>Thu gọn hết</button>
-        </div>
+      <label className={styles.pick}>
+        <span>Chọn mô-đun hoặc chứng chỉ</span>
+        <select value={active} onChange={(e) => navigate(`/hoc#${e.target.value}`)}>
+          {GROUPS.map((g) => <optgroup key={g.name} label={g.name}>{g.mods.map((m) => <option key={m.id} value={`mod-${m.id}`}>{short(m.title)} ({count(m.id)})</option>)}</optgroup>)}
+          <optgroup label="Theo chứng chỉ">{CERTS.map((p) => <option key={p.id} value={p.id}>{short(p.title)}</option>)}</optgroup>
+        </select>
+      </label>
+
+      <nav className={styles.side} aria-label="Mô-đun và chứng chỉ">
+        {GROUPS.map((g) => <div key={g.name}><h2>{g.name}</h2><ul>{g.mods.map((m) => item(`mod-${m.id}`, short(m.title), count(m.id)))}</ul></div>)}
+        <div><h2>Theo chứng chỉ</h2><ul>{CERTS.map((p) => item(p.id, short(p.title)))}</ul></div>
       </nav>
 
-      {MODULES.map((m) => {
-        const ls = LESSONS.filter((l) => l.module === m.id);
-        const d = ls.filter((l) => lessonsDone[l.id]).length;
-        return (
-          <details key={m.id} id={`mod-${m.id}`} data-mod className={`panel ${styles.mod}`} open={m.id === firstOpen}>
-            <summary className={styles.modSum}>
-              <span className={styles.modTitle}>
-                <h2>{m.title}</h2>
-                <span className={styles.modBlurb}>{m.blurb}</span>
-              </span>
-              <span className="chip">{d}/{ls.length} bài</span>
-            </summary>
-            <ol className={styles.lessons}>
-              {ls.map((l, i) => (
-                <li key={l.id}>
-                  <Link to={`/hoc/${l.id}`} className={`panel ${styles.lesson}`}>
-                    <span className={`${styles.idx} ${lessonsDone[l.id] ? styles.idxDone : ''}`}>{lessonsDone[l.id] ? '✓' : i + 1}</span>
-                    <span className={styles.lessonText}>
-                      <strong>{l.title}</strong>
-                      <span>{l.summary}</span>
-                    </span>
-                    <span className="chip">{l.minutes} phút</span>
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </details>
-        );
-      })}
-
-      {UPCOMING.length > 0 && (
-        <section aria-labelledby="up-h">
-          <h2 id="up-h" className={styles.h2}>Mô-đun đang dựng</h2>
-          <ul className={styles.upcoming}>
-            {UPCOMING.map((u) => (<li key={u.title}><strong>{u.title}</strong><span>{u.note}</span></li>))}
-          </ul>
+      {cert ? <Cert p={cert} /> : (
+        <section key={mod.id} id={`mod-${mod.id}`} className={styles.pane} aria-labelledby="pane-t">
+          <h2 id="pane-t">{mod.title}</h2>
+          <p className={styles.blurb}>{mod.blurb}</p>
+          <ol className={styles.lessons}>
+            {LESSONS.filter((l) => l.module === mod.id).map((l, i) => (
+              <li key={l.id}>
+                <Link to={`/hoc/${l.id}`}>
+                  <span className={styles.no}>{i + 1}</span>
+                  <span className={styles.what}><strong>{short(l.title)}</strong><span>{l.summary}</span></span>
+                  <span className={styles.state}>{lessonsDone[l.id] ? <b>Đã học</b> : `${l.minutes} phút`}</span>
+                </Link>
+              </li>
+            ))}
+          </ol>
         </section>
       )}
-
-      <section aria-labelledby="cert-h">
-        <h2 id="cert-h" className={styles.h2}>Lộ trình chứng chỉ và độ phủ</h2>
-        <p className={styles.blurb}>Mỗi chứng chỉ có blueprint thi riêng. Dưới đây là các miền kiến thức và phần app đã phủ. Trọng số lấy theo blueprint tôi biết, cần đối chiếu với nguồn chính thức.</p>
-        <div className={styles.paths}>
-          {PATHS.filter((p) => p.blueprint.length > 0).map((p) => (
-            <details key={p.id} id={p.id} className={`panel ${styles.path}`} open={false}>
-              <summary>
-                <span><strong>{p.title}</strong><em>{p.cert}</em></span>
-                <span className="chip">{p.status === 'ready' ? 'Có bài học' : p.status === 'building' ? 'Đang dựng' : 'Sắp có'}</span>
-              </summary>
-              <p className={styles.honest}>{p.honestNote}</p>
-              <div className={styles.tableWrap}>
-                <table className={styles.table}>
-                  <thead><tr><th scope="col">Miền kiến thức</th><th scope="col">Trọng số</th><th scope="col">Chủ đề</th><th scope="col">Bài học trong app</th></tr></thead>
-                  <tbody>
-                    {p.blueprint.map((d) => (
-                      <tr key={d.name}>
-                        <th scope="row">{d.name}</th>
-                        <td>{d.weight ?? '-'}</td>
-                        <td>{d.topics.join('; ')}</td>
-                        <td>
-                          {d.lessons && d.lessons.length > 0 ? (
-                            <ul className={styles.lessonLinks}>
-                              {d.lessons.map((id) => (
-                                <li key={id}><Link to={`/hoc/${id}`}>{(LESSON_BY_ID[id]?.title ?? id).split(':')[0]}</Link></li>
-                              ))}
-                            </ul>
-                          ) : d.module ? <Link to={`/hoc#mod-${d.module}`}>Xem mô-đun</Link> : <span className={styles.none}>Chưa có bài</span>}
-                          {d.gaps && <p className={styles.gaps}>Chưa có bài riêng: {d.gaps}</p>}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <p className={styles.src}>{p.blueprintSource}</p>
-            </details>
-          ))}
-        </div>
-      </section>
     </main>
+  );
+}
+
+function Cert({ p }: { p: (typeof CERTS)[number] }) {
+  return (
+    <section key={p.id} id={p.id} className={styles.pane} aria-labelledby="pane-t">
+      <h2 id="pane-t">{p.title}</h2>
+      <p className={styles.blurb}>{p.cert}</p>
+      <p className={styles.honest}>{p.honestNote}</p>
+      <ul className={styles.domains}>
+        {p.blueprint.map((d) => (
+          <li key={d.name}>
+            <div>
+              <h3>{d.name}{d.weight && <small>{d.weight}</small>}</h3>
+              <p>{d.topics.join('; ')}</p>
+            </div>
+            <div>
+              {d.lessons && d.lessons.length > 0
+                ? <ul className={styles.links}>{d.lessons.map((id) => <li key={id}><Link to={`/hoc/${id}`}>{short(LESSON_BY_ID[id]?.title ?? id)}</Link></li>)}</ul>
+                : d.module ? <Link to={`/hoc#mod-${d.module}`}>Xem mô-đun</Link> : <p>Chưa có bài</p>}
+              {d.gaps && <p>Chưa có bài riêng: {d.gaps}</p>}
+            </div>
+          </li>
+        ))}
+      </ul>
+      <p className={styles.src}>Trọng số cần đối chiếu với nguồn chính thức. {p.blueprintSource}</p>
+    </section>
   );
 }

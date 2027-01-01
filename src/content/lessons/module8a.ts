@@ -56,6 +56,7 @@ export const MODULE8_A: Lesson[] = [
       ] },
       { t: 'note', kind: 'warn', title: 'Điều cần học thêm', text: 'Nhật ký Windows và Linux, cách kẻ tấn công thật sự di chuyển (MITRE ATT&CK), đọc email lừa đảo, phân tích mã độc ở mức cơ bản, và SIEM. Các bài tiếp theo của mô-đun này đi qua từng thứ.' },
       { t: 'link', label: 'Ôn lại phần NOC, SOC, CERT ở bài vai trò NOC', to: '/hoc/m4-role' },
+      { t: 'link', label: 'CERT là gì và khác SOC ở điểm nào', to: '/hoc/m10-what' },
       { t: 'answer30', text: 'SOC là đội giám sát nhật ký và tín hiệu an ninh toàn tổ chức 24/7. Tier 1 triage cảnh báo, đóng hoặc chuyển. Tier 2 điều tra sự cố đã chuyển lên, xác định phạm vi và đề xuất ngăn chặn. Tier 3 săn mối đe dọa và xây phát hiện. Khác NOC ở câu hỏi: NOC hỏi hệ thống có chạy không, SOC hỏi có ai đang lạm dụng nó không. Kinh nghiệm NOC giúp tôi biết trạng thái bình thường và biết cách bàn giao, escalation.' },
     ],
   },

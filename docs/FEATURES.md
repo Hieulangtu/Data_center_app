@@ -74,3 +74,12 @@ Bản đồ tòa nhà có 20 phòng. Bấm một phòng để vào trang phòng:
 - Ghi chú cá nhân gắn với từng thiết bị/bài (lưu cục bộ) - P1.
 - Dark/light - chỉ khi phù hợp định hướng thiết kế; không bắt buộc.
 - Hỗ trợ giảm chuyển động (`prefers-reduced-motion`) - P0.
+
+## K. Thực hành tự dựng (đã làm, phiên 3)
+Ba xưởng ở `/thuc-hanh`: lắp một thiết bị theo phiếu việc, dựng tủ rack, xây data center. Mỗi xưởng cho làm sai, nêu hậu quả và cho thử hỏng.
+
+## L. Công cụ CERT (đã làm, phiên 3)
+Cây SSVC, tự chấm SIM3 theo 11 tham số bắt buộc của FIRST, đồng hồ mốc báo cáo sự cố; ba kịch bản CERT trong ca trực mô phỏng.
+
+## M. Phòng điều tra (đã làm, phiên 3)
+`/thuc-hanh/dieu-tra`: bốn vụ trọn vẹn (web shell, chiếm hộp thư, BMC và CRAH, ransomware). Người học lọc nhật ký, chỉnh lệch đồng hồ, ghim dòng thời gian, trả lời theo chặng, viết báo cáo và so bản mẫu. Chấm 100 điểm, trừ 3 mỗi lần sai, trừ 4 mỗi gợi ý.

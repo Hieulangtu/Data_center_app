@@ -10,8 +10,8 @@ export const useSync = create<{ status: SyncStatus }>(() => ({ status: 'connecti
 const setStatus = (status: SyncStatus) => useSync.setState({ status });
 
 const pick = (): ProgressData => {
-  const { lessonsDone, cards, studyDays } = useProgress.getState();
-  return { lessonsDone, cards, studyDays };
+  const { lessonsDone, cards, studyDays, saves } = useProgress.getState();
+  return { lessonsDone, cards, studyDays, saves };
 };
 
 async function put(data: ProgressData): Promise<boolean> {

@@ -70,7 +70,7 @@ export function HomePage() {
 
       <section aria-labelledby="ways-h">
         <div className={styles.sectionHead}>
-          <h2 id="ways-h">Ba cách học</h2>
+          <h2 id="ways-h">Bốn cách học</h2>
         </div>
         <div className={styles.ways}>
           <Link to="/toa-nha" className={`panel ${styles.way}`}>
@@ -82,6 +82,11 @@ export function HomePage() {
             <h3>Đọc bài và tính thử</h3>
             <p>Bài ngắn, có bảng, máy tính và mô phỏng dự phòng bạn thử làm hỏng.</p>
             <span className="chip">{LESSONS.length} bài</span>
+          </Link>
+          <Link to="/thuc-hanh" className={`panel ${styles.way}`}>
+            <h3>Tự tay dựng</h3>
+            <p>Lắp thiết bị, đấu cáp tủ rack, xây cả phòng máy rồi phá thử xem gãy ở đâu.</p>
+            <span className="chip">3 xưởng, 4 vụ điều tra</span>
           </Link>
           <Link to="/on-tap" className={`panel ${styles.way}`}>
             <h3>Luyện trả lời</h3>
