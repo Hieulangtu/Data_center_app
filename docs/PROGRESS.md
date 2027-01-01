@@ -2,10 +2,10 @@
 
 > Cập nhật cuối MỖI phiên. Phiên sau đọc file này đầu tiên (sau `CLAUDE.md`).
 
-## BẮT ĐẦU TỪ ĐÂY (cập nhật 2027-01-01, cuối phiên 3)
+## BẮT ĐẦU TỪ ĐÂY (cập nhật 2027-01-01, cuối phiên 3, lượt 5)
 Mục này là trạng thái mới nhất. Chỗ nào bên dưới nói khác thì tin mục này.
 
-**App đang có:** 197 bài (m0 đến m11, kèm m1e và m1h), 850 câu hỏi, 14 thẻ thiết bị, 103 thiết bị nhỏ, 20 phòng, 52 quy trình, 10 lộ trình (gồm soc1, soc2, cert, dien-nha), 4 vụ điều tra, 3 bài bão cảnh báo, 230 test. 23 giá trị ở thẻ thiết bị và câu hỏi còn cờ `needsVerify`; số đã đối chiếu và nguồn nằm ở `docs/VERIFIED.md`.
+**App đang có:** 205 bài (m0 đến m11, kèm m1e và m1h), 894 câu hỏi, 14 thẻ thiết bị, 103 thiết bị nhỏ, 20 phòng, 52 quy trình, 10 lộ trình (gồm soc1, soc2, cert, dien-nha), 4 vụ điều tra, 3 bài bão cảnh báo, 240 test. 23 giá trị ở thẻ thiết bị và câu hỏi còn cờ `needsVerify`; số đã đối chiếu và nguồn nằm ở `docs/VERIFIED.md`.
 
 **Git:** luôn `git fetch` và xem `git status -sb` trước khi làm: người dùng có máy thứ hai cũng đẩy lên `main`. Chỉ commit và đẩy khi người dùng yêu cầu, không ghi Co-Authored-By. **Repo trên GitHub đang công khai** (kiểm tra 2027-01-01), đừng đưa thông tin riêng vào mã hay tài liệu.
 
@@ -13,7 +13,7 @@ Mục này là trạng thái mới nhất. Chỗ nào bên dưới nói khác th
 1. Hỏi người dùng đã giải thử các vụ ở `/thuc-hanh/dieu-tra` và đọc m11 chưa, sửa theo góp ý. Người dùng từng chê m10 "quá sơ sài": nội dung nghề phải có công cụ, lệnh, bằng chứng thật, không chỉ khái niệm.
 2. Các ý đã đề xuất với người dùng, chưa làm: đồng bộ giao diện Tòa nhà, Quy trình, Ôn tập; bù câu hỏi và hình cho bài còn thiếu; chế độ luyện phỏng vấn liên tục có bấm giờ; tách gói mã cho nhẹ (gói chính khoảng 2,1 MB).
 3. Thêm vụ cho phòng điều tra (DDoS, nhân viên lấy dữ liệu, thiết bị biên); lab viết luật Sigma.
-4. CCNA bản 2.0 (thi từ 3/2/2027) còn thiếu bài: OSPFv3, RA guard và storm control, chẩn đoán bản ghi DNS, AI trong vận hành mạng, chạy Ansible thật. Đối chiếu tiếp cờ trong `src/content/equipment/` và các điểm "Cần xác nhận" của phiên 3.
+4. CCNA bản 2.0 đã có bài cho cả năm miền (lượt 5). Còn thiếu phần thực hành: Lab mạng (`src/lib/cli/`) chưa có IPv6, OSPFv3, RA guard, storm control. Đối chiếu tiếp cờ trong `src/content/equipment/` và các điểm "Cần xác nhận" của phiên 3.
 5. Thêm đề cho xưởng rack; tăng câu hỏi lên 1000+.
 
 **Thêm một bài học thì sửa ở đâu:** viết bài trong `src/content/lessons/moduleX.ts`, nối trong `lessons/index.ts`; hình ở `figures-*.ts`; câu hỏi ở `questions/bankN.ts` rồi gộp trong `bank.ts`; gắn vào miền trong `paths.ts`. Thêm widget thì sửa đủ ba nơi: `WidgetId` (`types.ts`), `Widgets.tsx`, `WIDGET_IDS` (`scripts/content-check.ts`).
@@ -32,6 +32,12 @@ Người dùng yêu cầu rõ ràng, thay cho định hướng "bản vẽ kỹ 
 4. Ứng dụng học **hoàn chỉnh** (không chỉ là một sơ đồ).
 
 Đã làm theo: giao diện tối chuyên nghiệp (có chế độ sáng), bộ máy học hoàn chỉnh (xem dưới). **Chưa làm xong**: nội dung CDCP/CDFOM/CCNA/CCNP và nâng cấp hình minh họa. Xem "Việc tiếp theo".
+
+## Cập nhật phiên 3, lượt 5 (2027-01-01): bài CCNA 2.0
+- **8 bài mới** (`src/content/lessons/module3e.ts`): `m3-edgeport`, `m3-ospfv3`, `m3-l2guard`, `m3-dnsdiag`, `m3-client`, `m3-devfiles`, `m3-ansible`, `m3-ainet`. Sơ đồ ở `figures-ccna2.ts`, câu hỏi ở `bank19.ts`, 10 thuật ngữ. Đã gắn vào `paths.ts` và bảng trong `m3-ccnp`.
+- **Hai mô phỏng** (`Ccna2Sims.tsx`, dữ liệu `src/content/ccna2-drills.ts`, có test): `dns-detective` (sáu ticket, một ticket không phải lỗi DNS) và `prompt-lab` (che dữ liệu rồi chọn câu lệnh AI). Thêm mô phỏng thì sửa ba nơi: `SimId` (`types.ts`), `Sims.tsx`, `SIM_IDS` (`scripts/content-check.ts`).
+- **Chưa chạy trên thiết bị thật**: mọi lệnh IOS và playbook viết theo tài liệu; kết quả lệnh là dựng lại. Chưa đối chiếu được với trang Cisco (bị chặn tải): `show storm-control`, `configure replace`, nhóm lệnh AAA.
+- Git: đã commit và đẩy lên `main`.
 
 ## Cập nhật phiên 3, lượt 4 (2027-01-01): đối chiếu số liệu và Bão cảnh báo
 - **Đối chiếu số liệu**: bỏ cờ cho phần có nguồn, ghi nguồn ở `docs/VERIFIED.md`. Nội dung cũ hoặc sai đã sửa: đề cương CCNA (v2.0, năm miền) và ENCOR (v1.2, bỏ wireless) trong `paths.ts`, `m3-ccnp`; mã Security+; Novec 1230 đã ngừng sản xuất; thời gian chuyển của ATS bị lẫn với STS; bảy mức camera của IEC 62676-4:2025; PUE trung bình 2026.

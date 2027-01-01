@@ -14,6 +14,7 @@ import { MODULE3_A } from './module3a.ts';
 import { MODULE3_B } from './module3b.ts';
 import { MODULE3_C } from './module3c.ts';
 import { MODULE3_D } from './module3d.ts';
+import { MODULE3_E } from './module3e.ts';
 import { MODULE4_A } from './module4a.ts';
 import { MODULE4_B } from './module4b.ts';
 import { MODULE4_C } from './module4c.ts';
@@ -72,11 +73,11 @@ const M7_ALL = [...MODULE7_A, ...MODULE7_B, ...MODULE7_C];
 const m7Sorted = M7_ORDER.map((id) => M7_ALL.find((l) => l.id === id)).filter((l): l is Lesson => l !== undefined);
 
 const M3_ORDER = [
-  'm3-intro', 'm3-osi', 'm3-phys', 'm3-switch', 'm3-ip', 'm3-ipv6', 'm3-vlan', 'm3-stp', 'm3-routing', 'm3-services', 'm3-security', 'm3-wlan', 'm3-auto',
+  'm3-intro', 'm3-osi', 'm3-phys', 'm3-switch', 'm3-ip', 'm3-ipv6', 'm3-vlan', 'm3-stp', 'm3-edgeport', 'm3-routing', 'm3-ospfv3', 'm3-services', 'm3-dnsdiag', 'm3-security', 'm3-l2guard', 'm3-devfiles', 'm3-wlan', 'm3-client', 'm3-auto', 'm3-ansible', 'm3-ainet',
   'm3-ospf-adv', 'm3-eigrp', 'm3-multicast', 'm3-qos', 'm3-tunnel', 'm3-sdwan', 'm3-assurance', 'm3-python',
   'm3-dcnet', 'm3-bgp', 'm3-vxlan', 'm3-aci', 'm3-ucs', 'm3-storagenet', 'm3-ops', 'm3-trouble', 'm3-ccnp',
 ];
-const m3Raw = [...MODULE3_A, ...MODULE3_B, ...MODULE3_C, ...MODULE3_D];
+const m3Raw = [...MODULE3_A, ...MODULE3_B, ...MODULE3_C, ...MODULE3_D, ...MODULE3_E];
 const m3Sorted = [...m3Raw].sort((a, b) => M3_ORDER.indexOf(a.id) - M3_ORDER.indexOf(b.id));
 
 const M8_ORDER = ['m8-soc-role', 'm8-fundamentals', 'm8-frameworks', 'm8-logs', 'm8-siem', 'm8-triage', 'm8-network', 'm8-endpoint', 'm8-email', 'm8-intel', 'm8-handoff'];

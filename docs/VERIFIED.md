@@ -36,6 +36,11 @@ Ghi lại giá trị nào được xác nhận bởi nguồn nào, để phiên 
 | SP 800-61 | Bản 3 (4/2025) thay bản 2 (8/2012) | Gốc | [NIST](https://csrc.nist.gov/pubs/sp/800/61/r3/final) |
 | IPMI 623/udp | Chỉ cho phép trong mạng quản lý | Gián tiếp | [CISA](https://www.cisa.gov/ncas/alerts/TA13-207A) |
 | SIM3 mức 0-4 | Mức 3 là trưởng đội phê duyệt | Gián tiếp | [Trusted Introducer](https://www.trusted-introducer.org/SIM3-Reference-Model.pdf) |
+| OSPFv3 chạy theo liên kết, dùng link-local, bỏ xác thực riêng | Không cần cùng tiền tố global | Gốc | [RFC 5340](https://www.rfc-editor.org/rfc/rfc5340) |
+| Storm control trên Catalyst | Mặc định lọc, không gửi trap; cú pháp `level` có ngưỡng dưới | Gốc (cú pháp), gián tiếp (mặc định) | [Cisco 9300](https://www.cisco.com/c/en/us/td/docs/Sanity_test/INC9625337/b_1710_sec_9300_cg1/m9_1710_sec_port_trfc_ctrl_cg.html) |
+| RA guard | `device-role host` chặn RA | Gốc | [Cisco](https://www.cisco.com/en/US/docs/ios-xml/ios/ipv6_fhsec/configuration/xe-3s/ip6-ra-guard.html) |
+| `scp -O` với IOS XE | OpenSSH 9.0 mặc định dùng SFTP | Gốc | [Cisco](https://www.cisco.com/c/en/us/support/docs/troubleshooting/220371-scp-from-clients-on-openssh9-0-to-ios-xe.html), [OpenBSD](https://man.openbsd.org/scp) |
+| Ansible `ios_config` | Lệnh viết tắt không idempotent; `save_when` | Gốc | [Ansible](https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_config_module.html) |
 | Nghị định 331/2026 | 24 giờ, 72 giờ, cấp độ | Gốc, đọc ở phiên 3 lượt 1 | Công báo số 499 ngày 4/9/2026 |
 
 Các mục thuần định nghĩa hoặc phép tính (1 RT = 3,517 kW; 60% + 60% = 120%; loại máy nén...) được bỏ cờ mà không cần nguồn riêng.

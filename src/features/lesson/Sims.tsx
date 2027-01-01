@@ -8,6 +8,7 @@ import { SpineLeaf } from './NetworkSims.tsx';
 import { GasRoom } from './GasSims.tsx';
 import { PreactionSim } from './WaterFireSims.tsx';
 import { HomeSwitch, HomeMeter, HomeMotor, HomeFault } from './HomeElecSims.tsx';
+import { DnsDetective, PromptLab } from './Ccna2Sims.tsx';
 
 export function Sim({ id }: { id: SimId }) {
   switch (id) {
@@ -32,5 +33,7 @@ export function Sim({ id }: { id: SimId }) {
     case 'home-meter': return <HomeMeter />;
     case 'home-motor': return <HomeMotor />;
     case 'home-fault': return <HomeFault />;
+    case 'dns-detective': return <DnsDetective />;
+    case 'prompt-lab': return <PromptLab />;
   }
 }

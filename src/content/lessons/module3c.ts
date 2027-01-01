@@ -58,7 +58,7 @@ export const MODULE3_C: Lesson[] = [
     pillar: 'network',
     sources: SRC_NET,
     blocks: [
-      { t: 'p', text: 'Mạng data center có hàng trăm đến hàng nghìn switch. Cấu hình tay từng cái bằng CLI không bền: dễ sai, chậm, khó kiểm soát. Tự động hóa là xu hướng bắt buộc, và CCNA hiện có một miền kiến thức riêng về nó (khoảng một phần mười đề).' },
+      { t: 'p', text: 'Mạng data center có hàng trăm đến hàng nghìn switch. Cấu hình tay từng cái bằng CLI không bền: dễ sai, chậm, khó kiểm soát. Tự động hóa là xu hướng bắt buộc, và miền 5 của CCNA 2.0 (10% đề) gộp nó với AI và vận hành mạng. Bài này là khái niệm; bài Ansible ngay sau là phần làm.' },
       { t: 'h', text: 'Ba mặt phẳng (planes)' },
       { t: 'figure', id: 'three-planes' },
       { t: 'table', head: ['Mặt phẳng', 'Làm gì', 'Ví dụ'], rows: [
@@ -417,11 +417,11 @@ export const MODULE3_C: Lesson[] = [
       { t: 'h', text: 'CCNA đổi đề ngày 3/2/2027' },
       { t: 'note', kind: 'warn', title: 'Ôn theo bản 2.0', text: 'Cisco giữ mã 200-301 nhưng thay đề cương. Ngày 2/2/2027 là ngày cuối thi bản 1.1; từ 3/2/2027 chỉ còn bản 2.0. Nếu bạn mới bắt đầu, hãy học theo bản 2.0. Sách và khóa học in trước năm 2026 đa phần theo bản 1.1.' },
       { t: 'table', head: ['Miền trong bản 2.0', 'Nội dung', 'Bài học trong app', 'Còn phải học ngoài app'], rows: [
-        ['1. Network Infrastructure and Connectivity (25%)', 'Lỗi cáp và cổng, IPv4, IPv6, không dây, máy ảo và container, xử lý lỗi kết nối và DHCP', 'm3-phys, m3-ip, m3-ipv6, m3-wlan, m5-virt', 'Xử lý lỗi IP và Wi-Fi trên Windows, macOS, Linux'],
-        ['2. Switching and Network Access (25%)', 'Trunk, LACP, SVI, cổng cho thiết bị cuối và PoE, CDP và LLDP, Rapid PVST+, đọc lệnh show và bắt gói', 'm3-switch, m3-vlan, m3-stp', 'Cấu hình trên thiết bị, root guard, loop guard'],
-        ['3. IP Routing (20%)', 'Đọc bảng định tuyến, tuyến tĩnh, OSPFv2 và OSPFv3 một vùng, HSRP và VRRP', 'm3-routing, m3-ospf-adv', 'OSPFv3 cho IPv6'],
-        ['4. Network Services and Security (20%)', 'AAA, SFTP và SCP, NAT, bản ghi DNS, IPsec VPN, ACL, bảo vệ lớp 2', 'm3-services, m3-security, m3-tunnel', 'RA guard, storm control, chẩn đoán bản ghi DNS'],
-        ['5. AI, and Network Operations and Management (10%)', 'Agentic AI, viết câu lệnh cho AI tạo sinh, cách quản lý mạng, SNMP, Ansible, syslog', 'm3-auto, m3-ops', 'Phần AI và chạy Ansible thật'],
+        ['1. Network Infrastructure and Connectivity (25%)', 'Lỗi cáp và cổng, IPv4, IPv6, không dây, máy ảo và container, xử lý lỗi kết nối và DHCP', 'm3-phys, m3-ip, m3-ipv6, m3-wlan, m3-client, m5-virt', 'Tự gõ các lệnh trên đủ ba hệ điều hành'],
+        ['2. Switching and Network Access (25%)', 'Trunk, LACP, SVI, cổng cho thiết bị cuối và PoE, CDP và LLDP, Rapid PVST+, đọc lệnh show và bắt gói', 'm3-switch, m3-vlan, m3-stp, m3-edgeport, m3-trouble', 'Cấu hình trên thiết bị, bắt gói bằng Wireshark'],
+        ['3. IP Routing (20%)', 'Đọc bảng định tuyến, tuyến tĩnh, OSPFv2 và OSPFv3 một vùng, HSRP và VRRP', 'm3-routing, m3-ospfv3, m3-ospf-adv', 'Lab OSPFv3 (Lab mạng của app chưa có IPv6)'],
+        ['4. Network Services and Security (20%)', 'AAA, SFTP và SCP, NAT, bản ghi DNS, IPsec VPN, ACL, bảo vệ lớp 2', 'm3-services, m3-dnsdiag, m3-security, m3-l2guard, m3-devfiles, m3-tunnel', 'Lab AAA với máy chủ thật, VPN IPsec'],
+        ['5. AI, and Network Operations and Management (10%)', 'Agentic AI, viết câu lệnh cho AI tạo sinh, cách quản lý mạng, SNMP, Ansible, syslog', 'm3-auto, m3-ansible, m3-ainet, m3-ops', 'Chạy playbook thật trên CML hoặc máy lab'],
       ] },
       { t: 'p', text: 'So với bản cũ: đề mới hỏi nhiều về xử lý lỗi hơn, thêm phần AI, và bắt đầu dùng Ansible chứ không chỉ biết tên. Phần xử lý lỗi rất gần việc NOC.' },
       { t: 'h', text: 'Bản 1.1 cũ: sáu miền (thi tới 2/2/2027)' },
