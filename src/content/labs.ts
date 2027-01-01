@@ -3,6 +3,7 @@ import { findIface, newIface } from '../lib/cli/device.ts';
 import { computeRoutes, eigrpNeighbors, eigrpTopology, ifStatus, ospfCost, ospfDr, ospfNeighbors } from '../lib/cli/show.ts';
 import { aclPermits, bgpAdvertised, bgpNeighbors, dhcpEval, errDisabled, hsrpInfo, natEval, stpView } from '../lib/cli/extra.ts';
 import { ipToInt } from '../lib/cli/net.ts';
+import { LABS_IPV6 } from './labs-ipv6.ts';
 
 export interface LabTask { text: string; hint: string; check: (d: Device) => boolean }
 export interface Lab {
@@ -726,6 +727,6 @@ const LABS_MORE: Lab[] = [
   },
 ];
 
-export const LABS: Lab[] = [...LABS_CORE, ...LABS_CCNP, ...LABS_MORE];
+export const LABS: Lab[] = [...LABS_CORE, ...LABS_IPV6, ...LABS_CCNP, ...LABS_MORE];
 
 export const LAB_BY_ID: Record<string, Lab> = Object.fromEntries(LABS.map((l) => [l.id, l]));

@@ -1,6 +1,7 @@
 import type { Device, Iface, OspfPeer } from './device.ts';
 import { findIface, shortName } from './device.ts';
 import { bgpRoutes, bpduguardOn, globalRunningExtra, bgpRunning, hsrpOwnsVip, ifaceRunningExtra } from './extra.ts';
+import { v6IfaceRunning, v6RouterRunning, v6RoutesRunning } from './ipv6.ts';
 import { inSubnet, intToIp, ipToInt, isIp, matchesWildcard, maskToPrefix, networkOf, prefixToMask } from './net.ts';
 
 export interface IfStatus { status: 'up' | 'down' | 'administratively down'; proto: 'up' | 'down' }
@@ -542,6 +543,7 @@ export function showRunning(d: Device): string {
   for (const u of d.users) L.push(`username ${u.name} secret 5 ${fakeHash(u.secret)}`);
   if (d.domain || d.users.length) L.push('!');
   if (d.sshVersion) L.push(`ip ssh version ${d.sshVersion}`, '!');
+  if (d.v6.routing) L.push('ipv6 unicast-routing', '!');
   for (const v of d.vrfs) {
     if (v.style === 'ip') { L.push(`ip vrf ${v.name}`); if (v.rd) L.push(` rd ${v.rd}`); L.push('!'); }
     else { L.push(`vrf definition ${v.name}`); if (v.rd) L.push(` rd ${v.rd}`); L.push(' !', ' address-family ipv4', ' exit-address-family', '!'); }
@@ -568,6 +570,7 @@ export function showRunning(d: Device): string {
     if (i.vrf) L.push(d.vrfs.find((v) => v.name === i.vrf)?.style === 'definition' ? ` vrf forwarding ${i.vrf}` : ` ip vrf forwarding ${i.vrf}`);
     if (i.ip && i.mask) L.push(` ip address ${i.ip} ${i.mask}`);
     else if (d.kind === 'router' || i.name.startsWith('Vlan')) L.push(' no ip address');
+    L.push(...v6IfaceRunning(d, i));
     if (i.ipMtu) L.push(` ip mtu ${i.ipMtu}`);
     if (i.mss) L.push(` ip tcp adjust-mss ${i.mss}`);
     if (i.ospfNet) L.push(` ip ospf network ${i.ospfNet}`);
@@ -607,11 +610,13 @@ export function showRunning(d: Device): string {
     if (!e.autoSummary) L.push(' no auto-summary');
     L.push('!');
   }
+  L.push(...v6RouterRunning(d));
   L.push(...bgpRunning(d));
   L.push(...globalRunningExtra(d));
   if (d.defaultGateway) L.push(`ip default-gateway ${d.defaultGateway}`);
   for (const r of d.routes) L.push(`ip route ${r.vrf ? `vrf ${r.vrf} ` : ''}${r.net} ${r.mask} ${r.next}${r.ad !== 1 ? ` ${r.ad}` : ''}`);
   if (d.defaultGateway || d.routes.length) L.push('!');
+  if (d.v6.routes.length) L.push(...v6RoutesRunning(d), '!');
   for (const a of d.acls) {
     if (/^\d+$/.test(a.name)) for (const r of a.rules) L.push(`access-list ${a.name} ${r}`);
     else { L.push(`ip access-list ${a.kind} ${a.name}`); for (const r of a.rules) L.push(` ${r}`); }

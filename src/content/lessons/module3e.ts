@@ -102,6 +102,7 @@ export const MODULE3_E: Lesson[] = [
         ['MTU hai đầu', 'show ipv6 interface', 'Kẹt ở EXSTART hoặc EXCHANGE'],
       ] },
       { t: 'note', kind: 'warn', title: 'Đừng chặn nhầm ICMPv6 và link-local', text: 'Một ACL IPv6 viết theo thói quen IPv4 có thể chặn NDP hoặc giao thức 89 (OSPF). Khi đó ping link-local hỏng trước, láng giềng rớt sau khi hết Dead timer. Hãy thử ping fe80 của láng giềng kèm cổng ra, đây là phép thử nhanh nhất.' },
+      { t: 'link', label: 'Luyện lệnh: lab đường tĩnh IPv6, OSPFv3 và sự cố OSPFv3', to: '/on-tap/lab-mang' },
       { t: 'answer30', text: 'OSPFv3 là OSPF cho IPv6. Cách tính đường giống OSPFv2, nhưng nó chạy theo liên kết và láng giềng dùng địa chỉ link-local, nên next hop trong bảng định tuyến là fe80 kèm cổng ra. Router ID vẫn 32 bit và phải đặt tay nếu router không có IPv4. Bật trên từng cổng bằng ospfv3 1 ipv6 area 0. Láng giềng không lên thì tôi kiểm tra Router ID, cổng passive, vùng, timer rồi MTU.' },
     ],
   },

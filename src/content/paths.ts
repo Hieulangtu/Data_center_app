@@ -99,7 +99,7 @@ export const PATHS: LearningPath[] = [
       { name: 'AI, and Network Operations and Management', weight: '10%', topics: ['Agentic AI, câu lệnh cho AI', 'Cách quản lý mạng, IaC', 'SNMP, syslog', 'Ansible'], lessons: ['m3-auto', 'm3-ansible', 'm3-ainet', 'm3-ops'] },
     ],
     blueprintSource: 'Theo đề cương chính thức CCNA 200-301 v2.0 của Cisco, thi từ 3/2/2027. Bản 1.1 (sáu miền) thi lần cuối ngày 2/2/2027; bảng cũ vẫn có trong bài Lộ trình CCNA và CCNP.',
-    honestNote: 'Để thi CCNA, đọc lý thuyết là chưa đủ: bạn cần thực hành cấu hình và làm đề thử. App có các bài phần CCNA (kèm máy tính mạng con và sơ đồ spine-leaf) cho cả năm miền của bản 2.0. Lab mạng chưa có IPv6 và OSPFv3, và app không chạy Ansible thật, nên hai phần đó phải luyện trên CML hoặc máy lab. App cũng có phòng thực hành lệnh mô phỏng (Ôn tập, Lab mạng, 28 bài, gồm cả lab CCNP). Lab mô phỏng chỉ luyện lệnh; phần cấu hình trên Packet Tracer hoặc CML và đề thử chính thức bạn vẫn phải làm riêng.',
+    honestNote: 'Để thi CCNA, đọc lý thuyết là chưa đủ: bạn cần thực hành cấu hình và làm đề thử. App có các bài phần CCNA (kèm máy tính mạng con và sơ đồ spine-leaf) cho cả năm miền của bản 2.0. App cũng có phòng thực hành lệnh mô phỏng (Ôn tập, Lab mạng, 34 bài, gồm IPv6, OSPFv3 và cả lab CCNP). App không chạy Ansible thật, nên phần đó phải luyện trên CML hoặc máy lab. Lab mô phỏng chỉ luyện lệnh; phần cấu hình trên Packet Tracer hoặc CML và đề thử chính thức bạn vẫn phải làm riêng.',
   },
   {
     id: 'ccnp',

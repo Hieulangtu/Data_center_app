@@ -359,6 +359,7 @@ export const MODULE3_A: Lesson[] = [
       { t: 'p', text: 'Neighbor Discovery Protocol (NDP), chạy trên ICMPv6, làm các việc ARP làm ở IPv4 (tìm MAC của hàng xóm bằng Neighbor Solicitation và Advertisement), cộng với tìm router (Router Solicitation, Router Advertisement) và phát hiện địa chỉ trùng. Vì dựa vào ICMPv6, không được chặn ICMPv6 bừa bãi bằng firewall, nếu không IPv6 sẽ hỏng.' },
       { t: 'h', text: 'Cấu hình cơ bản' },
       { t: 'code', text: 'ipv6 unicast-routing\ninterface gigabitEthernet 0/0\n ipv6 address 2001:db8:10:1::1/64\n ipv6 address fe80::1 link-local\n no shutdown\nipv6 route ::/0 2001:db8:10:ffff::2\nshow ipv6 interface brief\nshow ipv6 route\nping 2001:db8:10:1::5', caption: 'Bật định tuyến IPv6 trên router, đặt địa chỉ, đường mặc định và kiểm tra.' },
+      { t: 'link', label: 'Luyện lệnh: lab địa chỉ IPv6 và sự cố IPv6', to: '/on-tap/lab-mang' },
       { t: 'h', text: 'Cùng tồn tại với IPv4' },
       { t: 'ul', items: [
         'Dual-stack: thiết bị chạy cả IPv4 và IPv6, phổ biến nhất.',

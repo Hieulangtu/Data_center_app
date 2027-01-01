@@ -1,9 +1,9 @@
 import { maskToPrefix } from './net.ts';
 
-export type Mode = 'user' | 'priv' | 'config' | 'if' | 'line' | 'ospf' | 'eigrp' | 'vlan' | 'acl' | 'vrf' | 'vrfaf' | 'dhcp' | 'bgp';
+export type Mode = 'user' | 'priv' | 'config' | 'if' | 'line' | 'ospf' | 'eigrp' | 'vlan' | 'acl' | 'vrf' | 'vrfaf' | 'dhcp' | 'bgp' | 'ospf6' | 'ospf6af';
 
 /** Các chế độ con của cấu hình toàn cục (gõ lệnh toàn cục ở đây sẽ tự thoát về config). */
-export const SUB_MODES: Mode[] = ['if', 'line', 'ospf', 'eigrp', 'vlan', 'acl', 'vrf', 'vrfaf', 'dhcp', 'bgp'];
+export const SUB_MODES: Mode[] = ['if', 'line', 'ospf', 'eigrp', 'vlan', 'acl', 'vrf', 'vrfaf', 'dhcp', 'bgp', 'ospf6', 'ospf6af'];
 
 export interface PortSec { enabled: boolean; max: number; violation: 'shutdown' | 'restrict' | 'protect'; sticky: boolean }
 
@@ -43,6 +43,31 @@ export interface Iface {
   nat?: 'inside' | 'outside';
   /** DHCP relay */
   helpers?: string[];
+  v6?: IfaceV6;
+}
+
+/** IPv6 và OSPFv3 trên một giao diện. Một giao diện có thể mang nhiều địa chỉ global. */
+export interface IfaceV6 {
+  addrs: { ip: string; len: number; eui?: boolean }[];
+  /** Link-local đặt tay; không có thì tự tạo theo EUI-64 */
+  ll?: string;
+  enabled: boolean;
+  mtu?: number;
+  area?: number;
+  net?: 'point-to-point' | 'broadcast';
+  cost?: number; pri?: number; hello?: number; dead?: number;
+}
+export interface Ospf6Cfg {
+  pid: number;
+  /** af: router ospfv3 (address family). classic: ipv6 router ospf. */
+  style: 'af' | 'classic';
+  rid?: string; passive: string[]; passiveDefault: boolean; nonPassive: string[]; refBw: number;
+}
+export interface V6Cfg { routing: boolean; routes: { net: string; len: number; next: string; ifname?: string; ad: number }[]; ospf?: Ospf6Cfg }
+/** Láng giềng OSPFv3 giả lập; ll là địa chỉ link-local, cũng là next hop của các đường nó quảng bá. */
+export interface OspfV6Peer {
+  routerId: string; ifname: string; ll: string; area: number; advertises: string[];
+  priority?: number; hello?: number; dead?: number; mtu?: number; cost?: number;
 }
 
 export interface HsrpGroup { group: number; ip?: string; priority: number; preempt: boolean }
@@ -93,6 +118,11 @@ export interface GreRemote { addr: string; expectSource: string; tunnelIp: strin
 export interface World {
   hosts: string[]; ospfPeers: OspfPeer[]; eigrpPeers: EigrpPeer[]; greRemotes: GreRemote[];
   hsrpPeers: HsrpPeer[]; stpPeers: StpPeer[]; bpduPorts: string[]; natFlows: NatFlow[]; dhcpClients: DhcpClient[]; dhcpServers: DhcpServer[]; bgpPeers: BgpPeer[];
+  /** Địa chỉ IPv6 trả lời ping */
+  hosts6: string[];
+  /** Thiết bị ở đầu kia và link-local của nó */
+  v6Links: { ifname: string; ll: string }[];
+  ospf6Peers: OspfV6Peer[];
   /** DR và BDR đã bầu (router ID). Chưa có thì tính theo priority và router ID hiện tại. */
   drSnapshot?: { dr: string; bdr: string };
 }
@@ -121,6 +151,7 @@ export interface Device {
   nat: NatCfg;
   dhcp: DhcpCfg;
   vrfs: VrfCfg[];
+  v6: V6Cfg;
   acls: Acl[];
   vty: LineCfg;
   console: LineCfg;
@@ -167,6 +198,9 @@ export interface Preset {
   dhcpClients?: DhcpClient[];
   dhcpServers?: DhcpServer[];
   bgpPeers?: BgpPeer[];
+  hosts6?: string[];
+  v6Links?: { ifname: string; ll: string }[];
+  ospf6Peers?: OspfV6Peer[];
   /** DR và BDR đã bầu từ trước (router ID) */
   drSnapshot?: { dr: string; bdr: string };
   setup?: (d: Device) => void;
@@ -185,9 +219,10 @@ export function makeDevice(p: Preset): Device {
   const d: Device = {
     kind: p.kind, hostname: p.hostname, mode: 'user', ctx: [], passEnc: false, users: [], rsa: false, ifaces,
     vlans: [{ id: 1, name: 'default' }], routes: [], acls: [], vty: {}, console: {}, saved: true, events: [],
-    vrfs: [], stp: { mode: 'pvst', prio: {}, pfDefault: false, bgDefault: false }, nat: { pools: [], statics: [], rules: [] }, dhcp: { excluded: [], pools: [] },
+    vrfs: [], v6: { routing: false, routes: [] }, stp: { mode: 'pvst', prio: {}, pfDefault: false, bgDefault: false }, nat: { pools: [], statics: [], rules: [] }, dhcp: { excluded: [], pools: [] },
     world: { hosts: p.hosts ?? [], ospfPeers: p.ospfPeers ?? [], eigrpPeers: p.eigrpPeers ?? [], greRemotes: p.greRemotes ?? [], drSnapshot: p.drSnapshot,
-      hsrpPeers: p.hsrpPeers ?? [], stpPeers: p.stpPeers ?? [], bpduPorts: p.bpduPorts ?? [], natFlows: p.natFlows ?? [], dhcpClients: p.dhcpClients ?? [], dhcpServers: p.dhcpServers ?? [], bgpPeers: p.bgpPeers ?? [] },
+      hsrpPeers: p.hsrpPeers ?? [], stpPeers: p.stpPeers ?? [], bpduPorts: p.bpduPorts ?? [], natFlows: p.natFlows ?? [], dhcpClients: p.dhcpClients ?? [], dhcpServers: p.dhcpServers ?? [], bgpPeers: p.bgpPeers ?? [],
+      hosts6: p.hosts6 ?? [], v6Links: [...(p.v6Links ?? []), ...(p.ospf6Peers ?? []).map((x) => ({ ifname: x.ifname, ll: x.ll }))], ospf6Peers: p.ospf6Peers ?? [] },
   };
   p.setup?.(d);
   return d;
@@ -221,6 +256,8 @@ export function prompt(d: Device): string {
     case 'ospf': case 'eigrp': return `${h}(config-router)#`;
     case 'dhcp': return `${h}(dhcp-config)#`;
     case 'bgp': return `${h}(config-router)#`;
+    case 'ospf6': return `${h}(config-${d.ctx[0] === 'classic' ? 'rtr' : 'router'})#`;
+    case 'ospf6af': return `${h}(config-router-af)#`;
     case 'vrf': return `${h}(config-vrf)#`;
     case 'vrfaf': return `${h}(config-vrf-af)#`;
     case 'vlan': return `${h}(config-vlan)#`;

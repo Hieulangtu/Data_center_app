@@ -40,7 +40,7 @@ Bản đồ tòa nhà có 20 phòng. Bấm một phòng để vào trang phòng:
 7. **Hộp thoại ca trực NOC** - P2. Cảnh báo xuất hiện liên tục, bạn phân loại và chọn hành động.
 
 ### D2. Lab mạng CLI (đã làm)
-`/on-tap/lab-mang`: 28 bài lab mô phỏng giao diện dòng lệnh kiểu Cisco IOS, tự kiểm tra nhiệm vụ, gợi ý, lời giải. Nền tảng và CCNA (9 bài), CCNP (OSPF nhiều vùng, vùng stub, DR/BDR và cost, EIGRP, variance, VRF-lite, GRE) HSRP, STP, NAT, DHCP, eBGP, và 8 bài xử lý sự cố (OSPF, EIGRP, GRE, HSRP, STP/BPDU guard, NAT, BGP). Có bộ lọc theo cấp độ. Bộ máy ở `src/lib/cli/`, đề ở `src/content/labs.ts`. Mỗi lab điều khiển một router hoặc switch; thiết bị đầu kia là giả lập khai báo trong preset.
+`/on-tap/lab-mang`: 34 bài lab mô phỏng giao diện dòng lệnh kiểu Cisco IOS, tự kiểm tra nhiệm vụ, gợi ý, lời giải. Nền tảng và CCNA (9 bài), CCNP (OSPF nhiều vùng, vùng stub, DR/BDR và cost, EIGRP, variance, VRF-lite, GRE) HSRP, STP, NAT, DHCP, eBGP, sáu bài IPv6 (địa chỉ, đường tĩnh, OSPFv3 hai cú pháp, hai bài sự cố; đề ở `labs-ipv6.ts`), và 8 bài xử lý sự cố khác (OSPF, EIGRP, GRE, HSRP, STP/BPDU guard, NAT, BGP). Có bộ lọc theo cấp độ. Bộ máy ở `src/lib/cli/`, đề ở `src/content/labs.ts`. Mỗi lab điều khiển một router hoặc switch; thiết bị đầu kia là giả lập khai báo trong preset.
 
 ## E. Máy tính và công cụ - P1
 - Máy tính **availability ↔ downtime/năm**.

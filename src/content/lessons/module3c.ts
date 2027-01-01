@@ -419,7 +419,7 @@ export const MODULE3_C: Lesson[] = [
       { t: 'table', head: ['Miền trong bản 2.0', 'Nội dung', 'Bài học trong app', 'Còn phải học ngoài app'], rows: [
         ['1. Network Infrastructure and Connectivity (25%)', 'Lỗi cáp và cổng, IPv4, IPv6, không dây, máy ảo và container, xử lý lỗi kết nối và DHCP', 'm3-phys, m3-ip, m3-ipv6, m3-wlan, m3-client, m5-virt', 'Tự gõ các lệnh trên đủ ba hệ điều hành'],
         ['2. Switching and Network Access (25%)', 'Trunk, LACP, SVI, cổng cho thiết bị cuối và PoE, CDP và LLDP, Rapid PVST+, đọc lệnh show và bắt gói', 'm3-switch, m3-vlan, m3-stp, m3-edgeport, m3-trouble', 'Cấu hình trên thiết bị, bắt gói bằng Wireshark'],
-        ['3. IP Routing (20%)', 'Đọc bảng định tuyến, tuyến tĩnh, OSPFv2 và OSPFv3 một vùng, HSRP và VRRP', 'm3-routing, m3-ospfv3, m3-ospf-adv', 'Lab OSPFv3 (Lab mạng của app chưa có IPv6)'],
+        ['3. IP Routing (20%)', 'Đọc bảng định tuyến, tuyến tĩnh, OSPFv2 và OSPFv3 một vùng, HSRP và VRRP', 'm3-routing, m3-ospfv3, m3-ospf-adv', 'Lab nhiều router trên Packet Tracer hoặc CML'],
         ['4. Network Services and Security (20%)', 'AAA, SFTP và SCP, NAT, bản ghi DNS, IPsec VPN, ACL, bảo vệ lớp 2', 'm3-services, m3-dnsdiag, m3-security, m3-l2guard, m3-devfiles, m3-tunnel', 'Lab AAA với máy chủ thật, VPN IPsec'],
         ['5. AI, and Network Operations and Management (10%)', 'Agentic AI, viết câu lệnh cho AI tạo sinh, cách quản lý mạng, SNMP, Ansible, syslog', 'm3-auto, m3-ansible, m3-ainet, m3-ops', 'Chạy playbook thật trên CML hoặc máy lab'],
       ] },
@@ -437,7 +437,7 @@ export const MODULE3_C: Lesson[] = [
       { t: 'h', text: 'Phần CCNA còn cần học ngoài app' },
       { t: 'ul', items: [
         'EIGRP không có trong đề cương CCNA 2.0 (có trong CCNP), RIP cũng không.',
-        'Thực hành lệnh: app có phòng Lab mạng (Ôn tập, 28 bài, gồm HSRP, STP, NAT, DHCP, OSPF nhiều vùng, EIGRP, VRF, GRE và BGP) để luyện gõ lệnh, nhưng mỗi lab chỉ mô phỏng một router; hãy luyện thêm trên Packet Tracer hoặc CML.',
+        'Thực hành lệnh: app có phòng Lab mạng (Ôn tập, 34 bài, gồm IPv6, OSPFv3, HSRP, STP, NAT, DHCP, OSPF nhiều vùng, EIGRP, VRF, GRE và BGP) để luyện gõ lệnh, nhưng mỗi lab chỉ mô phỏng một router; hãy luyện thêm trên Packet Tracer hoặc CML.',
         'Câu hỏi dạng đề thi: ngân hàng câu hỏi phần mạng còn nhỏ so với đề thật, cần làm thêm đề thử chính thức.',
         'Bài tập chia mạng con còn cần luyện số lượng lớn (máy tính trong app giúp kiểm tra).',
       ] },

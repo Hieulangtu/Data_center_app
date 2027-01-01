@@ -12,6 +12,8 @@ import {
   showSpanningTree, showSpanningTreeSummary, showStandby, showStandbyBrief,
 } from './extra.ts';
 
+import { registerIpv6 } from './commands6.ts';
+
 export type Handler = (d: Device, t: string[], raw: string) => string | void;
 export interface Spec { modes: Mode[]; pattern: string[]; run: Handler }
 
@@ -585,12 +587,14 @@ add(EXEC, 'show ip bgp neighbors <ip> advertised-routes', (d, t) => { ev(d, 'bgp
 add(EXEC, 'show ip bgp', (d) => { ev(d, 'bgp'); return showIpBgp(d); });
 add(['priv'], 'clear ip bgp *', () => 'Đã đặt lại các phiên BGP.');
 
+registerIpv6(add, ERR);
+
 /* ---------- Thoát ---------- */
 
-const back: Partial<Record<Mode, Mode>> = { if: 'config', line: 'config', ospf: 'config', eigrp: 'config', vlan: 'config', acl: 'config', vrf: 'config', vrfaf: 'vrf', dhcp: 'config', bgp: 'config', config: 'priv', priv: 'user' };
+const back: Partial<Record<Mode, Mode>> = { if: 'config', line: 'config', ospf: 'config', eigrp: 'config', vlan: 'config', acl: 'config', vrf: 'config', vrfaf: 'vrf', dhcp: 'config', bgp: 'config', ospf6: 'config', ospf6af: 'ospf6', config: 'priv', priv: 'user' };
 add(['user', 'priv', 'config', ...SUB_MODES], 'exit', (d) => {
   const to = back[d.mode];
-  if (to) { if (d.mode !== 'vrfaf') d.ctx = []; d.mode = to; }
+  if (to) { if (d.mode !== 'vrfaf' && d.mode !== 'ospf6af') d.ctx = []; d.mode = to; }
   else return 'Trong phòng lab bạn không cần đăng xuất. Gõ "enable" để vào chế độ đặc quyền.';
 });
 add(['config', ...SUB_MODES], 'end', (d) => { d.mode = 'priv'; d.ctx = []; });

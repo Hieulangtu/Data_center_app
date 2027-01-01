@@ -67,10 +67,10 @@ function Runner({ lab, onExit, onDone }: { lab: Lab; onExit: () => void; onDone:
 
   return (
     <div className={styles.runner}>
+      <pre className={styles.topo} tabIndex={0} aria-label="Sơ đồ mạng">{lab.topology}</pre>
       <section className={`panel ${styles.side}`} aria-label="Đề bài và nhiệm vụ">
         <h2>{lab.title}</h2>
         <p>{lab.scenario}</p>
-        <pre className={styles.topo} aria-label="Sơ đồ mạng">{lab.topology}</pre>
         <h3>Nhiệm vụ ({doneCount}/{lab.tasks.length})</h3>
         <ul className={styles.tasks}>
           {lab.tasks.map((t, i) => (

@@ -3,6 +3,7 @@ import { SUB_MODES, prompt } from './device.ts';
 import { ERR, SPECS } from './commands.ts';
 import type { Spec } from './commands.ts';
 import { isIp, isMask, isWildcard } from './net.ts';
+import { isIp6, parsePrefix6 } from './ip6.ts';
 
 export { prompt };
 
@@ -13,6 +14,8 @@ function placeholderOk(e: string, tok: string): boolean {
     case '<ip>': return isIp(tok);
     case '<mask>': return isMask(tok);
     case '<wild>': return isWildcard(tok);
+    case '<ip6>': return isIp6(tok);
+    case '<p6>': return parsePrefix6(tok) !== null;
     case '<n>': return /^\d+$/.test(tok);
     default: return tok.length > 0;
   }
@@ -44,7 +47,8 @@ function matchSpecs(mode: Mode, tokens: string[]): Match {
       if (e === undefined) { ok = false; break; }
       const tok = tokens[i]!.toLowerCase();
       if (isPh(e)) { if (!placeholderOk(e, tokens[i]!)) { ok = false; break; } continue; }
-      if (!e.startsWith(tok)) { ok = false; break; }
+      // "ip" là từ khóa riêng, không phải cách viết tắt của "ipv6".
+      if (!e.startsWith(tok) || (tok === 'ip' && e === 'ipv6')) { ok = false; break; }
       score += 1;
       if (e === tok) exact += 1;
     }
@@ -62,7 +66,7 @@ function matchSpecs(mode: Mode, tokens: string[]): Match {
 }
 
 /** Thông báo bắt đầu bằng % nhưng là cảnh báo của IOS (lệnh vẫn được thực hiện), không phải lỗi. */
-export const isError = (out: string) => out.startsWith('%') && !/removed due to enabling VRF|Reference bandwidth is changed/.test(out);
+export const isError = (out: string) => out.startsWith('%') && !/removed due to enabling VRF|Reference bandwidth is changed|NORTRID/.test(out);
 
 export interface ExecResult { dev: Device; out: string }
 
