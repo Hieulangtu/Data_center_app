@@ -1,4 +1,5 @@
 import { maskToPrefix } from './net.ts';
+import type { NetView } from './netview.ts';
 
 export type Mode = 'user' | 'priv' | 'config' | 'if' | 'line' | 'ospf' | 'eigrp' | 'vlan' | 'acl' | 'vrf' | 'vrfaf' | 'dhcp' | 'bgp' | 'ospf6' | 'ospf6af';
 
@@ -44,6 +45,11 @@ export interface Iface {
   /** DHCP relay */
   helpers?: string[];
   v6?: IfaceV6;
+  /** Giao diện con trên router: VLAN mà nó nhận (encapsulation dot1Q) */
+  dot1q?: number;
+  dot1qNative?: boolean;
+  /** Do bàn nối mạng tính: đầu kia là trunk nên cổng dynamic auto cũng thành trunk */
+  peerTrunk?: boolean;
 }
 
 /** IPv6 và OSPFv3 trên một giao diện. Một giao diện có thể mang nhiều địa chỉ global. */
@@ -109,6 +115,8 @@ export interface EigrpCfg {
 export interface OspfPeer {
   routerId: string; ifname: string; peerIp: string; area: number; advertises: string[];
   interArea?: string[]; priority?: number; hello?: number; dead?: number; stub?: boolean; cost?: number;
+  /** Kẹt ở EXSTART do lệch MTU: thấy nhau nhưng không trao đổi được đường */
+  stuck?: boolean;
 }
 export interface EigrpRoute { net: string; fd: number; rd: number }
 /** Láng giềng EIGRP giả lập: các tuyến kèm feasible distance (FD qua láng giềng) và reported distance (RD). */
@@ -125,7 +133,13 @@ export interface World {
   ospf6Peers: OspfV6Peer[];
   /** DR và BDR đã bầu (router ID). Chưa có thì tính theo priority và router ID hiện tại. */
   drSnapshot?: { dr: string; bdr: string };
+  /** Có khi thiết bị nằm trên bàn nối mạng nhiều thiết bị */
+  net?: NetView;
 }
+
+/** Cổng đang chạy như trunk, kể cả khi DTP tự thương lượng. */
+export const opTrunk = (i: Iface) => i.swMode === 'trunk' || (i.swMode === 'dynamic' && !!i.peerTrunk);
+export const isSub = (i: { name: string }) => i.name.includes('.');
 
 export interface Device {
   kind: 'router' | 'switch';
@@ -251,7 +265,7 @@ export function prompt(d: Device): string {
     case 'user': return `${h}>`;
     case 'priv': return `${h}#`;
     case 'config': return `${h}(config)#`;
-    case 'if': return `${h}(config-${d.ctx.length > 1 ? 'if-range' : 'if'})#`;
+    case 'if': return `${h}(config-${d.ctx.length > 1 ? 'if-range' : d.ctx[0]?.includes('.') ? 'subif' : 'if'})#`;
     case 'line': return `${h}(config-line)#`;
     case 'ospf': case 'eigrp': return `${h}(config-router)#`;
     case 'dhcp': return `${h}(dhcp-config)#`;

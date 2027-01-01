@@ -42,6 +42,12 @@ Ghi lại giá trị nào được xác nhận bởi nguồn nào, để phiên 
 | `scp -O` với IOS XE | OpenSSH 9.0 mặc định dùng SFTP | Gốc | [Cisco](https://www.cisco.com/c/en/us/support/docs/troubleshooting/220371-scp-from-clients-on-openssh9-0-to-ios-xe.html), [OpenBSD](https://man.openbsd.org/scp) |
 | Ansible `ios_config` | Lệnh viết tắt không idempotent; `save_when` | Gốc | [Ansible](https://docs.ansible.com/ansible/latest/collections/cisco/ios/ios_config_module.html) |
 | Nghị định 331/2026 | 24 giờ, 72 giờ, cấp độ | Gốc, đọc ở phiên 3 lượt 1 | Công báo số 499 ngày 4/9/2026 |
+| Bàn nối mạng: STP inconsistent | Lệch native VLAN là PVID_Inc, cổng access nhận BPDU có thẻ là TYPE_Inc, trạng thái BKN, tự hồi phục | Gốc | [Cisco 24063](https://www.cisco.com/c/en/us/support/docs/lan-switching/spanning-tree-protocol/24063-pvid-inconsistency-24063.html) |
+| Bàn nối mạng: proxy ARP | IOS bật sẵn, trả lời khi có đường qua giao diện khác | Gốc | [Cisco 13718](https://www.cisco.com/c/en/us/support/docs/ip/dynamic-address-allocation-resolution/13718-5.html) |
+| Bàn nối mạng: ký tự ping | `!` `.` `U` `&` | Gốc | [Cisco 12778](https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-software-releases-121-mainline/12778-ping-traceroute.pdf) |
+| Bàn nối mạng: gói đầu rớt do ARP | Router bỏ gói khi chưa có MAC | Diễn đàn Cisco | [Cisco Community](https://community.cisco.com/t5/switching/first-ping-packet/td-p/1448955) |
+| Bàn nối mạng: OSPF lệch kiểu mạng | Láng giềng vẫn FULL nhưng không có đường | Gốc | [Cisco 7112](https://www.cisco.com/c/en/us/support/docs/ip/open-shortest-path-first-ospf/7112-26.html) |
+| Bàn nối mạng: DTP trên 2960 | Mặc định dynamic auto; hai đầu auto thì là access | Diễn đàn Cisco | [Cisco Community](https://community.cisco.com/t5/switching/dynamic-trunking-protocol-modes-please-answer/m-p/1940929/highlight/true) |
 
 Các mục thuần định nghĩa hoặc phép tính (1 RT = 3,517 kW; 60% + 60% = 120%; loại máy nén...) được bỏ cờ mà không cần nguồn riêng.
 

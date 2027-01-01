@@ -26,6 +26,7 @@ function buildIndex(): Entry[] {
     ['/thuc-hanh/dieu-tra', 'Phòng điều tra CERT', 'Web shell, ransomware, BMC và BMS, lừa đảo chuyển tiền: tự phân tích nhật ký'],
     ['/on-tap/bao-canh-bao', 'Bão cảnh báo', 'Gom hàng loạt cảnh báo NOC và SOC thành sự cố, tìm gốc, loại nhiễu, chọn việc làm trước'],
     ['/on-tap/ticket', 'Hàng đợi ticket', 'Phân loại P1 đến P4, chọn người nhận, xếp thứ tự trong ca'],
+    ['/thuc-hanh/ban-mang', 'Bàn nối mạng', 'Nối router, switch, PC bằng dây, gõ lệnh, theo gói tin từng chặng, VLAN, STP, OSPF'],
     ['/thuc-hanh/xay-dc', 'Xây data center', 'Mặt bằng, UPS, máy phát, chiller, CRAH, spine, mô phỏng sự cố'],
   ]) out.push({ key: `b:${to}`, kind: 'Thực hành', title, sub, to, hay: fold(`${title} ${sub}`) });
   return out;

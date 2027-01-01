@@ -78,6 +78,9 @@ Bản đồ tòa nhà có 20 phòng. Bấm một phòng để vào trang phòng:
 ## K. Thực hành tự dựng (đã làm, phiên 3)
 Ba xưởng ở `/thuc-hanh`: lắp một thiết bị theo phiếu việc, dựng tủ rack, xây data center. Mỗi xưởng cho làm sai, nêu hậu quả và cho thử hỏng.
 
+### Bàn nối mạng (phiên 3, lượt 7)
+`/thuc-hanh/ban-mang`: nối router, switch, PC, máy chủ bằng dây, mở cửa sổ lệnh từng thiết bị, gửi ping và xem gói đi từng chặng hai chiều (MAC, thẻ VLAN, IP, TTL), mất ở đâu, vì sao, sửa thế nào. Chín bài (5 dựng, 4 sự cố) tự chấm, một bàn tự do với ba sơ đồ mẫu. Tính được VLAN, trunk, DTP, STP theo VLAN, BPDU guard, ARP, proxy ARP, đường tĩnh, giao diện con, OSPF nhiều vùng. Chưa tính ACL, NAT, DHCP, HSRP, EIGRP, BGP, IPv6, EtherChannel, switch lớp 3 (gõ lệnh thì bàn báo rõ).
+
 ## L. Công cụ CERT (đã làm, phiên 3)
 Cây SSVC, tự chấm SIM3 theo 11 tham số bắt buộc của FIRST, đồng hồ mốc báo cáo sự cố; ba kịch bản CERT trong ca trực mô phỏng.
 

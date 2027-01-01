@@ -1,8 +1,8 @@
 import type { Device, Iface, Mode } from './device.ts';
-import { SUB_MODES, findIface, newIface, parseIfName, shortName } from './device.ts';
+import { SUB_MODES, findIface, isSub, newIface, parseIfName, shortName } from './device.ts';
 import { ipToInt, isIp, isMask, maskToPrefix, networkOf } from './net.ts';
 import {
-  canReach, expandVlans, showAccessLists, showEigrpInterfaces, showEigrpNeighbors, showEigrpTopology, showInterface, showIpIntBrief,
+  canReach, expandVlans, ifStatus, showAccessLists, showEigrpInterfaces, showEigrpNeighbors, showEigrpTopology, showInterface, showIpIntBrief,
   showIpProtocols, showIpRoute, showIpVrf, showOspfDatabase, showOspfGeneral, showOspfInterface, showOspfInterfaceBrief, showOspfNeighbor,
   showPortSecurity, showRunning, showTrunk, showVlanBrief,
 } from './show.ts';
@@ -13,6 +13,7 @@ import {
 } from './extra.ts';
 
 import { registerIpv6 } from './commands6.ts';
+import { hook, showArp, showCdp, showCdpDetail, showMacTable } from './netview.ts';
 
 export type Handler = (d: Device, t: string[], raw: string) => string | void;
 export interface Spec { modes: Mode[]; pattern: string[]; run: Handler }
@@ -44,7 +45,25 @@ add(['priv'], 'write memory', (d) => { d.saved = true; d.startup = showRunning(d
 add(['priv'], 'write', (d) => { d.saved = true; d.startup = showRunning(d); return 'Building configuration...\n[OK]'; });
 add(['priv'], 'copy running-config startup-config', (d) => { d.saved = true; d.startup = showRunning(d); return 'Destination filename [startup-config]?\nBuilding configuration...\n[OK]'; });
 
+/* Chỉ có trên bàn nối mạng: cần thiết bị thật ở đầu kia */
+const onBoard = (run: Handler): Handler => (d, t, raw) => (d.world.net ? run(d, t, raw) : '% Lệnh này chỉ có trên Bàn nối mạng (mục Thực hành), nơi có nhiều thiết bị thật sự nối với nhau.');
+add(EXEC, 'ping <ip> source <rest>', onBoard((d, t) => {
+  const arg = t.slice(3);
+  const i = arg.length === 1 && isIp(arg[0]!) ? d.ifaces.find((x) => x.ip === arg[0]) : findIface(d, parseIfName(arg) ?? '');
+  if (!i?.ip || ifStatus(d, i).proto !== 'up') return '% Invalid source. Must use same-VRF IP address or full interface name without spaces (e.g. Serial0/1)';
+  return hook.net?.ping(t[1]!, i.ip);
+}));
+add(EXEC, 'traceroute <ip>', onBoard((_d, t) => hook.net?.trace(t[1]!)));
+add(EXEC, 'show cdp neighbors', onBoard((d) => showCdp(d)));
+add(EXEC, 'show cdp neighbors detail', onBoard((d) => showCdpDetail(d)));
+add(EXEC, 'show ip arp', onBoard((d) => showArp(d, (i) => ifStatus(d, i).proto === 'up')));
+add(EXEC, 'show arp', onBoard((d) => showArp(d, (i) => ifStatus(d, i).proto === 'up')));
+add(EXEC, 'show mac address-table', onBoard((d) => (d.kind === 'switch' ? showMacTable(d) : ERR)));
+add(['priv'], 'clear arp-cache', onBoard((d) => { d.events.push('clear:arp'); }));
+add(['priv'], 'clear mac address-table dynamic', onBoard((d) => { if (d.kind !== 'switch') return ERR; d.events.push('clear:mac'); }));
+
 add(EXEC, 'ping <ip>', (d, t) => {
+  if (d.world.net && hook.net) return hook.net.ping(t[1]!);
   const ok = canReach(d, t[1]!);
   d.events.push(`ping:${t[1]}:${ok ? 'ok' : 'fail'}`);
   return ok
@@ -153,9 +172,37 @@ add(CFG, 'interface <rest>', (d, t) => {
   let i = findIface(d, nm);
   if (!i && nm.startsWith('Vlan') && d.kind === 'switch') { i = newIface(nm, 'switch'); d.ifaces.push(i); }
   if (!i && (nm.startsWith('Loopback') || nm.startsWith('Tunnel')) && d.kind === 'router') { i = newIface(nm, 'router'); i.shutdown = false; i.link = true; d.ifaces.push(i); }
+  // Giao diện con: cổng cha phải có thật
+  const sub = /^(GigabitEthernet\d+\/\d+)\.(\d+)$/.exec(nm);
+  if (!i && sub && d.kind === 'router' && findIface(d, sub[1]!)) {
+    i = newIface(nm, 'router'); i.shutdown = false; i.link = true;
+    let at = d.ifaces.findIndex((x) => x.name === sub[1]) + 1;
+    while (d.ifaces[at]?.name.startsWith(sub[1]! + '.') && Number(d.ifaces[at]!.name.split('.')[1]) < Number(sub[2])) at++;
+    d.ifaces.splice(at, 0, i);
+  }
   if (!i) return ERR;
   d.mode = 'if'; d.ctx = [i.name];
 });
+add(CFG, 'no interface <rest>', (d, t) => {
+  const nm = parseIfName(t.slice(2));
+  const i = nm ? findIface(d, nm) : undefined;
+  if (!i) return ERR;
+  if (/Ethernet/.test(i.name) && !isSub(i)) return '% Removal of physical interfaces is not permitted';
+  d.ifaces = d.ifaces.filter((x) => x !== i);
+});
+function setDot1q(d: Device, t: string[], native: boolean): string | void {
+  const v = num(t[2]!);
+  const list = curIfaces(d);
+  if (v < 1 || v > 4094 || !list.every(isSub)) return ERR;
+  for (const i of list) {
+    const dup = d.ifaces.find((x) => x !== i && x.dot1q === v && x.name.split('.')[0] === i.name.split('.')[0]);
+    if (dup) return `%Configuration of multiple subinterfaces of the same main\n interface with the same VID (${v}) is not permitted.\n This VID is already configured on ${dup.name}.`;
+    i.dot1q = v;
+    if (native) i.dot1qNative = true; else delete i.dot1qNative;
+  }
+}
+add(['if'], 'encapsulation dot1q <n>', (d, t) => setDot1q(d, t, false));
+add(['if'], 'encapsulation dot1q <n> native', (d, t) => setDot1q(d, t, true));
 
 function enterRange(d: Device, t: string[]): string | void {
   // dạng: fa0/1 - 4  hoặc  fa0/1 - fa0/4
@@ -190,6 +237,7 @@ add(CFG, 'ip route <ip> <mask> <ip>', (d, t) => { addRoute(d, t, 1); });
 add(CFG, 'ip route <ip> <mask> <ip> <n>', (d, t) => { addRoute(d, t, num(t[5]!)); });
 add(CFG, 'no ip route <ip> <mask> <ip>', (d, t) => { d.routes = d.routes.filter((r) => !(r.net === networkOf(t[3]!, t[4]!) && r.mask === t[4] && r.next === t[5])); });
 add(CFG, 'ip default-gateway <ip>', (d, t) => { if (d.kind !== 'switch') return ERR; d.defaultGateway = t[2]!; });
+add(CFG, 'no ip default-gateway', (d) => { delete d.defaultGateway; });
 
 add(CFG, 'router ospf <n>', (d, t) => {
   if (d.kind !== 'router') return ERR;
@@ -259,6 +307,7 @@ function enterAcl(d: Device, name: string, kind: 'standard' | 'extended') {
 
 add(['if'], 'ip address <ip> <mask>', (d, t) => {
   if (!isMask(t[3]!) ) return ERR;
+  if (curIfaces(d).some((i) => isSub(i) && !i.dot1q)) return '% Configuring IP routing on a LAN subinterface is only allowed if that\nsubinterface is already configured as part of an IEEE 802.10, IEEE 802.1Q,\nor ISL vLAN.';
   const n = ipToInt(t[2]!)!;
   const prefix = maskToPrefix(t[3]!);
   const hostBits = (n & ~(ipToInt(t[3]!) ?? 0)) >>> 0;
@@ -406,6 +455,8 @@ add(['ospf'], 'auto-cost reference-bandwidth <n>', (d, t) => { const v = num(t[2
 add(['ospf'], 'area <n> stub', (d, t) => { const a = num(t[1]!); if (a === 0) return '% OSPF: Backbone area cannot be configured as stub area'; if (!d.ospf!.stubAreas.includes(a)) d.ospf!.stubAreas.push(a); });
 add(['ospf'], 'no area <n> stub', (d, t) => { d.ospf!.stubAreas = d.ospf!.stubAreas.filter((a) => a !== num(t[2]!)); });
 add(['ospf'], 'default-information originate', (d) => { d.ospf!.defaultOriginate = true; });
+add(['ospf'], 'no default-information originate', (d) => { d.ospf!.defaultOriginate = false; });
+add(['ospf'], 'no router-id', (d) => { delete d.ospf!.routerId; });
 
 add(['eigrp'], 'eigrp router-id <ip>', (d, t) => { d.eigrp!.routerId = t[2]!; });
 add(['eigrp'], 'network <ip>', (d, t) => { const e = d.eigrp!; e.nets = e.nets.filter((n) => !(n.net === t[1] && !n.wild)); e.nets.push({ net: t[1]! }); });

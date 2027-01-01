@@ -47,3 +47,5 @@
 .filterOn { background: var(--primary); border-color: var(--primary); color: var(--on-accent); }
 /* Sơ đồ nằm trên cả hai cột để không bị cắt ngang */
 .runner > .topo { grid-column: 1 / -1; margin: 0; min-width: 0; font-size: 0.875rem; }
+/* Kết quả dạng bảng giữ nguyên cột, cuộn ngang thay vì xuống dòng */
+.out[data-table='true'] { display: block; white-space: pre; word-break: normal; }

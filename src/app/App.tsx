@@ -33,6 +33,7 @@ const InstallLab = lazy(() => import('../features/build/InstallLab.tsx').then((m
 const CaseHub = lazy(() => import('../features/build/CaseLab.tsx').then((m) => ({ default: m.CaseHub })));
 const CasePage = lazy(() => import('../features/build/CaseLab.tsx').then((m) => ({ default: m.CasePage })));
 const DcBuilder = lazy(() => import('../features/build/DcBuilder.tsx').then((m) => ({ default: m.DcBuilder })));
+const NetBoard = lazy(() => import('../features/build/NetBoard.tsx').then((m) => ({ default: m.NetBoard })));
 import styles from './App.module.css';
 
 type Theme = 'dark' | 'light';
@@ -228,6 +229,7 @@ function Shell() {
           <Route path="/thuc-hanh/lap-rack" element={<RackLab />} />
           <Route path="/thuc-hanh/dieu-tra" element={<CaseHub />} />
           <Route path="/thuc-hanh/dieu-tra/:id" element={<CasePage />} />
+          <Route path="/thuc-hanh/ban-mang" element={<NetBoard />} />
           <Route path="/thuc-hanh/xay-dc" element={<DcBuilder />} />
           <Route path="/quy-trinh" element={<ProceduresHub />} />
           <Route path="/quy-trinh/:procId" element={<ProcedurePage />} />

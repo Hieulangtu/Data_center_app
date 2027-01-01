@@ -1,5 +1,6 @@
 import type { Device, Iface, OspfPeer } from './device.ts';
-import { findIface, shortName } from './device.ts';
+import { findIface, isSub, opTrunk, shortName } from './device.ts';
+import { ifMac } from './netview.ts';
 import { bgpRoutes, bpduguardOn, globalRunningExtra, bgpRunning, hsrpOwnsVip, ifaceRunningExtra } from './extra.ts';
 import { v6IfaceRunning, v6RouterRunning, v6RoutesRunning } from './ipv6.ts';
 import { inSubnet, intToIp, ipToInt, isIp, matchesWildcard, maskToPrefix, networkOf, prefixToMask } from './net.ts';
@@ -7,7 +8,7 @@ import { inSubnet, intToIp, ipToInt, isIp, matchesWildcard, maskToPrefix, networ
 export interface IfStatus { status: 'up' | 'down' | 'administratively down'; proto: 'up' | 'down' }
 
 export function carriesVlan(i: Iface, v: number): boolean {
-  if (i.swMode === 'trunk') {
+  if (opTrunk(i)) {
     if (i.trunkVlans === 'all') return true;
     return expandVlans(i.trunkVlans).includes(v);
   }
@@ -37,10 +38,11 @@ export function ifStatus(d: Device, i: Iface): IfStatus {
     const active = d.ifaces.some((p) => !p.name.startsWith('Vlan') && !p.shutdown && p.link && carriesVlan(p, v));
     return exists && active ? { status: 'up', proto: 'up' } : { status: 'down', proto: 'down' };
   }
+  if (isSub(i)) { const p = findIface(d, i.name.split('.')[0]!); return p ? ifStatus(d, p) : { status: 'down', proto: 'down' }; }
   return i.link ? { status: 'up', proto: 'up' } : { status: 'down', proto: 'down' };
 }
 
-export interface Route { code: 'C' | 'L' | 'S' | 'O' | 'O IA' | 'D' | 'B'; net: string; mask: string; via?: string; ifname?: string; ad: number; metric: number }
+export interface Route { code: 'C' | 'L' | 'S' | 'O' | 'O IA' | 'O E2' | 'D' | 'B'; net: string; mask: string; via?: string; ifname?: string; ad: number; metric: number }
 
 const isTunnel = (i: Iface) => i.name.startsWith('Tunnel');
 
@@ -218,7 +220,9 @@ export function computeRoutes(d: Device, vrf?: string, noBgp = false): Route[] {
     const out = resolve(d.defaultGateway);
     if (out) routes.push({ code: 'S', net: '0.0.0.0', mask: '0.0.0.0', via: d.defaultGateway, ifname: out.name, ad: 1, metric: 0 });
   }
-  for (const p of ospfNeighbors(d)) {
+  // Trên bàn nối mạng, đường OSPF do SPF của cả mạng tính sẵn
+  if (d.world.net) routes.push(...d.world.net.ospf);
+  else for (const p of ospfNeighbors(d)) {
     const i = findIface(d, p.ifname)!;
     const base = ospfCost(d, i) + (p.cost ?? 1);
     for (const adv of p.advertises) {
@@ -235,6 +239,11 @@ export function computeRoutes(d: Device, vrf?: string, noBgp = false): Route[] {
   }
   if (!noBgp) routes.push(...bgpRoutes(d, routes));
   return routes;
+}
+
+/** Chỉ giữ đường được cài: cùng một mạng thì AD nhỏ nhất thắng, rồi tới metric trong cùng nguồn. */
+export function installed(routes: Route[]): Route[] {
+  return routes.filter((r) => !routes.some((x) => x.net === r.net && x.mask === r.mask && (x.ad < r.ad || (x.ad === r.ad && x.code === r.code && r.code.startsWith('O') && x.metric < r.metric))));
 }
 
 /** Ping giả lập: trả về true nếu có đường tới đích và đích có trong "thế giới" của bài lab. */
@@ -269,7 +278,7 @@ export function showVlanBrief(d: Device): string {
   const lines = [pad('VLAN Name', 38) + pad('Status', 10) + 'Ports', '---- -------------------------------- --------- -------------------------------'];
   for (const v of [...d.vlans].sort((a, b) => a.id - b.id)) {
     const ports = d.ifaces
-      .filter((p) => !p.name.startsWith('Vlan') && p.swMode !== 'trunk' && p.vlan === v.id)
+      .filter((p) => !p.name.startsWith('Vlan') && !opTrunk(p) && p.vlan === v.id)
       .map((p) => shortName(p.name));
     const head = pad(String(v.id), 5) + pad(v.name, 33) + pad('active', 10);
     if (ports.length === 0) { lines.push(head.trimEnd()); continue; }
@@ -282,10 +291,10 @@ export function showVlanBrief(d: Device): string {
 }
 
 export function showTrunk(d: Device): string {
-  const trunks = d.ifaces.filter((i) => i.swMode === 'trunk' && !i.shutdown);
+  const trunks = d.ifaces.filter((i) => opTrunk(i) && !i.shutdown);
   if (trunks.length === 0) return '';
   const out = [pad('Port', 12) + pad('Mode', 9) + pad('Encapsulation', 15) + pad('Status', 14) + 'Native vlan'];
-  for (const i of trunks) out.push(pad(shortName(i.name), 12) + pad('on', 9) + pad('802.1q', 15) + pad(i.link ? 'trunking' : 'not-trunking', 14) + i.nativeVlan);
+  for (const i of trunks) out.push(pad(shortName(i.name), 12) + pad(i.swMode === 'trunk' ? 'on' : 'auto', 9) + pad(i.swMode === 'trunk' ? '802.1q' : 'n-802.1q', 15) + pad(i.link ? 'trunking' : 'not-trunking', 14) + i.nativeVlan);
   out.push('', pad('Port', 12) + 'Vlans allowed on trunk');
   for (const i of trunks) out.push(pad(shortName(i.name), 12) + (i.trunkVlans === 'all' ? '1-4094' : i.trunkVlans));
   out.push('', pad('Port', 12) + 'Vlans allowed and active in management domain');
@@ -299,14 +308,14 @@ export function showTrunk(d: Device): string {
 export type RouteFilter = 'ospf' | 'eigrp' | 'static' | 'connected' | 'bgp';
 
 export function showIpRoute(d: Device, vrf?: string, filter?: RouteFilter): string {
-  let routes = computeRoutes(d, vrf);
+  let routes = installed(computeRoutes(d, vrf));
   if (filter) {
-    const codes: Record<RouteFilter, string[]> = { ospf: ['O', 'O IA'], eigrp: ['D'], static: ['S'], connected: ['C', 'L'], bgp: ['B'] };
+    const codes: Record<RouteFilter, string[]> = { ospf: ['O', 'O IA', 'O E2'], eigrp: ['D'], static: ['S'], connected: ['C', 'L'], bgp: ['B'] };
     routes = routes.filter((r) => codes[filter].includes(r.code));
   }
   const head = [
     ...(vrf ? [`Routing Table: ${vrf}`] : []),
-    'Codes: L - local, C - connected, S - static, O - OSPF, IA - OSPF inter area, D - EIGRP, B - BGP',
+    'Codes: L - local, C - connected, S - static, O - OSPF, IA - OSPF inter area, E2 - OSPF external type 2, D - EIGRP, B - BGP',
     '       * - candidate default',
     '',
   ];
@@ -320,7 +329,7 @@ export function showIpRoute(d: Device, vrf?: string, filter?: RouteFilter): stri
     if (r.code === 'C' || r.code === 'L') { body.push(`${pad(r.code, 3)}${r.net}/${p} is directly connected, ${r.ifname}`); return; }
     const same = prev && prev.code === r.code && prev.net === r.net && prev.mask === r.mask;
     if (same) body.push(`${' '.repeat(24)}[${r.ad}/${r.metric}] via ${r.via}, ${r.ifname}`);
-    else body.push(`${pad(r.code + (r.net === '0.0.0.0' && r.mask === '0.0.0.0' ? '*' : ''), 3)}${r.net}/${p} [${r.ad}/${r.metric}] via ${r.via}, ${r.ifname}`);
+    else body.push(`${pad(r.net === '0.0.0.0' && r.mask === '0.0.0.0' ? (r.code.includes(' ') ? r.code.replace(' ', '*') : r.code + '*') : r.code, 3)}${r.net}/${p} [${r.ad}/${r.metric}] via ${r.via}, ${r.ifname}`);
   });
   return [...head, ...body].join('\n');
 }
@@ -333,7 +342,8 @@ export function showOspfNeighbor(d: Device): string {
     const i = findIface(d, p.ifname)!;
     const dr = ospfDr(d, i);
     let state: string;
-    if (dr.role === 'P2P') state = 'FULL/  -';
+    if (p.stuck) state = p.routerId === dr.dr ? 'EXSTART/DR' : p.routerId === dr.bdr ? 'EXSTART/BDR' : 'EXSTART/  -';
+    else if (dr.role === 'P2P') state = 'FULL/  -';
     else if (p.routerId === dr.dr) state = 'FULL/DR';
     else if (p.routerId === dr.bdr) state = 'FULL/BDR';
     else if (dr.role === 'DROTHER') state = '2WAY/DROTHER';
@@ -351,7 +361,7 @@ export function showOspfInterfaceBrief(d: Device): string {
     if (area === undefined) continue;
     const nbrs = ospfNeighbors(d).filter((p) => p.ifname === i.name);
     const role = ospfDr(d, i).role;
-    const full = nbrs.filter((p) => role === 'P2P' || role !== 'DROTHER' || p.routerId === ospfDr(d, i).dr || p.routerId === ospfDr(d, i).bdr).length;
+    const full = nbrs.filter((p) => !p.stuck).filter((p) => role === 'P2P' || role !== 'DROTHER' || p.routerId === ospfDr(d, i).dr || p.routerId === ospfDr(d, i).bdr).length;
     const state = ifStatus(d, i).proto !== 'up' ? 'DOWN' : role === 'P2P' ? 'P2P' : role;
     out.push(pad(shortName(i.name), 13) + pad(String(d.ospf.pid), 6) + pad(String(area), 16) + pad(`${i.ip}/${maskToPrefix(i.mask!)}`, 19) + pad(String(ospfCost(d, i)), 6) + pad(state, 9) + `${full}/${nbrs.length}`);
   }
@@ -381,7 +391,7 @@ export function showOspfInterface(d: Device, i: Iface): string {
   else {
     const hello = i.ospfHello ?? 10;
     out.push(`  Timer intervals configured, Hello ${hello}, Dead ${i.ospfDead ?? hello * 4}, Wait ${i.ospfDead ?? hello * 4}, Retransmit 5`);
-    out.push(`  Neighbor Count is ${nbrs.length}, Adjacent neighbor count is ${nbrs.length}`);
+    out.push(`  Neighbor Count is ${nbrs.length}, Adjacent neighbor count is ${nbrs.filter((p) => !p.stuck).length}`);
   }
   return out.join('\n');
 }
@@ -410,6 +420,15 @@ export function showOspfDatabase(d: Device): string {
   const out = [`            OSPF Router with ID (${rid}) (Process ID ${d.ospf.pid})`];
   const nbrs = ospfNeighbors(d);
   let seq = 3;
+  if (d.world.net) {
+    const row = (id: string, adv: string, tail: string) => pad(id, 16) + pad(adv, 16) + pad('120', 12) + pad('0x80000003', 11) + tail;
+    for (const a of d.world.net.db) {
+      out.push('', `                Router Link States (Area ${a.area})`, '', 'Link ID         ADV Router      Age         Seq#       Checksum Link count', ...a.routers.map((r) => row(r.rid, r.rid, pad('0x00A1B2', 9) + r.links)));
+      if (a.nets.length) out.push('', `                Net Link States (Area ${a.area})`, '', 'Link ID         ADV Router      Age         Seq#       Checksum', ...a.nets.map((n) => row(n.ip, n.adv, '0x00C3D4')));
+      if (a.summaries.length) out.push('', `                Summary Net Link States (Area ${a.area})`, '', 'Link ID         ADV Router      Age         Seq#       Checksum', ...a.summaries.map((n) => row(n.net, n.adv, '0x00E5F6')));
+    }
+    return out.join('\n');
+  }
   for (const a of areas) {
     out.push('', `                Router Link States (Area ${a})`, '', 'Link ID         ADV Router      Age         Seq#       Checksum Link count');
     const ids = [rid, ...nbrs.filter((p) => p.area === a).map((p) => p.routerId)];
@@ -509,8 +528,10 @@ export function showPortSecurity(d: Device): string {
 export function showInterface(d: Device, i: Iface): string {
   const st = ifStatus(d, i);
   const out = [`${i.name} is ${st.status}, line protocol is ${st.proto}`];
+  if (d.world.net && /Ethernet/.test(i.name)) out.push(`  Hardware is ${i.name.startsWith('Gig') ? 'Gigabit' : 'Fast'} Ethernet, address is ${ifMac(d, i.name)} (bia ${ifMac(d, i.name)})`);
   if (i.desc) out.push(`  Description: ${i.desc}`);
   if (i.ip && i.mask) out.push(`  Internet address is ${i.ip}/${maskToPrefix(i.mask)}`);
+  if (i.dot1q) out.push(`  Encapsulation 802.1Q Virtual LAN, Vlan ID  ${i.dot1q}.`);
   if (d.kind === 'switch' && !i.name.startsWith('Vlan')) out.push(`  Switchport mode: ${i.swMode}, access VLAN ${i.vlan}`);
   if (i.vrf) out.push(`  VRF: ${i.vrf}`);
   if (isTunnel(i)) {
@@ -567,6 +588,7 @@ export function showRunning(d: Device): string {
         if (i.ps.sticky) L.push(' switchport port-security mac-address sticky');
       }
     }
+    if (i.dot1q) L.push(` encapsulation dot1Q ${i.dot1q}${i.dot1qNative ? ' native' : ''}`);
     if (i.vrf) L.push(d.vrfs.find((v) => v.name === i.vrf)?.style === 'definition' ? ` vrf forwarding ${i.vrf}` : ` ip vrf forwarding ${i.vrf}`);
     if (i.ip && i.mask) L.push(` ip address ${i.ip} ${i.mask}`);
     else if (d.kind === 'router' || i.name.startsWith('Vlan')) L.push(' no ip address');

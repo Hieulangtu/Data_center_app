@@ -1,5 +1,6 @@
 import type { BgpNeighbor, BgpPeer, Device, HsrpGroup, HsrpPeer, Iface } from './device.ts';
-import { findIface, shortName } from './device.ts';
+import { findIface, opTrunk, shortName } from './device.ts';
+import { macFor } from './netview.ts';
 import { inSubnet, intToIp, ipToInt, matchesWildcard, maskToPrefix, networkOf, prefixToMask } from './net.ts';
 import type { Route } from './show.ts';
 import { computeRoutes, ifStatus } from './show.ts';
@@ -87,17 +88,17 @@ export function showStandby(d: Device): string {
 
 export const SELF_MAC = '0019.5500.0001';
 
-export const portfastOn = (d: Device, i: Iface) => i.portfast ?? (d.stp.pfDefault && i.swMode === 'access');
+export const portfastOn = (d: Device, i: Iface) => i.portfast ?? (d.stp.pfDefault && !opTrunk(i));
 export const bpduguardOn = (d: Device, i: Iface) => i.bpduguard ?? (d.stp.bgDefault && portfastOn(d, i));
 /** Cổng PortFast nhận BPDU mà có BPDU guard thì bị err-disabled. */
 export const errDisabled = (d: Device, i: Iface) => d.world.bpduPorts.includes(i.name) && bpduguardOn(d, i);
 
 const portCost = (name: string) => (name.startsWith('Gigabit') ? 4 : 19);
-const portNum = (name: string) => { const m = /(\d+)\/(\d+)$/.exec(name); if (!m) return 0; return name.startsWith('Gigabit') ? 24 + Number(m[2]) : Number(m[2]); };
-const carries = (i: Iface, v: number) => i.swMode === 'trunk' ? (i.trunkVlans === 'all' || i.trunkVlans.split(',').some((part) => { const [a, b] = part.split('-').map(Number); return b === undefined ? a === v : v >= (a ?? 0) && v <= b; })) : i.vlan === v;
+export const portNum = (name: string) => { const m = /(\d+)\/(\d+)$/.exec(name); if (!m) return 0; return name.startsWith('Gigabit') ? 24 + Number(m[2]) : Number(m[2]); };
+const carries = (i: Iface, v: number) => opTrunk(i) ? (i.trunkVlans === 'all' || i.trunkVlans.split(',').some((part) => { const [a, b] = part.split('-').map(Number); return b === undefined ? a === v : v >= (a ?? 0) && v <= b; })) : i.vlan === v;
 const bridgeKey = (prio: number, v: number, mac: string) => `${String(prio + v).padStart(6, '0')}${mac}`;
 
-export interface StpPort { name: string; role: 'Root' | 'Desg' | 'Altn'; sts: 'FWD' | 'BLK'; cost: number; edge: boolean }
+export interface StpPort { name: string; role: 'Root' | 'Desg' | 'Altn'; sts: 'FWD' | 'BLK' | 'BKN*'; why?: string; cost: number; edge: boolean }
 export interface StpView { vlan: number; isRoot: boolean; rootPrio: number; rootMac: string; rootCost: number; rootPort?: string; myPrio: number; ports: StpPort[] }
 
 export const stpPrio = (d: Device, v: number) => d.stp.prio[v] ?? 32768;
@@ -107,6 +108,8 @@ export function stpVlans(d: Device): number[] {
 }
 
 export function stpView(d: Device, v: number): StpView {
+  const ready = d.world.net?.stp[v];
+  if (ready) return ready;
   const usable = d.ifaces.filter((i) => !i.name.startsWith('Vlan') && i.link && !i.shutdown && !errDisabled(d, i) && carries(i, v));
   const peers = d.world.stpPeers.filter((p) => (!p.vlans || p.vlans.includes(v)) && usable.some((i) => i.name === p.ifname));
   const mine = bridgeKey(stpPrio(d, v), v, SELF_MAC);
@@ -131,6 +134,7 @@ export function stpView(d: Device, v: number): StpView {
 }
 
 export function showSpanningTree(d: Device, only?: number): string {
+  const self = d.world.net ? macFor(d.world.net.n, 0) : SELF_MAC;
   const vlans = only ? stpVlans(d).filter((v) => v === only) : stpVlans(d);
   if (vlans.length === 0) return only ? `No spanning tree instance exists for VLAN ${only}.` : 'No spanning tree instance exists.';
   const proto = d.stp.mode === 'rapid-pvst' ? 'rstp' : 'ieee';
@@ -140,9 +144,9 @@ export function showSpanningTree(d: Device, only?: number): string {
     if (s.isRoot) L.push('             This bridge is the root');
     else L.push(`             Cost        ${s.rootCost}`, `             Port        ${portNum(s.rootPort!)} (${s.rootPort})`);
     L.push('             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec', '');
-    L.push(`  Bridge ID  Priority    ${s.myPrio + v}  (priority ${s.myPrio} sys-id-ext ${v})`, `             Address     ${SELF_MAC}`, '             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec', '             Aging Time  300 sec', '');
+    L.push(`  Bridge ID  Priority    ${s.myPrio + v}  (priority ${s.myPrio} sys-id-ext ${v})`, `             Address     ${self}`, '             Hello Time   2 sec  Max Age 20 sec  Forward Delay 15 sec', '             Aging Time  300 sec', '');
     L.push('Interface           Role Sts Cost      Prio.Nbr Type', '------------------- ---- --- --------- -------- --------------------------------');
-    for (const p of s.ports) L.push(`${pad(shortName(p.name), 20)}${pad(p.role, 5)}${pad(p.sts, 4)}${pad(p.cost, 10)}${pad('128.' + portNum(p.name), 9)}P2p${p.edge ? ' Edge' : ''}`);
+    for (const p of s.ports) L.push(`${pad(shortName(p.name), 20)}${pad(p.role, 5)}${pad(p.sts, 4)}${pad(p.cost, 10)}${pad('128.' + portNum(p.name), 9)}P2p${p.edge ? ' Edge' : ''}${p.why ? ' *' + p.why : ''}`);
     return L.join('\n');
   });
   return blocks.join('\n\n');
@@ -163,7 +167,7 @@ export function showInterfacesStatus(d: Device): string {
   for (const i of d.ifaces) {
     if (i.name.startsWith('Vlan')) continue;
     const st = i.shutdown ? 'disabled' : errDisabled(d, i) ? 'err-disabled' : i.link ? 'connected' : 'notconnect';
-    const vl = i.swMode === 'trunk' ? 'trunk' : String(i.vlan);
+    const vl = opTrunk(i) && i.link ? 'trunk' : String(i.vlan);
     L.push(`${pad(shortName(i.name), 10)}${pad((i.desc ?? '').slice(0, 18), 19)}${pad(st, 13)}${pad(vl, 11)}${pad(i.link ? 'a-full' : 'auto', 8)}${pad(i.link ? (i.name.startsWith('Gigabit') ? 'a-1000' : 'a-100') : 'auto', 6)}10/100BaseTX`);
   }
   return L.join('\n');

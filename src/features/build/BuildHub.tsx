@@ -7,6 +7,8 @@ import { DC_MISSIONS, dcDone } from '../../lib/dcBuilder.ts';
 import type { DcState } from '../../lib/dcBuilder.ts';
 import { MISSIONS, missionDone } from '../../lib/rackLab.ts';
 import type { RackState } from '../../lib/rackLab.ts';
+import { NET_MISSIONS, missionSolved } from '../../content/net-missions.ts';
+import type { NetState } from '../../lib/net/model.ts';
 import { useProgress } from '../../lib/progress.ts';
 import base from './Build.module.css';
 import styles from './BuildHub.module.css';
@@ -17,13 +19,14 @@ export function BuildHub() {
   const rackOk = rackAll.filter((m) => { const d = saves[`rack:${m.id}`]?.data as RackState | undefined; return d && missionDone(d, m); }).length;
   const dcAll = DC_MISSIONS.filter((m) => m.racks > 0);
   const dcOk = dcAll.filter((m) => { const d = saves[`dc:${m.id}`]?.data as DcState | undefined; return d && dcDone(d, m); }).length;
+  const netOk = NET_MISSIONS.filter((m) => { const d = saves[`net:${m.id}`]?.data as NetState | undefined; return d && missionSolved(d, m); }).length;
   const jobOk = JOBS.filter((j) => saves[`install:${j.id}`]).length;
   const caseOk = CASES.filter((c) => { const d = saves[`case:${c.id}`]?.data as CaseState | undefined; return d && caseDone(c, d); }).length;
   return (
     <main className={`${base.page} ${styles.page}`}>
       <header className={base.head}>
         <h1>Thực hành</h1>
-        <p className={base.lede}>Ba xưởng dựng hạ tầng từ nhỏ tới lớn, và một phòng điều tra sự cố an ninh. Mọi thứ tự lưu, làm dở quay lại được.</p>
+        <p className={base.lede}>Ba xưởng dựng hạ tầng từ nhỏ tới lớn, một bàn nối mạng, và một phòng điều tra sự cố an ninh. Mọi thứ tự lưu, làm dở quay lại được.</p>
       </header>
       <Link to="/thuc-hanh/lap-may-chu" className={`panel ${styles.shop}`}>
         <svg viewBox="0 0 160 110" aria-hidden="true">
@@ -49,6 +52,15 @@ export function BuildHub() {
           <rect x="134" y="16" width="14" height="30" className={styles.crah} /><rect x="134" y="54" width="14" height="30" className={styles.crah} />
         </svg>
         <div><h2>Xây data center</h2><p>Xếp mặt bằng, chọn chuỗi điện, lạnh, mạng, rồi phá từng thứ xem dịch vụ còn sống không.</p><span className="chip">{dcOk}/{dcAll.length} đề đã đạt</span></div>
+      </Link>
+      <Link to="/thuc-hanh/ban-mang" className={`panel ${styles.shop}`}>
+        <svg viewBox="0 0 160 110" aria-hidden="true">
+          <path d="M80 24L40 58M80 24l40 34M40 58h80M40 58L20 92M120 58l20 34" className={styles.rail} />
+          <ellipse cx="80" cy="22" rx="20" ry="10" className={styles.frame} /><rect x="20" y="50" width="40" height="16" rx="2" className={styles.frame} /><rect x="100" y="50" width="40" height="16" rx="2" className={styles.frame} />
+          <rect x="8" y="84" width="24" height="16" rx="2" className={styles.frame} /><rect x="128" y="84" width="24" height="16" rx="2" className={styles.frame} />
+          <rect x="53" y="34" width="16" height="11" rx="1.5" className={styles.pkt} /><path d="M53 34l8 6 8-6" className={styles.pktFlap} />
+        </svg>
+        <div><h2>Bàn nối mạng</h2><p>Nối router, switch và máy bằng dây, gõ lệnh trên từng thiết bị, rồi theo một gói tin qua từng chặng để thấy nó mất ở đâu.</p><span className="chip">{netOk}/{NET_MISSIONS.length} bài đã đạt</span></div>
       </Link>
       <Link to="/thuc-hanh/dieu-tra" className={`panel ${styles.shop}`}>
         <svg viewBox="0 0 160 110" aria-hidden="true">

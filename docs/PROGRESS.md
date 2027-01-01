@@ -2,10 +2,10 @@
 
 > Cập nhật cuối MỖI phiên. Phiên sau đọc file này đầu tiên (sau `CLAUDE.md`).
 
-## BẮT ĐẦU TỪ ĐÂY (cập nhật 2027-01-01, cuối phiên 3, lượt 6)
+## BẮT ĐẦU TỪ ĐÂY (cập nhật 2027-01-02, cuối phiên 3, lượt 7)
 Mục này là trạng thái mới nhất. Chỗ nào bên dưới nói khác thì tin mục này.
 
-**App đang có:** 205 bài (m0 đến m11, kèm m1e và m1h), 894 câu hỏi, 14 thẻ thiết bị, 103 thiết bị nhỏ, 20 phòng, 52 quy trình, 10 lộ trình (gồm soc1, soc2, cert, dien-nha), 4 vụ điều tra, 3 bài bão cảnh báo, 34 lab mạng, 259 test. 23 giá trị ở thẻ thiết bị và câu hỏi còn cờ `needsVerify`; số đã đối chiếu và nguồn nằm ở `docs/VERIFIED.md`.
+**App đang có:** 205 bài (m0 đến m11, kèm m1e và m1h), 894 câu hỏi, 14 thẻ thiết bị, 103 thiết bị nhỏ, 20 phòng, 52 quy trình, 10 lộ trình (gồm soc1, soc2, cert, dien-nha), 4 vụ điều tra, 3 bài bão cảnh báo, 34 lab mạng, bàn nối mạng với 9 bài, 307 test. 23 giá trị ở thẻ thiết bị và câu hỏi còn cờ `needsVerify`; số đã đối chiếu và nguồn nằm ở `docs/VERIFIED.md`.
 
 **Git:** luôn `git fetch` và xem `git status -sb` trước khi làm: người dùng có máy thứ hai cũng đẩy lên `main`. Chỉ commit và đẩy khi người dùng yêu cầu, không ghi Co-Authored-By. **Repo trên GitHub đang công khai** (kiểm tra 2027-01-01), đừng đưa thông tin riêng vào mã hay tài liệu.
 
@@ -13,8 +13,9 @@ Mục này là trạng thái mới nhất. Chỗ nào bên dưới nói khác th
 1. Hỏi người dùng đã giải thử các vụ ở `/thuc-hanh/dieu-tra` và đọc m11 chưa, sửa theo góp ý. Người dùng từng chê m10 "quá sơ sài": nội dung nghề phải có công cụ, lệnh, bằng chứng thật, không chỉ khái niệm.
 2. Các ý đã đề xuất với người dùng, chưa làm: đồng bộ giao diện Tòa nhà, Quy trình, Ôn tập; bù câu hỏi và hình cho bài còn thiếu; chế độ luyện phỏng vấn liên tục có bấm giờ; tách gói mã cho nhẹ (gói chính khoảng 2,1 MB).
 3. Thêm vụ cho phòng điều tra (DDoS, nhân viên lấy dữ liệu, thiết bị biên); lab viết luật Sigma.
-4. CCNA bản 2.0 đã có bài cho cả năm miền (lượt 5). Lab mạng đã có IPv6 và OSPFv3 (lượt 6), chưa có RA guard, storm control, DHCPv6. Đối chiếu tiếp cờ trong `src/content/equipment/` và các điểm "Cần xác nhận" của phiên 3.
-5. Thêm đề cho xưởng rack; tăng câu hỏi lên 1000+.
+4. Bàn nối mạng (lượt 7), đợt sau: ACL, NAT, DHCP, switch lớp 3, EtherChannel, HSRP, IPv6 giữa các thiết bị; thêm ca sự cố.
+5. CCNA bản 2.0 đã có bài cho cả năm miền (lượt 5). Lab mạng đã có IPv6 và OSPFv3 (lượt 6), chưa có RA guard, storm control, DHCPv6. Đối chiếu tiếp cờ trong `src/content/equipment/` và các điểm "Cần xác nhận" của phiên 3.
+6. Thêm đề cho xưởng rack; tăng câu hỏi lên 1000+.
 
 **Thêm một bài học thì sửa ở đâu:** viết bài trong `src/content/lessons/moduleX.ts`, nối trong `lessons/index.ts`; hình ở `figures-*.ts`; câu hỏi ở `questions/bankN.ts` rồi gộp trong `bank.ts`; gắn vào miền trong `paths.ts`. Thêm widget thì sửa đủ ba nơi: `WidgetId` (`types.ts`), `Widgets.tsx`, `WIDGET_IDS` (`scripts/content-check.ts`).
 
@@ -32,6 +33,15 @@ Người dùng yêu cầu rõ ràng, thay cho định hướng "bản vẽ kỹ 
 4. Ứng dụng học **hoàn chỉnh** (không chỉ là một sơ đồ).
 
 Đã làm theo: giao diện tối chuyên nghiệp (có chế độ sáng), bộ máy học hoàn chỉnh (xem dưới). **Chưa làm xong**: nội dung CDCP/CDFOM/CCNA/CCNP và nâng cấp hình minh họa. Xem "Việc tiếp theo".
+
+## Cập nhật phiên 3, lượt 7 (2027-01-02): Bàn nối mạng
+Người dùng hỏi có mô phỏng kiểu Packet Tracer bản nhẹ không, rồi đồng ý làm bản đầu. Trang `/thuc-hanh/ban-mang`.
+- **Mã** (`src/lib/net/`): `model.ts` (thiết bị, cáp, kiểm tra địa chỉ, `strip` trước khi lưu), `sim.ts` (`build`: cáp, err-disabled, trunk, STP, `flood`, OSPF nhiều vùng), `trace.ts` (gói đi từng chặng, `whyUnreached` giải thích lỗi lớp 2), `exec.ts` (cửa sổ lệnh IOS và PC). Giao diện: `features/build/NetBoard.tsx`, `NetCanvas.tsx`, `NetPanels.tsx`; `features/practice/Terminal.tsx` dùng chung với Lab mạng.
+- **Nối với bộ gõ lệnh cũ:** `cli/netview.ts`. `build` gắn kết quả vào `device.world.net`; lệnh show đọc từ đó, không có thì dùng láng giềng giả lập như trước. Ping và traceroute đi qua `hook.net`. Không lưu thứ tính được.
+- **Lệnh mới của bộ gõ lệnh:** giao diện con và `encapsulation dot1q`, `no interface`, `ping ... source`, `traceroute`, `show cdp neighbors [detail]`, `show ip arp`, `show mac address-table`, `clear` tương ứng, `no router-id`, `no default-information originate`. Bốn nhóm sau ping source chỉ chạy trên bàn. `show ip route` giờ chỉ hiện đường được cài (AD nhỏ nhất).
+- **Thêm bài:** viết `Mission` trong `src/content/net-missions.ts` (mạng ban đầu, mục tiêu có hàm kiểm tra, lời giải). Test tự kiểm tra: lúc đầu chưa đạt, lời giải không lỗi, cuối đạt hết.
+- **Đơn giản hóa:** hội tụ ngay; DR bầu lại ngay; err-disabled tự hồi phục khi hết nguyên nhân; cổng nối router tính 1 Gbps; một tiến trình OSPF; danh sách chưa tính ở cuối trang và trong `NOT_YET` của `exec.ts`.
+- Git: đã commit và đẩy lên `main`.
 
 ## Cập nhật phiên 3, lượt 6 (2027-01-01): IPv6 và OSPFv3 trong Lab mạng
 - **Sáu lab mới** (`src/content/labs-ipv6.ts`), tổng 34: `ipv6-co-ban`, `ipv6-duong-tinh`, `ospfv3-don-vung` (address family), `ospfv3-cu-phap-cu`, `ipv6-su-co`, `ospfv3-su-co`.
@@ -267,7 +277,7 @@ Build, lint, `content:check` và 9 bài kiểm thử `vitest` đều sạch. Đ�
 | `/thiet-bi/:id` | Thẻ thiết bị với sơ đồ bấm được | `features/device-card/`, `diagrams/` |
 | `/hoc` | Danh sách bài, mô-đun sắp có, bảng độ phủ blueprint chứng chỉ | `features/learn/` |
 | `/hoc/:lessonId` | Bài học: bảng, ghi chú, máy tính, mô phỏng, "trả lời 30 giây", kiểm tra nhanh | `features/lesson/` |
-| `/thuc-hanh` | Ba xưởng: `/lap-may-chu`, `/lap-rack`, `/xay-dc` (phiên 3) | `features/build/` |
+| `/thuc-hanh` | Ba xưởng: `/lap-may-chu`, `/lap-rack`, `/xay-dc`; bàn nối mạng `/ban-mang` (phiên 3) | `features/build/` |
 | `/on-tap` | Trung tâm ôn tập: thống kê, xuất/nhập/xóa tiến độ | `features/practice/` |
 | `/on-tap/the` | Thẻ ghi nhớ lặp lại ngắt quãng (SM-2 rút gọn) | |
 | `/on-tap/quiz` | Trắc nghiệm theo chủ đề, giải thích sau mỗi câu | |
