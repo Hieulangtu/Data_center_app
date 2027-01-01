@@ -226,7 +226,7 @@ tags:
         ['Chứng chỉ theo nền tảng: Splunk, Microsoft SC-200, Elastic', 'Công cụ', 'Làm chủ SIEM và EDR đang dùng ở nơi làm việc'],
         ['GIAC (GCIH, GCIA, GCFA, GSEC...)', 'Chuyên sâu', 'Chất lượng cao nhưng chi phí lớn; thường do công ty chi trả'],
       ] },
-      { t: 'note', kind: 'verify', title: 'Kiểm tra trước khi đăng ký thi', text: 'Mã đề thi, nội dung, giá và điều kiện thay đổi. Ví dụ Security+ (mã SY0-701 tại thời điểm tôi kiểm tra) và CySA+ được cập nhật theo chu kỳ vài năm; CompTIA đã công bố CySA+ V4, còn phiên bản cũ CS0-003 đang được ngừng, nên đừng ôn theo mã cũ. Xem trang chính thức của tổ chức cấp chứng chỉ và tin tuyển dụng ở nơi bạn nhắm tới để biết họ thật sự yêu cầu gì. Chứng chỉ giúp qua vòng hồ sơ nhưng kỹ năng thực hành mới giữ được công việc.' },
+      { t: 'note', kind: 'verify', title: 'Kiểm tra trước khi đăng ký thi', text: 'Mã đề thi, nội dung, giá và điều kiện thay đổi. Ví dụ Security+ đã có mã mới SY0-801 từ 17/11/2026; mã cũ SY0-701 ngừng thi tiếng Anh ngày 11/6/2027, nên bắt đầu ôn bây giờ thì chọn SY0-801. CySA+ cũng cập nhật theo chu kỳ vài năm: CompTIA đã công bố CySA+ V4, còn phiên bản cũ CS0-003 đang được ngừng, nên đừng ôn theo mã cũ. Xem trang chính thức của tổ chức cấp chứng chỉ và tin tuyển dụng ở nơi bạn nhắm tới để biết họ thật sự yêu cầu gì. Chứng chỉ giúp qua vòng hồ sơ nhưng kỹ năng thực hành mới giữ được công việc.' },
       { t: 'h', text: 'Dựng phòng lab ở nhà' },
       { t: 'ul', items: [
         'Một máy tính đủ RAM (từ 16 GB là dễ chịu) chạy máy ảo bằng VirtualBox, VMware Workstation Player hoặc Hyper-V.',

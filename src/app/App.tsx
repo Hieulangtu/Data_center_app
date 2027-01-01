@@ -25,6 +25,7 @@ const Interview = lazy(() => import('../features/practice/Interview.tsx').then((
 const PointMode = lazy(() => import('../features/practice/PointMode.tsx').then((m) => ({ default: m.PointMode })));
 const ShiftSim = lazy(() => import('../features/practice/ShiftSim.tsx').then((m) => ({ default: m.ShiftSim })));
 const TicketQueue = lazy(() => import('../features/practice/TicketQueue.tsx').then((m) => ({ default: m.TicketQueue })));
+const AlertStorm = lazy(() => import('../features/practice/AlertStorm.tsx').then((m) => ({ default: m.AlertStorm })));
 const NetLab = lazy(() => import('../features/practice/NetLab.tsx').then((m) => ({ default: m.NetLab })));
 const BuildHub = lazy(() => import('../features/build/BuildHub.tsx').then((m) => ({ default: m.BuildHub })));
 const RackLab = lazy(() => import('../features/build/RackLab.tsx').then((m) => ({ default: m.RackLab })));
@@ -220,6 +221,7 @@ function Shell() {
           <Route path="/on-tap/phong-van" element={<Interview />} />
           <Route path="/on-tap/ca-truc" element={<ShiftSim />} />
           <Route path="/on-tap/ticket" element={<TicketQueue />} />
+          <Route path="/on-tap/bao-canh-bao" element={<AlertStorm />} />
           <Route path="/on-tap/lab-mang" element={<NetLab />} />
           <Route path="/thuc-hanh" element={<BuildHub />} />
           <Route path="/thuc-hanh/lap-may-chu" element={<InstallLab />} />

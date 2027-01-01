@@ -113,7 +113,7 @@ export const chwPump: Device = {
   ],
   specs: [
     { label: 'Lưu lượng', value: 'Mét khối mỗi giờ (m3/h), ví dụ hàng trăm đến hàng nghìn', note: 'Tính theo tải nhiệt và delta T thiết kế.', needsVerify: true },
-    { label: 'Cột áp', value: 'Mét cột nước hoặc kPa', note: 'Phải thắng trở lực ống, chiller và dàn lạnh.', needsVerify: true },
+    { label: 'Cột áp', value: 'Mét cột nước hoặc kPa', note: 'Phải thắng trở lực ống, chiller và dàn lạnh.' },
     { label: 'Cấu hình dự phòng', value: 'Thường N+1: một hoặc nhiều bơm chạy, một bơm chờ', note: 'Tự đổi bơm khi bơm đang chạy lỗi.' },
     { label: 'Điều khiển tốc độ', value: 'Biến tần theo áp chênh', note: 'Điện bơm giảm theo lập phương tốc độ nên tiết kiệm nhiều.' },
     { label: 'Nguồn điện', value: 'Hai nguồn hoặc nguồn có máy phát', note: 'Bơm mất điện thì chiller mất tải làm mát nhanh.' },
@@ -158,10 +158,10 @@ export const batteryBank: Device = {
     { id: 'vent', label: 'Thông gió và nhiệt độ phòng', labelEn: 'Ventilation and room temperature', role: 'Giữ nhiệt độ phòng ổn định và thoát khí. Nhiệt độ cao làm ắc quy nhanh hỏng.' },
   ],
   specs: [
-    { label: 'Loại', value: 'Chì axit kín (VRLA) hoặc lithium', note: 'Lithium gọn và bền hơn, đắt hơn, có rủi ro riêng (thoát nhiệt).', needsVerify: true },
+    { label: 'Loại', value: 'Chì axit kín (VRLA) hoặc lithium', note: 'Lithium gọn và bền hơn, đắt hơn, có rủi ro riêng (thoát nhiệt).' },
     { label: 'Thời gian đỡ tải (autonomy)', value: 'Thường vài phút đến vài chục phút ở tải thiết kế', note: 'Đủ để máy phát khởi động và nhận tải, và để tắt máy có kiểm soát.', needsVerify: true },
-    { label: 'Tuổi thọ thiết kế', value: 'VRLA khoảng 5 đến 10 năm tùy loại', note: 'Nhiệt độ cao rút ngắn tuổi thọ đáng kể.', needsVerify: true },
-    { label: 'Nhiệt độ làm việc tối ưu', value: 'Khoảng 20 đến 25 độ C', note: 'Mỗi lần tăng khoảng 10 độ C, tuổi thọ giảm khoảng một nửa (quy tắc kinh nghiệm).', needsVerify: true },
+    { label: 'Tuổi thọ thiết kế', value: 'VRLA khoảng 5 đến 10 năm tùy loại; dùng thực tế thường ngắn hơn', note: 'Schneider Electric ghi phần lớn ắc quy UPS của họ dùng được 3 đến 5 năm. Nhiệt độ cao rút ngắn tuổi thọ đáng kể.' },
+    { label: 'Nhiệt độ làm việc tối ưu', value: 'Khoảng 20 đến 25 độ C', note: 'Cứ cao hơn 25 độ C khoảng 8 đến 10 độ C thì tuổi thọ VRLA giảm một nửa (quy tắc kinh nghiệm, hãng ghi 8 hoặc 10).' },
     { label: 'Kiểm tra định kỳ', value: 'Đo nội trở, điện áp, thử xả có kiểm soát', note: 'Chỉ nhìn đèn xanh của UPS không đủ.' },
   ],
   failureModes: [
@@ -206,7 +206,7 @@ export const edgeRouter: Device = {
   specs: [
     { label: 'Giao thức chính', value: 'BGP với nhà mạng, OSPF hoặc IS-IS bên trong', note: 'BGP là giao thức trao đổi tuyến giữa các hệ thống tự trị.' },
     { label: 'Số phiên BGP', value: 'Ít nhất hai nhà mạng khác nhau để dự phòng', note: 'Một nhà mạng hỏng thì lưu lượng chuyển sang nhà mạng kia.' },
-    { label: 'Kích thước bảng tuyến Internet', value: 'Hơn một triệu tuyến IPv4 nếu nhận bảng đầy đủ', note: 'Thiết bị phải đủ bộ nhớ chuyển tiếp (FIB) để chứa.', needsVerify: true },
+    { label: 'Kích thước bảng tuyến Internet', value: 'Khoảng 1,06 triệu tuyến IPv4 nếu nhận bảng đầy đủ (đo tháng 6/2026)', note: 'Con số thay đổi theo điểm đo. Thiết bị phải đủ bộ nhớ chuyển tiếp (FIB) để chứa.' },
     { label: 'Tốc độ cổng uplink', value: 'Ví dụ 10, 40 hoặc 100 Gb/s', needsVerify: true },
     { label: 'Nguồn và làm mát', value: 'Nguồn kép A và B, hướng khí trước ra sau' },
   ],

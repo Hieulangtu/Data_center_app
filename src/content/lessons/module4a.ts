@@ -117,6 +117,7 @@ export const MODULE4_A: Lesson[] = [
       { t: 'link', label: 'Checklist kiểm tra sức khỏe hệ thống giám sát', to: '/quy-trinh/dashboard-health' },
       { t: 'link', label: 'Điện nhẹ (ELV) và đường đi của dữ liệu giám sát', to: '/hoc/m6-elv' },
       { t: 'link', label: 'Cảm biến và chất lượng dữ liệu', to: '/hoc/m6-sensing' },
+      { t: 'link', label: 'Luyện gom cảnh báo thành sự cố trong Bão cảnh báo', to: '/on-tap/bao-canh-bao' },
       { t: 'answer30', text: 'Giám sát gồm BMS cho lạnh và tòa nhà, EPMS cho điện, NMS cho mạng, DCIM gom lại cho sơ đồ và công suất, cộng với camera, ra vào và báo cháy. Thiết bị nói chuyện qua SNMP, Modbus, BACnet hoặc tiếp điểm khô. Cảnh báo tốt phải có hành động đi kèm. Tôi tìm cảnh báo gốc trong cả loạt, không bỏ qua cảnh báo vì nghĩ là nhầm, và coi mất tín hiệu cũng là một cảnh báo.' },
     ],
   },

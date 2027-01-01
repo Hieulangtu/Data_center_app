@@ -18,6 +18,7 @@ Người dùng duy nhất là chủ dự án (tự học), không cần đăng n
 | `docs/ARCHITECTURE.md` | Stack, cấu trúc thư mục, mô hình dữ liệu nội dung, quy ước code |
 | `docs/DESIGN_DIRECTION.md` | Định hướng thiết kế, cách tránh "AI slop", quy trình dùng skill `frontend-design` |
 | `docs/CONTENT_GUIDE.md` | Cách viết và kiểm chứng nội dung, mẫu bài, quy tắc nguồn |
+| `docs/VERIFIED.md` | Số liệu đã đối chiếu, mức tin cậy và nguồn. Thêm dòng mỗi khi bỏ cờ `needsVerify` |
 | `docs/ROADMAP.md` | Các giai đoạn và tiêu chí hoàn thành từng giai đoạn |
 | `docs/PROGRESS.md` | **Nhật ký bàn giao**: đã làm gì, đang làm gì, việc tiếp theo, quyết định đã chốt. **Đọc phần "BẮT ĐẦU TỪ ĐÂY" ở đầu file trước, rồi "Đổi hướng quan trọng".** |
 

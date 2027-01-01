@@ -265,7 +265,17 @@ export const MODULE6B: Lesson[] = [
       { t: 'p', text: 'Camera hiện nay phần lớn là camera IP nối mạng và nhiều khi lấy điện qua dây mạng (PoE). Chuẩn mở ONVIF giúp camera và phần mềm quản lý ghi hình (VMS) của các hãng khác nhau nói chuyện được với nhau. Hình ảnh chỉ hữu ích khi dùng đúng mục đích, nên câu hỏi đúng không phải "bao nhiêu megapixel" mà là "ở vị trí này cần nhìn được gì".' },
       { t: 'p', text: 'Chuẩn IEC 62676-4 (bản 2014) chia mức nhìn theo mật độ điểm ảnh trên mỗi mét, lấy mặt người rộng khoảng 16 cm làm chuẩn: phát hiện, quan sát, nhận biết, nhận dạng. Bạn có thể thử xem một camera 2 MP có đủ nhận dạng ở khoảng cách ngang bao nhiêu mét.' },
       { t: 'sim', id: 'cctv-planner' },
-      { t: 'note', kind: 'verify', title: 'Phiên bản chuẩn', text: 'Bảng 25, 63, 125, 250 px/m là của IEC 62676-4:2014. Theo thông tin hãng, bản 2025 đã đổi sang bộ mức khác (đại ý: tổng quan, phác họa, phân biệt, nhận thức, đặc tả, xác nhận, soi kỹ). Tôi chưa có giá trị của bản 2025, hãy đối chiếu chuẩn đang áp dụng.' },
+      { t: 'p', text: 'Mô phỏng trên dùng bốn mức của bản 2014, vẫn gặp trong nhiều hồ sơ thiết kế. Bản 2025 (công bố tháng 10/2025) thay bằng bảy mức dưới đây. Khi đọc hồ sơ, hỏi trước: con số này theo bản nào?' },
+      { t: 'table', head: ['Mức trong bản 2025', 'Nghĩa gần đúng', 'Mật độ cần'], rows: [
+        ['Overview', 'Tổng quan', '20 px/m'],
+        ['Outline', 'Thấy đường nét', '40 px/m'],
+        ['Discern', 'Phân biệt được', '80 px/m'],
+        ['Perceive', 'Nhận thấy chi tiết', '125 px/m'],
+        ['Characterize', 'Mô tả đặc điểm', '250 px/m'],
+        ['Validate', 'Xác nhận danh tính', '500 px/m'],
+        ['Scrutinize', 'Soi kỹ', '1500 px/m'],
+      ] },
+      { t: 'note', kind: 'verify', title: 'Nguồn của bảng', text: 'Số liệu bản 2025 lấy từ tài liệu kỹ thuật của hãng camera Axis (bản tháng 12/2025), chưa đối chiếu nguyên văn chuẩn IEC vì phải mua.' },
       { t: 'h', text: 'Dung lượng, thời gian lưu và đồng bộ giờ' },
       { t: 'ul', items: [
         'Dung lượng tỉ lệ với số camera, tốc độ bit và số ngày lưu. Công thức trong bài mô phỏng cho ra con số thô; thực tế cộng dự phòng cho RAID và hệ thống tệp.',

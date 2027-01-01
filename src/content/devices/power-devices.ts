@@ -67,8 +67,8 @@ export const ats: Device = {
   ],
   specs: [
     { label: 'Dòng định mức', value: 'A (theo tải)', note: 'Chọn theo dòng tải lớn nhất cộng biên.' },
-    { label: 'Kiểu chuyển', value: 'Mở trước đóng sau (open transition) hoặc đóng trước mở sau (closed transition)', note: 'Kiểu đóng trước mở sau chỉ dùng khi hai nguồn đồng bộ và được phép.', needsVerify: true },
-    { label: 'Thời gian chuyển', value: 'Vài mili giây đến vài giây tùy kiểu', needsVerify: true },
+    { label: 'Kiểu chuyển', value: 'Mở trước đóng sau (open transition) hoặc đóng trước mở sau (closed transition)', note: 'Kiểu đóng trước mở sau chỉ dùng khi hai nguồn đồng bộ và được phép.' },
+    { label: 'Thời gian chuyển', value: 'ATS cơ khí: có khoảng hở điện, cộng thời gian trễ cài đặt (thường từ dưới một giây đến vài giây)', note: 'Đừng nhầm với STS (bộ chuyển tĩnh) dùng bán dẫn, chuyển trong khoảng 1/4 chu kỳ, tức chừng 4 đến 5 mili giây. Khi mất lưới, phần lâu nhất là chờ máy phát, không phải cơ cấu chuyển.' },
     { label: 'Thời gian trễ cài đặt', value: 'Trễ trước khi khởi động, trễ khi chuyển, trễ khi chuyển về', note: 'Tránh chuyển vì chớp lưới ngắn và để lưới ổn định rồi mới quay về.' },
     { label: 'Số cực', value: '3 hoặc 4 cực (có đóng cắt trung tính)', note: '4 cực được dùng khi cần chuyển cả trung tính.' },
   ],
@@ -109,8 +109,8 @@ export const genset: Device = {
     { id: 'breaker', label: 'Máy cắt đầu ra', labelEn: 'Output breaker', role: 'Đóng cấp điện ra tủ khi điện áp và tần số đạt, và bảo vệ máy phát khi quá tải hoặc ngắn mạch.' },
   ],
   specs: [
-    { label: 'Công suất', value: 'kVA/kW, thường hai mức: liên tục (prime) và dự phòng (standby)', note: 'Nhãn hiệu mức công suất theo chuẩn ISO 8528; chọn theo mức phù hợp cách dùng.', needsVerify: true },
-    { label: 'Thời gian khởi động đến nhận tải', value: 'Khoảng 10 đến 15 giây là mục tiêu thường gặp', needsVerify: true },
+    { label: 'Công suất', value: 'kVA/kW, thường hai mức: liên tục (prime) và dự phòng (standby)', note: 'Nhãn hiệu mức công suất theo chuẩn ISO 8528; chọn theo mức phù hợp cách dùng.' },
+    { label: 'Thời gian khởi động đến nhận tải', value: 'Mục tiêu thường gặp: trong khoảng 10 giây', note: 'NFPA 110 gọi hệ phải có điện trong 10 giây là Type 10. Data center không phải lúc nào cũng bị buộc theo mức này, hãy hỏi số đo ở lần thử gần nhất.' },
     { label: 'Mức tiêu thụ nhiên liệu', value: 'Phụ thuộc kích thước và tải', note: 'Tra bảng của hãng để tính thời gian chạy từ dung tích bồn.' },
     { label: 'Thời gian dự trữ nhiên liệu', value: 'Theo thiết kế, ví dụ vài giờ đến vài chục giờ ở đầy tải', note: 'Phải có hợp đồng tiếp dầu khẩn cấp.', needsVerify: true },
     { label: 'Thử định kỳ', value: 'Chạy có tải theo lịch', note: 'Chạy không tải kéo dài có hại cho máy.' },

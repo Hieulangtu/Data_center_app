@@ -83,3 +83,6 @@ Cây SSVC, tự chấm SIM3 theo 11 tham số bắt buộc của FIRST, đồng 
 
 ## M. Phòng điều tra (đã làm, phiên 3)
 `/thuc-hanh/dieu-tra`: bốn vụ trọn vẹn (web shell, chiếm hộp thư, BMC và CRAH, ransomware). Người học lọc nhật ký, chỉnh lệch đồng hồ, ghim dòng thời gian, trả lời theo chặng, viết báo cáo và so bản mẫu. Chấm 100 điểm, trừ 3 mỗi lần sai, trừ 4 mỗi gợi ý.
+
+## N. Bão cảnh báo (đã làm, phiên 3)
+`/on-tap/bao-canh-bao`: ba bài, 13 đến 15 cảnh báo thô mỗi bài từ hệ điện, lạnh, mạng và an ninh. Gom thành sự cố, chọn cảnh báo gốc, chọn việc làm trước và hành động đầu tiên. Khác Hàng đợi ticket ở chỗ đầu vào là cảnh báo thô, chưa ai gom.

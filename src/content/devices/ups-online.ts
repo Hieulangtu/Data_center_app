@@ -93,9 +93,8 @@ export const upsOnline: Device = {
     },
     {
       label: 'Thời gian máy phát nhận tải',
-      value: 'Khoảng 10-15 giây (điển hình)',
+      value: 'Mục tiêu thường gặp: trong khoảng 10 giây',
       note: 'Đây là khoảng ắc quy phải gánh. Nếu máy phát không lên, ắc quy cạn và tải mất.',
-      needsVerify: true,
     },
   ],
   failureModes: [
@@ -149,7 +148,7 @@ export const upsOnline: Device = {
     {
       title: 'Tài liệu kỹ thuật hãng về cấu trúc UPS online double-conversion',
       org: 'Schneider Electric, Vertiv, Eaton (whitepaper)',
-      note: 'Cần đối chiếu từng con số trước khi bỏ cờ cần kiểm chứng.',
+      note: 'Vertiv công bố hiệu suất hai lần biến đổi tới 97,1% cho dòng Trinergy; máy cũ hoặc tải thấp thì thấp hơn.',
     },
   ],
   colo:

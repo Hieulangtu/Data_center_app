@@ -159,7 +159,7 @@ export const MODULE6: Lesson[] = [
       ] },
       { t: 'h', text: 'Nước' },
       { t: 'p', text: 'Tháp giải nhiệt bay hơi dùng nhiều nước. Có thể giảm bằng làm mát khô hoặc lai (dùng nước chỉ khi nóng nhất), tái sử dụng nước, hoặc nước thải đã xử lý. Có sự đánh đổi: dùng ít nước thì thường tốn điện hơn (và ngược lại), nên quyết định theo điều kiện địa phương (nước khan hiếm hay điện đắt, hay lưới điện nhiều carbon).' },
-      { t: 'note', kind: 'verify', title: 'Số liệu ngành', text: 'Các khảo sát công bố mức PUE, WUE trung bình ngành và tốt nhất, nhưng thay đổi theo năm và theo nguồn. Chỉ nên nói khoảng và nêu nguồn khi đối chiếu được (ví dụ khảo sát hằng năm của Uptime Institute).' },
+      { t: 'note', kind: 'verify', title: 'Số liệu ngành', text: 'Khảo sát toàn cầu 2026 của Uptime Institute ghi PUE trung bình 1,52; tính theo trọng số quy mô thì 1,36 vì cơ sở lớn hiệu quả hơn. Con số đổi theo năm và cách tính, nên khi nói hãy kèm năm và nguồn. Chưa có con số WUE trung bình nào được đối chiếu ở đây.' },
       { t: 'h', text: 'Carbon và năng lượng tái tạo' },
       { t: 'ul', items: [
         'Phát thải trực tiếp (Phạm vi 1): máy phát diesel, khí làm lạnh rò rỉ.',

@@ -126,7 +126,7 @@ export const GLOSSARY: GlossaryTerm[] = [
   { term: 'Fire watch', en: 'Fire watch', vi: 'Người đi tuần phòng cháy tạm thời khi hệ chữa cháy bị vô hiệu hóa để bảo trì.', area: 'An toàn' },
   { term: 'HSSD', en: 'High Sensitivity Smoke Detection', vi: 'Phát hiện khói độ nhạy cao: cách gọi chung cho đầu báo hút khói (ASD), VESDA là một tên sản phẩm cùng loại.', area: 'An toàn' },
   { term: 'FM-200', en: 'FM-200 (HFC-227ea)', vi: 'Tên thương mại của khí sạch hóa học HFC-227ea, dập cháy bằng cách hấp thụ nhiệt, xả trong khoảng mười giây.', area: 'An toàn' },
-  { term: 'Novec 1230', en: 'Novec 1230 (FK-5-1-12)', vi: 'Khí sạch hóa học có tác động môi trường thấp, nồng độ thiết kế thấp hơn FM-200.', area: 'An toàn' },
+  { term: 'Novec 1230', en: 'Novec 1230 (FK-5-1-12)', vi: 'Khí sạch hóa học có GWP rất thấp, nồng độ thiết kế thấp hơn FM-200. Tên thương mại của 3M, đã ngừng sản xuất cuối năm 2025; hãng khác vẫn bán cùng chất FK-5-1-12.', area: 'An toàn' },
   { term: 'Khí trơ (IG-541)', en: 'Inert gas', vi: 'Hỗn hợp nitơ, argon và CO2 xả vào phòng để hạ oxy xuống mức không duy trì cháy; cần nhiều bình áp suất cao.', area: 'An toàn' },
   { term: 'Nút hủy', en: 'Abort switch', vi: 'Nút giữ để dừng đồng hồ đếm ngược xả khí khi chắc chắn báo nhầm. Chỉ có tác dụng trước khi xả.', area: 'An toàn' },
   { term: 'Xác nhận chéo', en: 'Cross-zone detection', vi: 'Chỉ khi đầu báo của hai vùng cùng báo thì hệ mới đếm ngược xả khí, để giảm xả nhầm.', area: 'An toàn' },

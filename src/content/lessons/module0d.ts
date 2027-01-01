@@ -76,7 +76,7 @@ export const MODULE0D: Lesson[] = [
       { t: 'h', text: 'FM-200, Novec 1230 hay khí trơ' },
       { t: 'table', head: ['Loại', 'Cơ chế', 'Nồng độ thiết kế (minh họa)', 'Xả', 'Điểm cần nhớ'], rows: [
         ['FM-200 (HFC-227ea)', 'Hấp thụ nhiệt, cắt phản ứng cháy', 'Khoảng 7%', 'Không quá khoảng 10 giây', 'Gọn, rất phổ biến. HFC có GWP cao nên đang bị hạn chế dần. Có thể sinh sản phẩm phân hủy độc nếu cháy đã lớn'],
-        ['Novec 1230 (FK-5-1-12)', 'Như trên', 'Khoảng 5%', 'Không quá khoảng 10 giây', 'GWP rất thấp; cần ít khí hơn FM-200 nhưng vẫn là khí sạch hóa học'],
+        ['Novec 1230 (FK-5-1-12)', 'Như trên', 'Khoảng 5%', 'Không quá khoảng 10 giây', 'GWP rất thấp. 3M đã ngừng sản xuất Novec cuối năm 2025 vì rút khỏi PFAS; hãng khác vẫn bán FK-5-1-12. Hỏi nguồn nạp lại bình nếu phòng bạn dùng loại này'],
         ['Khí trơ IG-541 (nitơ, argon, CO2)', 'Hạ nồng độ oxy xuống dưới mức duy trì cháy', 'Khoảng 38 đến 40% theo thể tích', 'Kéo dài tới khoảng 60 giây', 'Không phân hủy, thân thiện môi trường. Cần nhiều bình áp suất cao, cửa xả áp lớn'],
       ] },
       { t: 'note', kind: 'verify', title: 'Cần đối chiếu', text: 'Mọi nồng độ, thời gian xả và giới hạn cho người (NOAEL, LOAEL) trong bảng và mô phỏng là số điển hình để học nguyên lý. Giá trị thật phụ thuộc loại khí, loại đám cháy và phiên bản tiêu chuẩn (như NFPA 2001, ISO 14520, EN 15004) và do thiết kế quyết định. Với phỏng vấn, chỉ cần nói được nguyên lý, ưu và nhược của từng nhóm, và rằng nồng độ thiết kế luôn nằm dưới mức nguy hiểm cho người.' },

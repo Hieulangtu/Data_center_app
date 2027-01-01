@@ -37,7 +37,6 @@ const MCQ2: Question[] = [
     options: ['Đường B gánh 60% và mọi thứ bình thường', 'Đường B phải gánh khoảng 120%, quá tải và có thể nhảy, mất cả hai', 'Máy chủ tự giảm tải một nửa', 'UPS-B tự tăng công suất lên 120%'],
     answer: 1,
     shortAnswer: 'Khi mất A, B phải gánh tải của cả hai: 60% + 60% = 120%, vượt khả năng. Cầu dao hoặc UPS có thể ngắt, mất cả hai đường. Vì vậy mỗi đường chỉ nên chịu dưới khoảng một nửa.',
-    needsVerify: true,
   },
   {
     id: 'q-breaker-reclose', pillar: 'power', level: 2, kind: 'mcq', lessonId: 'm1-mvlv',
@@ -132,7 +131,6 @@ const INTERVIEW2: Question[] = [
     fullAnswer: 'Song song, kiểm tra lưới đã có lại chưa, và theo dõi làm mát vì chiller cũng đang mất điện. Ghi lại mọi hành động. Không bao giờ để ắc quy cạn mà không có kế hoạch.',
     pitfalls: ['Cố tự sửa động cơ', 'Không báo ngay vì "chờ xem thử"', 'Quên khách hàng', 'Quên làm mát'],
     followUps: ['Ắc quy còn bao lâu và cách bạn biết?', 'Ai quyết định tắt bớt tải?'],
-    needsVerify: true,
   },
   {
     id: 'i-ab-feed', pillar: 'power', level: 2, kind: 'interview', lessonId: 'm1-dist',

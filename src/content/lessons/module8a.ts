@@ -400,6 +400,7 @@ Tóm tắt: IP 203.0.113.50 thử nhiều tên tài khoản trong 5 phút, sau �
 Hành động: chuyển Tier 2 (mức cao). Chưa cô lập; cần quyết định của trưởng ca vì máy đang phục vụ khách.
 Chưa kiểm tra được: lệnh đã chạy sau khi đăng nhập (chưa có EDR trên máy).` },
       { t: 'note', kind: 'tip', title: 'Riêng tư và bảo mật thông tin', text: 'Khi xem nhật ký, bạn thấy nhiều thông tin cá nhân (email, lịch sử duyệt web, vị trí). Chỉ dùng cho mục đích điều tra, không bàn trong kênh công khai, không sao chép ra ngoài, không xem để tò mò. Vi phạm điều này làm mất tư cách của bạn nhanh hơn mọi lỗi kỹ thuật.' },
+      { t: 'link', label: 'Luyện gom cảnh báo thành sự cố trong Bão cảnh báo', to: '/on-tap/bao-canh-bao' },
       { t: 'answer30', text: 'Với mỗi cảnh báo, tôi đọc hiểu quy tắc, xác minh trong nhật ký thô, làm giàu bằng tra cứu và ngữ cảnh tài sản, rồi đặt trong bối cảnh như có thay đổi hay bảo trì nào đã được duyệt không. Kết luận là một trong bốn: báo nhầm, đúng nhưng vô hại, đúng và có hại, hoặc chưa đủ thông tin. Không chắc thì chuyển lên, không đóng. Tôi ghi chú đủ để người sau không phải hỏi lại.' },
     ],
   },

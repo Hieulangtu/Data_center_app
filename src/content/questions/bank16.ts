@@ -21,7 +21,7 @@ export const QUESTIONS16: Question[] = [
     'Chạm trần vào người đang bị giật thì bạn thành nạn nhân thứ hai.'),
   mcq('safety', 'cpr', 2, 'Tốc độ ép tim ở người lớn theo khuyến cáo phổ biến?',
     ['30 lần mỗi phút', '60 lần mỗi phút', '100 đến 120 lần mỗi phút', '200 lần mỗi phút'], 2,
-    'Ép 100 đến 120 lần mỗi phút, sâu khoảng 5 đến 6 cm.', true),
+    'Ép 100 đến 120 lần mỗi phút, sâu khoảng 5 đến 6 cm (AHA và ERC 2025).'),
   mcq('tools', 'clamp', 2, 'Kẹp ampe kìm quanh cả dây pha và dây trung tính của một bếp đang chạy thì đọc được gì?',
     ['Gấp đôi dòng', 'Đúng dòng', 'Gần 0', 'Điện áp 220 V'], 2,
     'Hai dòng ngược chiều triệt tiêu từ trường. Chỉ kẹp một dây.'),

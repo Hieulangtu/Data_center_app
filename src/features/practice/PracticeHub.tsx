@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { LABS } from '../../content/labs.ts';
 import { SCENARIOS } from '../../content/scenarios.ts';
 import { SHIFTS } from '../../content/tickets.ts';
+import { STORMS } from '../../content/storms.ts';
 import { QUESTIONS } from '../../content/index.ts';
 import { useProgress, streak } from '../../lib/progress.ts';
 import { isDue, isMature } from '../../lib/srs.ts';
@@ -65,6 +66,11 @@ export function PracticeHub() {
           <h2>Ca trực mô phỏng</h2>
           <p>Bạn là người trực NOC: đọc màn hình giám sát, chọn hành động, nhận phản hồi như ca trực thật.</p>
           <span className={`chip ${styles.modeMeta}`}>{SCENARIOS.length} kịch bản</span>
+        </Link>
+        <Link to="/on-tap/bao-canh-bao" className={`panel ${styles.mode}`}>
+          <h2>Bão cảnh báo</h2>
+          <p>Hàng loạt cảnh báo từ điện, lạnh, mạng và an ninh đổ về cùng lúc. Gom chúng thành sự cố, tìm cái gốc, loại nhiễu, rồi chọn việc làm trước.</p>
+          <span className={`chip ${styles.modeMeta}`}>{STORMS.length} bài · {STORMS.reduce((n, s) => n + s.alerts.length, 0)} cảnh báo</span>
         </Link>
         <Link to="/on-tap/ticket" className={`panel ${styles.mode}`}>
           <h2>Hàng đợi ticket</h2>

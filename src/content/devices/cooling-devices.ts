@@ -25,9 +25,9 @@ export const chiller: Device = {
   specs: [
     { label: 'Công suất lạnh', value: 'kW hoặc RT', note: '1 RT khoảng 3,517 kW.' },
     { label: 'Nhiệt độ nước lạnh cấp / hồi', value: 'Truyền thống khoảng 7 / 12 °C; data center hiện đại thường nâng cấp cao hơn', needsVerify: true },
-    { label: 'Loại máy nén', value: 'Xoắn ốc, trục vít, ly tâm (có thể có ổ từ không dầu)', note: 'Ly tâm cho công suất lớn.', needsVerify: true },
-    { label: 'Hiệu suất', value: 'COP hoặc kW/RT', note: 'Ở tải một phần và điều kiện ngoài trời thay đổi, hiệu suất khác nhau.', needsVerify: true },
-    { label: 'Môi chất lạnh', value: 'Xem nhãn máy', note: 'Quy định môi chất khác nhau theo thời gian và quốc gia.', needsVerify: true },
+    { label: 'Loại máy nén', value: 'Xoắn ốc, trục vít, ly tâm (có thể có ổ từ không dầu)', note: 'Ly tâm cho công suất lớn.' },
+    { label: 'Hiệu suất', value: 'COP hoặc kW/RT', note: 'Ở tải một phần và điều kiện ngoài trời thay đổi, hiệu suất khác nhau.' },
+    { label: 'Môi chất lạnh', value: 'Xem nhãn máy', note: 'Quy định môi chất khác nhau theo thời gian và quốc gia.' },
   ],
   failureModes: [
     { mode: 'Máy nén dừng do bảo vệ', signs: 'Chiller báo lỗi áp suất cao hoặc thấp, quá dòng; nhiệt độ nước cấp tăng.', impact: 'Mất công suất lạnh; nếu thiết kế N+1 thì chiller khác bù.', nocAction: 'Xem chiller dự phòng đã vào chưa, nhiệt độ nước cấp và nhiệt độ lối lạnh, báo bộ phận lạnh. Không tự reset nhiều lần.' },
@@ -66,9 +66,9 @@ export const coolingTower: Device = {
   ],
   specs: [
     { label: 'Công suất thải nhiệt', value: 'kW hoặc RT', note: 'Lớn hơn công suất lạnh vì gồm cả điện máy nén.' },
-    { label: 'Hao nước', value: 'Bay hơi, xả đáy, cuốn theo', note: 'Là cơ sở của chỉ số WUE.', needsVerify: true },
+    { label: 'Hao nước', value: 'Bay hơi, xả đáy, cuốn theo', note: 'Là cơ sở của chỉ số WUE.' },
     { label: 'Nhiệt độ bầu ướt', value: 'Quyết định nhiệt độ nước mát tối thiểu', note: 'Trời ẩm thì tháp kém hiệu quả hơn.' },
-    { label: 'Xử lý nước', value: 'Chống cặn, chống ăn mòn, diệt vi sinh', note: 'Liên quan an toàn sức khỏe (ví dụ vi khuẩn Legionella).', needsVerify: true },
+    { label: 'Xử lý nước', value: 'Chống cặn, chống ăn mòn, diệt vi sinh', note: 'Liên quan an toàn sức khỏe (ví dụ vi khuẩn Legionella).' },
   ],
   failureModes: [
     { mode: 'Quạt hỏng', signs: 'Báo lỗi quạt, nhiệt độ nước giải nhiệt tăng, áp suất ngưng của chiller tăng.', impact: 'Giảm khả năng thải nhiệt, chiller giảm tải.', nocAction: 'Kiểm tra các tháp còn lại bù không, báo bộ phận lạnh, theo dõi chiller.' },

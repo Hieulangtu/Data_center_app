@@ -211,7 +211,6 @@ const MCQ: Question[] = [
     options: ['1 kW', '3,5 kW', '12 kW', '35 kW'],
     answer: 1,
     shortAnswer: '1 RT ≈ 3,517 kW ≈ 12.000 BTU/h. Con số 12 là BTU/h tính theo nghìn, không phải kW.',
-    needsVerify: true,
   },
   {
     id: 'q-spine-leaf', pillar: 'network', level: 2, kind: 'mcq', deviceId: 'leaf-switch',
@@ -258,11 +257,10 @@ const INTERVIEW: Question[] = [
   {
     id: 'i-grid-loss', pillar: 'power', level: 3, kind: 'interview', lessonId: 'm0-pillars', deviceId: 'ups-online',
     q: 'Điện lưới mất đột ngột. Mô tả điều gì xảy ra, theo thứ tự.',
-    shortAnswer: 'UPS phát hiện mất điện vào và chạy bằng ắc quy ngay lập tức, tải không gián đoạn. Máy phát nhận lệnh khởi động, thường lên tốc độ trong khoảng mười mấy giây. ATS chuyển nguồn sang máy phát. UPS chuyển về điện vào và sạc lại ắc quy. Chỗ cần cẩn thận là hệ thống lạnh: chiller và bơm cũng bị gián đoạn và phải khởi động lại, nên nhiệt độ có thể tăng trong khoảng đó.',
+    shortAnswer: 'UPS phát hiện mất điện vào và chạy bằng ắc quy ngay lập tức, tải không gián đoạn. Máy phát nhận lệnh khởi động, mục tiêu thường gặp là có điện trong khoảng 10 giây. ATS chuyển nguồn sang máy phát. UPS chuyển về điện vào và sạc lại ắc quy. Chỗ cần cẩn thận là hệ thống lạnh: chiller và bơm cũng bị gián đoạn và phải khởi động lại, nên nhiệt độ có thể tăng trong khoảng đó.',
     fullAnswer: 'Điều quan trọng là phân biệt hai khoảng thời gian: ắc quy UPS bắc cầu cho khoảng máy phát khởi động, còn hệ thống lạnh có độ trễ riêng khi bơm và chiller khởi động lại, và đó là lý do nhiều thiết kế có dự trữ lạnh hoặc cho quạt và bơm chạy qua UPS.',
     pitfalls: ['Nói "máy phát chạy lên là xong" mà quên hệ thống lạnh.', 'Nói ắc quy chạy được hàng giờ.'],
     followUps: ['Nếu máy phát không khởi động được thì sao?', 'NOC phải nhìn vào đâu đầu tiên?'],
-    needsVerify: true,
   },
   {
     id: 'i-ups-vs-gen', pillar: 'power', level: 1, kind: 'interview', deviceId: 'ups-online',
@@ -295,10 +293,9 @@ const INTERVIEW: Question[] = [
   {
     id: 'i-pue', pillar: 'facility', level: 2, kind: 'interview', lessonId: 'm0-pue',
     q: 'PUE là gì? PUE 1,5 là tốt hay xấu?',
-    shortAnswer: 'PUE là tổng điện của data center chia cho điện của thiết bị IT. PUE 1,5 nghĩa là cứ 1 kW cho IT tốn thêm 0,5 kW cho làm mát và hạ tầng. Nó ở mức khá phổ biến, nhưng các cơ sở hiệu quả cao thường thấp hơn nhiều. Cần nói thêm: PUE không đo việc IT có dùng điện hiệu quả hay không, và thay đổi theo mùa và tải.',
+    shortAnswer: 'PUE là tổng điện của data center chia cho điện của thiết bị IT. PUE 1,5 nghĩa là cứ 1 kW cho IT tốn thêm 0,5 kW cho làm mát và hạ tầng. Nó gần mức trung bình ngành: khảo sát toàn cầu 2026 của Uptime Institute ghi trung bình 1,52, còn nếu tính theo trọng số quy mô thì khoảng 1,36, vì cơ sở lớn và mới hiệu quả hơn. Cần nói thêm: PUE không đo việc IT có dùng điện hiệu quả hay không, và thay đổi theo mùa và tải.',
     pitfalls: ['Nói PUE càng lớn càng tốt.', 'Nêu một con số "chuẩn" như tuyệt đối.'],
     followUps: ['Làm sao giảm PUE?'],
-    needsVerify: true,
   },
   {
     id: 'i-crah-crac', pillar: 'cooling', level: 2, kind: 'interview', deviceId: 'crah',

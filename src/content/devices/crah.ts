@@ -66,7 +66,6 @@ export const crah: Device = {
       label: 'Công suất lạnh',
       value: 'kW',
       note: 'Quy đổi: 1 kW ≈ 3.412 BTU/h; 1 tấn lạnh (RT) ≈ 3,517 kW.',
-      needsVerify: true,
     },
     {
       label: 'Lưu lượng khí',
@@ -82,8 +81,7 @@ export const crah: Device = {
     {
       label: 'Nhiệt độ khí vào thiết bị IT được khuyến nghị',
       value: '18-27 °C',
-      note: 'Theo dải khuyến nghị của ASHRAE TC 9.9; giá trị cụ thể phụ thuộc phiên bản và lớp thiết bị.',
-      needsVerify: true,
+      note: 'Dải khuyến nghị của ASHRAE TC 9.9 (bản thứ 5, 2021) cho lớp A1 đến A4. Lớp H1 cho máy chủ mật độ cao hẹp hơn: 18-22 °C. Dải cho phép của từng lớp rộng hơn, ví dụ A1 là 15-32 °C.',
     },
     {
       label: 'Khác CRAC ở đâu',
@@ -140,7 +138,7 @@ export const crah: Device = {
     {
       title: 'ASHRAE TC 9.9: Thermal Guidelines for Data Processing Environments',
       org: 'ASHRAE',
-      note: 'Cần xác định phiên bản đang dùng và đối chiếu dải nhiệt độ.',
+      note: 'Bản thứ 5, 2021. Đối chiếu qua bài của Uptime Institute và Upsite, chưa đọc nguyên bản.',
     },
     {
       title: 'Tài liệu kỹ thuật hãng về CRAH và CRAC',
