@@ -7,6 +7,7 @@ import { CxLadder, WarrantyWho } from './CxSims.tsx';
 import { SpineLeaf } from './NetworkSims.tsx';
 import { GasRoom } from './GasSims.tsx';
 import { PreactionSim } from './WaterFireSims.tsx';
+import { HomeSwitch, HomeMeter, HomeMotor, HomeFault } from './HomeElecSims.tsx';
 
 export function Sim({ id }: { id: SimId }) {
   switch (id) {
@@ -27,5 +28,9 @@ export function Sim({ id }: { id: SimId }) {
     case 'warranty-who': return <WarrantyWho />;
     case 'gas-room': return <GasRoom />;
     case 'preaction-valve': return <PreactionSim />;
+    case 'home-switch': return <HomeSwitch />;
+    case 'home-meter': return <HomeMeter />;
+    case 'home-motor': return <HomeMotor />;
+    case 'home-fault': return <HomeFault />;
   }
 }

@@ -4,8 +4,10 @@ import { QUESTIONS } from '../content/index.ts';
 import { useProgress } from '../lib/progress.ts';
 import { isDue } from '../lib/srs.ts';
 import { useSync } from '../lib/sync.ts';
+import { useAi } from '../lib/ai.ts';
 import { HomePage } from '../features/home/HomePage.tsx';
 
+const ChatDock = lazy(() => import('../features/chat/ChatDock.tsx').then((m) => ({ default: m.ChatDock })));
 const SearchPalette = lazy(() => import('./SearchPalette.tsx').then((m) => ({ default: m.SearchPalette })));
 
 /* Các trang nặng tải khi cần, để trang đầu mở nhanh. */
@@ -117,6 +119,8 @@ const NAV: { to: string; label: string; icon: keyof typeof ICONS; end?: boolean 
 
 function Header({ onSearch }: { onSearch: () => void }) {
   const [theme, toggle] = useTheme();
+  const aiOn = useAi((s) => s.enabled);
+  const setAiOn = useAi((s) => s.setEnabled);
   const due = useProgress((s) => QUESTIONS.filter((q) => isDue(s.cards[q.id], Date.now())).length);
   const sync = useSync((s) => s.status);
   const syncText = { connecting: 'Đang kết nối máy chủ lưu tiến độ', saving: 'Đang lưu tiến độ', saved: 'Tiến độ đã lưu vào cơ sở dữ liệu', offline: 'Chưa kết nối máy chủ: tiến độ chỉ lưu trong trình duyệt. Chạy npm run dev để lưu vào cơ sở dữ liệu.' }[sync];
@@ -151,6 +155,9 @@ function Header({ onSearch }: { onSearch: () => void }) {
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="8" ry="3" /><path d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" /></svg>
             <i aria-hidden="true" />
           </span>
+          <button type="button" role="switch" aria-checked={aiOn} className={styles.ai} onClick={() => setAiOn(!aiOn)} aria-label="Chat AI" title={aiOn ? 'Chat AI đang bật. Bấm để tắt.' : 'Chat AI đang tắt. Bấm để bật (cần mạng, tính phí API).'}>
+            AI<i aria-hidden="true" />
+          </button>
           <button type="button" className={styles.theme} onClick={toggle} aria-label={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'} title={theme === 'dark' ? 'Giao diện sáng' : 'Giao diện tối'}>
             {theme === 'dark' ? (
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
@@ -193,6 +200,7 @@ function useSearchHotkey(open: () => void) {
 function Shell() {
   const [searching, setSearching] = useState(false);
   useSearchHotkey(() => setSearching(true));
+  const aiOn = useAi((s) => s.enabled);
   return (
     <>
       <ScrollTop />
@@ -225,6 +233,7 @@ function Shell() {
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+      {aiOn && <Suspense fallback={null}><ChatDock /></Suspense>}
     </>
   );
 }

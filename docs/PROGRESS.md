@@ -5,9 +5,9 @@
 ## BẮT ĐẦU TỪ ĐÂY (cập nhật 2027-01-01, cuối phiên 3)
 Mục này là trạng thái mới nhất. Chỗ nào bên dưới nói khác thì tin mục này.
 
-**App đang có:** 184 bài (m0 đến m11, kèm m1e), 821 câu hỏi, 14 thẻ thiết bị, 103 thiết bị nhỏ, 20 phòng, 52 quy trình, 9 lộ trình (gồm soc1, soc2, cert), 4 vụ điều tra, 189 test. 86 giá trị còn cờ `needsVerify`.
+**App đang có:** 197 bài (m0 đến m11, kèm m1e và m1h), 850 câu hỏi, 14 thẻ thiết bị, 103 thiết bị nhỏ, 20 phòng, 52 quy trình, 10 lộ trình (gồm soc1, soc2, cert, dien-nha), 4 vụ điều tra, 209 test. 86 giá trị còn cờ `needsVerify`.
 
-**Git:** commit cuối là `875363b`. Toàn bộ phiên 3 (Thực hành, CERT m10 và m11, phòng điều tra, hai bài lắp rack, giao diện bài học mới) **còn nằm trong cây làm việc, chưa commit**. Đừng xóa hay checkout đè. Chỉ commit và đẩy khi người dùng yêu cầu, không ghi Co-Authored-By.
+**Git:** luôn `git fetch` và xem `git status -sb` trước khi làm: người dùng có máy thứ hai cũng đẩy lên `main`. Chỉ commit và đẩy khi người dùng yêu cầu, không ghi Co-Authored-By. **Repo trên GitHub đang công khai** (kiểm tra 2027-01-01), đừng đưa thông tin riêng vào mã hay tài liệu.
 
 **Việc tiếp theo, theo thứ tự đề xuất (chưa được người dùng chốt):**
 1. Hỏi người dùng đã giải thử các vụ ở `/thuc-hanh/dieu-tra` và đọc m11 chưa, sửa theo góp ý. Người dùng từng chê m10 "quá sơ sài": nội dung nghề phải có công cụ, lệnh, bằng chứng thật, không chỉ khái niệm.
@@ -38,7 +38,7 @@ Người dùng: giao diện bài học "rối và loạn, dễ bị nhầm, chư
 - Sửa kèm: đổi trang giờ mở ngay ở đầu thay vì trượt từ vị trí cũ (`App.tsx`); bỏ mục "BMS" trùng trong từ điển.
 - Đã kiểm tra: 184 bài ở 1280 và 390 px không tràn ngang; chấm điểm câu hỏi; sáng và tối; tsc, lint, 189 test, content:check, build.
 - Chưa làm: giao diện bên trong từng mô phỏng và các trang khác (Tòa nhà, Quy trình, Ôn tập) giữ nguyên.
-- Git: chưa commit.
+- Git: commit `489b176`, sau đó gộp commit `86e798c` (chat AI, m1h) từ máy khác. File câu hỏi CERT đổi tên từ `bank16.ts` thành `bank18.ts` vì trùng với file của m1h.
 
 ## Cập nhật phiên 3, lượt 2 (2027-01-01): CERT thực chiến (m11) và phòng điều tra
 Người dùng nhận xét phần CERT (m10) "quá sơ sài", thiếu công cụ, thiết bị, tình huống xử lý và phân tích chuyên nghiệp. Đã làm:
@@ -64,6 +64,15 @@ Người dùng muốn học thành chuyên gia CERT ngay trên app, có phần t
 - **Đã kiểm tra:** `tsc -b`, lint, 172 test, `content:check`, build đều đạt. Trên trình duyệt: mở 16 bài mới ở 1280 và 390 px, không tràn ngang, không lỗi console; thao tác thử ba xưởng. Xem kỹ bằng mắt sáu bài (`m5-rackmount`, `m10-build`, `m10-law`, `m10-lifecycle`, `m10-vuln`, `m10-malware`).
 - **Chưa kiểm tra:** chưa xem kỹ ảnh chụp mười bài mới còn lại; hai phiếu việc switch ToR và tủ đĩa chưa chơi hết trên trình duyệt; ba kịch bản CERT mới mở bước đầu của kịch bản ransomware.
 - Git: chưa commit lượt này (chờ người dùng yêu cầu).
+
+## Cập nhật từ máy khác (2026-12-26): chat AI và mô-đun Điện dân dụng
+Người dùng yêu cầu chatbox dùng Haiku 5.5 có công tắc tắt/bật (máy phụ có thể không chạy, máy chính sẽ chạy) và mô-đun điện dân dụng để làm nghề tay trái.
+- **Chat AI**: `server/chat.mjs` (POST `/api/chat`, trả NDJSON từng đoạn, SDK chỉ nạp khi có câu hỏi), `src/lib/ai.ts`, `src/features/chat/ChatDock.tsx`, công tắc "AI" ở `App.tsx` (mặc định tắt). Gửi kèm nội dung bài đang mở. Chỉ nhận yêu cầu từ localhost, tối đa 12 lượt, 2 câu cùng lúc. **Chưa gọi thử API thật** (máy này không có đăng nhập); đã thử với API giả và thử nhánh chưa đăng nhập.
+- **Mô-đun `m1h`** (không gộp vào "Điện nâng cao" `m1e` vì `m1e` gắn với CDCP): 13 bài (`module1h.ts`, `module1h2.ts`), 9 sơ đồ (`figures-home.ts`), mô phỏng công tắc và đèn cầu thang, đo ổ cắm, khởi động từ, 5 ca tìm lỗi (`HomeElecSims.tsx`), công cụ chọn dây và aptomat (`HouseLoad.tsx`), logic thuần có test ở `src/lib/homeElec.ts`, 29 câu trắc nghiệm (`bank16.ts`), lộ trình `dien-nha`, chủ đề trắc nghiệm "Điện dân dụng" (tách khỏi chủ đề "Điện").
+- **Cần đối chiếu**: quy chuẩn và nghị định (chưa đọc bản toàn văn chính thức), điều kiện thẻ an toàn điện, bảng chọn dây (thiên an toàn, không phải bảng tiêu chuẩn), màu dây, số liệu ép tim, khoảng cách trong phòng tắm.
+- **Kiểm tra**: `tsc -b`, `lint`, `test` (151), `content:check`, `build` đều sạch. Đã xem bằng Chrome (desktop 1280 và điện thoại 390): bài mới, mô phỏng, chat bật/tắt. Đã sửa khung chat bị tràn ngang và lỗi máy chủ bị ghi đè thành "Mất kết nối". Chưa xem hết mọi sơ đồ ở cả hai nền sáng tối.
+- **Máy khác sau khi kéo mã**: chạy `npm install` (thêm `@anthropic-ai/sdk`), rồi đăng nhập `ant auth login` hoặc đặt `ANTHROPIC_API_KEY` trong `.env.local`, khởi động lại app.
+- **Việc tiếp**: gọi thử chat thật trên máy chính; người trong nghề rà nội dung `m1h`.
 
 ## Cập nhật phiên 2, lượt 7 (2026-12-23): phòng chữa cháy khí tương tác (FM-200, HSSD, nút hủy)
 Người dùng hỏi app đã có chữa cháy (nước, bọt, FM-200, HSSD) chưa, rồi hỏi phòng FM-200 đã có hình hay sơ đồ chưa. Rà soát: có bài `m4-fire`, ảnh `fm200`, sơ đồ khối `fire-sequence`, cảnh phòng PCCC; chưa có sơ đồ bố cục phòng, chưa có HSSD, khí trơ chỉ nằm trong bảng. Người dùng yêu cầu **sơ đồ tương tác bấm được nút hủy (abort), làm mọi thứ cần thiết**. Đã làm:

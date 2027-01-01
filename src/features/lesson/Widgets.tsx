@@ -5,6 +5,7 @@ import { Power3, Battery, Airflow, ChwFlow, Cop, VoltDrop, ShortCircuit, PfCorre
 import { PriorityMatrix, RiskMatrix, RaidCalc, TcoCalc, GlossaryBox, PmPlanner, RackPlanner } from './OpsWidgets.tsx';
 import { CriticalPath, ShiftStaffing } from './PlanWidgets.tsx';
 import { EvidenceCalc, ReportClock, Sim3Check, SsvcTree } from './CertWidgets.tsx';
+import { HouseLoad } from './HouseLoad.tsx';
 import styles from './Widgets.module.css';
 
 const nf = (n: number, d = 2) => (Number.isFinite(n) ? n.toLocaleString('vi-VN', { maximumFractionDigits: d }) : '-');
@@ -177,6 +178,7 @@ export function Widget({ id }: { id: WidgetId }) {
   if (id === 'ssvc') return <SsvcTree />;
   if (id === 'sim3') return <Sim3Check />;
   if (id === 'reportclock') return <ReportClock />;
+  if (id === 'houseload') return <HouseLoad />;
   if (id === 'rackplan') return <RackPlanner />;
   return <Units />;
 }

@@ -197,4 +197,21 @@ export const PATHS: LearningPath[] = [
     blueprintSource: 'Khung năng lực tổng hợp từ tài liệu công khai: FIRST CSIRT Services Framework v2.1, RFC 2350, SIM3, NIST SP 800-61r3, CERT/CC (SSVC, CVD) và văn bản pháp luật Việt Nam. Không phải đề cương của một chứng chỉ.',
     honestNote: 'Có 30 bài, bốn công cụ tương tác, ba kịch bản diễn tập và phòng điều tra bốn vụ tại mục Thực hành. Nhật ký trong các vụ là dựng lại, không phải dữ liệu thật. Nên học SOC Tier 1 và Tier 2 trước. App cho bạn khung, từ vựng và cách quyết định; trở thành chuyên gia cần nhiều sự cố thật, phòng lab và người hướng dẫn. Phần pháp lý cần pháp chế xác nhận trước khi dùng.',
   },
+  {
+    id: 'dien-nha',
+    title: 'Điện dân dụng: nghề tay trái',
+    cert: 'Kỹ năng nghề; nền cho chứng chỉ sơ cấp điện dân dụng',
+    blurb: 'Sửa và lắp điện trong nhà: an toàn, đo, đấu công tắc và thiết bị, chọn dây, tìm lỗi, nhận việc.',
+    status: 'ready',
+    modules: ['m1h'],
+    accent: 'power',
+    blueprint: [
+      { name: 'An toàn và đo lường', topics: ['Cắt, khóa, thử không còn điện', 'Sơ cứu', 'Đồng hồ vạn năng, ampe kìm'], module: 'm1h', lessons: ['m1h-start', 'm1h-safety', 'm1h-tools'] },
+      { name: 'Vật liệu, tủ điện, chọn dây', topics: ['Dây và mối nối', 'MCB, RCCB, RCBO', 'Tính tải và sụt áp'], module: 'm1h', lessons: ['m1h-join', 'm1h-panel', 'm1h-size'] },
+      { name: 'Lắp đặt', topics: ['Công tắc, đèn, ổ cắm', 'Bình nóng lạnh, bếp, máy bơm', 'Nối đất, đi dây'], module: 'm1h', lessons: ['m1h-switch', 'm1h-socket', 'm1h-earth', 'm1h-conduit'] },
+      { name: 'Điều khiển, sửa chữa, nhận việc', topics: ['Khởi động từ', 'Tìm lỗi', 'Báo giá và bàn giao'], module: 'm1h', lessons: ['m1h-motor', 'm1h-fault', 'm1h-job'] },
+    ],
+    blueprintSource: 'Khung năng lực tổng hợp từ công việc thợ điện dân dụng phổ biến, không phải chương trình đào tạo chính thức. Quy chuẩn tham chiếu: QCVN 12:2014/BXD, TCVN 9206, TCVN 7447 (cần đối chiếu bản hiện hành).',
+    honestNote: 'Có 13 bài và các mô phỏng. App giúp hiểu nguyên lý và luyện tìm lỗi; tay nghề phải học trên bảng thật và đi phụ thợ. Số liệu chọn dây là để học, làm cho khách phải tra catalogue và quy chuẩn hiện hành.',
+  },
 ];

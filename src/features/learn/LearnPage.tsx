@@ -12,6 +12,7 @@ const PLAN: [string, string[]][] = [
   ['Hạ tầng', ['m1', 'm1e', 'm2', 'm3', 'm5', 'm6']],
   ['Vận hành', ['m4', 'm7']],
   ['An ninh', ['m8', 'm9', 'm10', 'm11']],
+  ['Nghề tay trái', ['m1h']],
 ];
 const placed = PLAN.flatMap(([, ids]) => ids);
 const GROUPS = [...PLAN, ['Khác', MODULES.map((m) => m.id).filter((id) => !placed.includes(id))] as [string, string[]]]

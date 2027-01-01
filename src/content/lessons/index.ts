@@ -32,6 +32,8 @@ import { MODULE10_A } from './module10a.ts';
 import { MODULE10_B } from './module10b.ts';
 import { MODULE11_A } from './module11a.ts';
 import { MODULE11_B } from './module11b.ts';
+import { MODULE1H_A } from './module1h.ts';
+import { MODULE1H_B } from './module1h2.ts';
 
 export const MODULES: ModuleMeta[] = [
   { id: 'm0', title: 'Tổng quan Data Center', blurb: 'Data center là gì, lịch sử, các loại, vai trò, ba trụ cột, hành trình điện-lạnh-mạng, bố cục, rack và nhãn, phòng cháy chữa cháy (khí sạch, nước, bọt), Tier, dự phòng, PUE, vòng đời, đơn vị, sự cố điển hình, ngày đầu đi làm, bảng thuật ngữ.' },
@@ -47,6 +49,7 @@ export const MODULES: ModuleMeta[] = [
   { id: 'm9', title: 'SOC Tier 2: điều tra và ứng phó sự cố', blurb: 'Tư duy điều tra, pivot và dòng thời gian, Windows và Active Directory, mã độc cơ bản, pháp y số, ngăn chặn và khôi phục, kỹ thuật phát hiện và SOAR, an ninh riêng của data center, chỉ số và báo cáo, lộ trình và chứng chỉ. Nên học sau Tier 1.' },
   { id: 'm10', title: 'CERT: ứng phó và điều phối sự cố an ninh', blurb: 'CERT là gì và khác SOC, khung dịch vụ FIRST, dựng đội theo RFC 2350 và SIM3, pháp lý Việt Nam 2026 và mốc 24-72 giờ, chỉ huy sự cố, điều phối và TLP, tình báo mối đe dọa, lỗ hổng với SSVC, pháp y diện rộng, mã độc, ransomware, diễn tập, CERT trong data center, lộ trình nghề.' },
   { id: 'm11', title: 'CERT thực chiến: công cụ, pháp y, playbook', blurb: 'Bộ công cụ và thiết bị của đội, lệnh thu thập trên Windows, Linux, ESXi; đọc bằng chứng Windows, bộ nhớ, mạng, danh tính, BMC và BMS; tư duy phân tích; năm playbook theo giờ; mẫu báo cáo. Đi cùng phòng điều tra bốn vụ.' },
+  { id: 'm1h', title: 'Điện dân dụng thực hành: nghề tay trái', blurb: 'Cho việc sửa điện gia đình và kiếm thêm: an toàn, dụng cụ và đo, dây và mối nối, tủ aptomat, chọn dây, công tắc và đèn cầu thang, thiết bị công suất lớn, nối đất, đi dây, khởi động từ, tìm lỗi, nhận việc. Không nằm trong lộ trình NOC.' },
 ];
 
 /** Các mô-đun sẽ có (chưa có bài). Hiển thị ở trang Bài học để người học thấy lộ trình. */
@@ -87,5 +90,5 @@ const m10Sorted = [...MODULE10_A, ...MODULE10_B];
 /** Hai bài lắp rack đứng ngay sau bài máy chủ. */
 const m5Sorted = MODULE5.flatMap((l) => (l.id === 'm5-server' ? [l, ...MODULE5_B] : [l]));
 
-export const LESSONS: Lesson[] = [...m0Sorted, ...MODULE1, ...MODULE1E_A, ...MODULE1E_B, ...m2Sorted, ...m3Sorted, ...MODULE4_A, ...MODULE4_B, ...MODULE4_C, ...m5Sorted, ...m6Sorted, ...m7Sorted, ...m8Sorted, ...m9Sorted, ...m10Sorted, ...MODULE11_A, ...MODULE11_B];
+export const LESSONS: Lesson[] = [...m0Sorted, ...MODULE1, ...MODULE1E_A, ...MODULE1E_B, ...m2Sorted, ...m3Sorted, ...MODULE4_A, ...MODULE4_B, ...MODULE4_C, ...m5Sorted, ...m6Sorted, ...m7Sorted, ...m8Sorted, ...m9Sorted, ...m10Sorted, ...MODULE11_A, ...MODULE11_B, ...MODULE1H_A, ...MODULE1H_B];
 export const LESSON_BY_ID: Record<string, Lesson> = Object.fromEntries(LESSONS.map((l) => [l.id, l]));
