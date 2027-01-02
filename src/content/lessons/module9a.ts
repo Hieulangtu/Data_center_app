@@ -200,6 +200,7 @@ export const MODULE9_A: Lesson[] = [
         ['Cryptominer', 'Dùng tài nguyên máy để đào tiền ảo'],
         ['Wiper', 'Phá dữ liệu, không nhằm đòi tiền'],
       ] },
+      { t: 'figure', id: 'malware-path' },
       { t: 'h', text: 'Phân tích tĩnh (không chạy mẫu)' },
       { t: 'ol', items: [
         'Tính mã băm (SHA-256) và tra danh tiếng (chỉ tra mã băm, không tải mẫu lên dịch vụ công cộng nếu có thể chứa dữ liệu nhạy cảm).',

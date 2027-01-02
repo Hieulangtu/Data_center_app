@@ -57,3 +57,10 @@
 .summaryNum { font-family: var(--font-display); font-weight: 800; font-stretch: 80%; font-size: var(--step-5); line-height: 1; color: var(--primary-hi); }
 .empty { padding: var(--space-6); text-align: center; display: grid; gap: var(--space-3); justify-items: center; }
 .data { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; padding-top: var(--space-4); border-top: 1px solid var(--line); color: var(--ink-soft); font-size: var(--step--1); }
+
+.check { display: flex; align-items: flex-start; gap: var(--space-3); max-width: 60ch; line-height: 1.5; cursor: pointer; }
+.check input { flex: none; width: 1.25rem; height: 1.25rem; margin-top: 0.15rem; accent-color: var(--primary); }
+.histHead { font-size: var(--step-1); margin-bottom: var(--space-3); }
+.hist { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.hist th, .hist td { text-align: left; padding: var(--space-2) var(--space-3) var(--space-2) 0; border-bottom: 1px solid var(--line); }
+.hist th { color: var(--ink-soft); font-size: var(--step--1); font-weight: 600; }

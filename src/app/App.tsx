@@ -1,12 +1,11 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { HashRouter, NavLink, Route, Routes, Link, useLocation } from 'react-router-dom';
-import { QUESTIONS } from '../content/index.ts';
 import { useProgress } from '../lib/progress.ts';
 import { isDue } from '../lib/srs.ts';
 import { useSync } from '../lib/sync.ts';
 import { useAi } from '../lib/ai.ts';
-import { HomePage } from '../features/home/HomePage.tsx';
 
+const HomePage = lazy(() => import('../features/home/HomePage.tsx').then((m) => ({ default: m.HomePage })));
 const ChatDock = lazy(() => import('../features/chat/ChatDock.tsx').then((m) => ({ default: m.ChatDock })));
 const SearchPalette = lazy(() => import('./SearchPalette.tsx').then((m) => ({ default: m.SearchPalette })));
 
@@ -119,11 +118,22 @@ const NAV: { to: string; label: string; icon: keyof typeof ICONS; end?: boolean 
   { to: '/on-tap', label: 'Ôn tập', icon: 'cards' },
 ];
 
+/** Số thẻ đến hạn. Ngân hàng câu hỏi lớn nên tải sau khi khung trang đã hiện; trước đó chưa hiện số. */
+function useDueCount(): number {
+  const [ids, setIds] = useState<string[]>([]);
+  useEffect(() => {
+    let live = true;
+    void import('../content/questions/bank.ts').then((m) => { if (live) setIds(m.QUESTIONS.map((q) => q.id)); }).catch(() => { /* chỉ mất con số nhắc */ });
+    return () => { live = false; };
+  }, []);
+  return useProgress((s) => ids.filter((id) => isDue(s.cards[id], Date.now())).length);
+}
+
 function Header({ onSearch }: { onSearch: () => void }) {
   const [theme, toggle] = useTheme();
   const aiOn = useAi((s) => s.enabled);
   const setAiOn = useAi((s) => s.setEnabled);
-  const due = useProgress((s) => QUESTIONS.filter((q) => isDue(s.cards[q.id], Date.now())).length);
+  const due = useDueCount();
   const sync = useSync((s) => s.status);
   const syncText = { connecting: 'Đang kết nối máy chủ lưu tiến độ', saving: 'Đang lưu tiến độ', saved: 'Tiến độ đã lưu vào cơ sở dữ liệu', offline: 'Chưa kết nối máy chủ: tiến độ chỉ lưu trong trình duyệt. Chạy npm run dev để lưu vào cơ sở dữ liệu.' }[sync];
   const cls = ({ isActive }: { isActive: boolean }) => (isActive ? styles.active : '');

@@ -179,6 +179,7 @@ export const MODULE7_A: Lesson[] = [
         'Không đổ lỗi trong lúc sự cố; để dành cho RCA.',
       ] },
       { t: 'h', text: 'Văn hóa an toàn và báo cáo suýt xảy ra' },
+      { t: 'figure', id: 'just-culture' },
       { t: 'p', text: 'Suýt xảy ra (near-miss) là sự kiện suýt gây hại nhưng không gây. Nó là dữ liệu quý và miễn phí. Nơi nào người ta sợ bị phạt thì họ giấu, và tổ chức mất cơ hội học. Văn hóa không đổ lỗi (just culture) phân biệt sai sót thật (khuyến khích báo cáo, sửa hệ thống), hành vi liều lĩnh có chủ ý (xử lý nghiêm) để giữ công bằng.' },
       { t: 'ul', items: [
         'Dễ báo cáo: biểu mẫu ngắn, không cần xin phép.',

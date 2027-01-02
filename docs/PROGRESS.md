@@ -2,16 +2,16 @@
 
 > Cập nhật cuối MỖI phiên. Phiên sau đọc file này đầu tiên (sau `CLAUDE.md`).
 
-## BẮT ĐẦU TỪ ĐÂY (cập nhật 2027-01-02, cuối phiên 3, lượt 7)
+## BẮT ĐẦU TỪ ĐÂY (cập nhật 2027-01-02, cuối phiên 3, lượt 8)
 Mục này là trạng thái mới nhất. Chỗ nào bên dưới nói khác thì tin mục này.
 
-**App đang có:** 205 bài (m0 đến m11, kèm m1e và m1h), 894 câu hỏi, 14 thẻ thiết bị, 103 thiết bị nhỏ, 20 phòng, 52 quy trình, 10 lộ trình (gồm soc1, soc2, cert, dien-nha), 4 vụ điều tra, 3 bài bão cảnh báo, 34 lab mạng, bàn nối mạng với 9 bài, 307 test. 23 giá trị ở thẻ thiết bị và câu hỏi còn cờ `needsVerify`; số đã đối chiếu và nguồn nằm ở `docs/VERIFIED.md`.
+**App đang có:** 205 bài (m0 đến m11, kèm m1e và m1h), 949 câu hỏi, 14 thẻ thiết bị, 103 thiết bị nhỏ, 20 phòng, 52 quy trình, 10 lộ trình (gồm soc1, soc2, cert, dien-nha), 4 vụ điều tra, 3 bài bão cảnh báo, 34 lab mạng, bàn nối mạng với 9 bài, vòng phỏng vấn liên tục, 322 test. 23 giá trị ở thẻ thiết bị và câu hỏi còn cờ `needsVerify`; số đã đối chiếu và nguồn nằm ở `docs/VERIFIED.md`.
 
 **Git:** luôn `git fetch` và xem `git status -sb` trước khi làm: người dùng có máy thứ hai cũng đẩy lên `main`. Chỉ commit và đẩy khi người dùng yêu cầu, không ghi Co-Authored-By. **Repo trên GitHub đang công khai** (kiểm tra 2027-01-01), đừng đưa thông tin riêng vào mã hay tài liệu.
 
 **Việc tiếp theo, theo thứ tự đề xuất (chưa được người dùng chốt):**
 1. Hỏi người dùng đã giải thử các vụ ở `/thuc-hanh/dieu-tra` và đọc m11 chưa, sửa theo góp ý. Người dùng từng chê m10 "quá sơ sài": nội dung nghề phải có công cụ, lệnh, bằng chứng thật, không chỉ khái niệm.
-2. Các ý đã đề xuất với người dùng, chưa làm: đồng bộ giao diện Tòa nhà, Quy trình, Ôn tập; bù câu hỏi và hình cho bài còn thiếu; chế độ luyện phỏng vấn liên tục có bấm giờ; tách gói mã cho nhẹ (gói chính khoảng 2,1 MB).
+2. Các ý đã đề xuất với người dùng, chưa làm: đồng bộ giao diện Tòa nhà, Quy trình, Ôn tập. (Bù câu hỏi và hình, vòng phỏng vấn, tách gói mã: xong ở lượt 8.)
 3. Thêm vụ cho phòng điều tra (DDoS, nhân viên lấy dữ liệu, thiết bị biên); lab viết luật Sigma.
 4. Bàn nối mạng (lượt 7), đợt sau: ACL, NAT, DHCP, switch lớp 3, EtherChannel, HSRP, IPv6 giữa các thiết bị; thêm ca sự cố.
 5. CCNA bản 2.0 đã có bài cho cả năm miền (lượt 5). Lab mạng đã có IPv6 và OSPFv3 (lượt 6), chưa có RA guard, storm control, DHCPv6. Đối chiếu tiếp cờ trong `src/content/equipment/` và các điểm "Cần xác nhận" của phiên 3.
@@ -33,6 +33,14 @@ Người dùng yêu cầu rõ ràng, thay cho định hướng "bản vẽ kỹ 
 4. Ứng dụng học **hoàn chỉnh** (không chỉ là một sơ đồ).
 
 Đã làm theo: giao diện tối chuyên nghiệp (có chế độ sáng), bộ máy học hoàn chỉnh (xem dưới). **Chưa làm xong**: nội dung CDCP/CDFOM/CCNA/CCNP và nâng cấp hình minh họa. Xem "Việc tiếp theo".
+
+## Cập nhật phiên 3, lượt 8 (2027-01-02): vòng phỏng vấn, bù nội dung, tách gói
+- **Vòng phỏng vấn** `/on-tap/phong-van` (`InterviewRound.tsx`, logic và test `src/lib/interview.ts`): chọn vị trí và 10, 20, 30 phút; mỗi câu 60, 90 hoặc 120 giây theo mức; hết giờ tự sang câu; cuối vòng mới có đáp án và tự chấm. Ưu tiên câu từng trả lời chưa tốt. Câu mở đầu và câu kết nằm trong mã, không vào thẻ ghi nhớ. Lịch sử 20 vòng ở khóa `interview:history`. Ghi âm tùy chọn chỉ nằm trong bộ nhớ trang. Chế độ cũ giữ lại thành "Luyện từng câu".
+- **Nội dung**: `bank20.ts` thêm 55 câu, mọi bài (trừ từ điển `m0-glossary`) có ít nhất 3 câu. `figures-gap.ts` thêm 7 sơ đồ, không còn bài nào thiếu hình. Câu hỏi bám nội dung bài sẵn có, chưa đối chiếu thêm nguồn ngoài.
+- **Tách gói**: gói chính từ 2.244 kB còn 283 kB nhờ `sideEffects` trong `package.json`, trang chủ tải khi cần, và số thẻ đến hạn trên thanh đầu trang tải ngân hàng câu hỏi sau. Hệ quả: tệp trong `src` chỉ có tác dụng phụ khi import (không xuất gì) phải thêm vào danh sách `sideEffects`, nếu không bản build sẽ bỏ nó. Gói `lessons` vẫn khoảng 1,2 MB, trang chủ và bài học cần tới.
+- **Sửa lỗi cũ**: trang Tòa nhà thiếu thẻ `<main>` nên nút "Bỏ qua điều hướng" không có tác dụng.
+- Đã kiểm tra: tsc, lint, 322 test, content:check, build; chơi trọn một vòng trên trình duyệt có micro giả; mở 21 đường dẫn. Chưa thử ghi âm bằng micro thật.
+- Git: đã commit và đẩy lên `main`.
 
 ## Cập nhật phiên 3, lượt 7 (2027-01-02): Bàn nối mạng
 Người dùng hỏi có mô phỏng kiểu Packet Tracer bản nhẹ không, rồi đồng ý làm bản đầu. Trang `/thuc-hanh/ban-mang`.

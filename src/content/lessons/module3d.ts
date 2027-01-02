@@ -291,6 +291,7 @@ export const MODULE3_D: Lesson[] = [
         'Khó dùng cùng lúc nhiều đường (MPLS, băng rộng, 4G) theo chất lượng thực tế.',
       ] },
       { t: 'h', text: 'SD-WAN' },
+      { t: 'figure', id: 'sdwan-paths' },
       { t: 'ul', items: [
         'Tách mặt phẳng điều khiển khỏi mặt phẳng dữ liệu: bộ điều khiển trung tâm đẩy chính sách xuống các thiết bị biên.',
         'Thành phần (tên phổ biến): thiết bị quản lý (vManage) để cấu hình và giám sát; bộ điều khiển (vSmart) phân phối chính sách và tuyến; bộ xác thực (vBond) giúp thiết bị mới tìm và xác thực vào hệ thống; thiết bị biên (vEdge hoặc cEdge) ở chi nhánh.',

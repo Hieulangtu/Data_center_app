@@ -1,9 +1,12 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { QUESTIONS, DEVICE_BY_ID, LESSON_BY_ID } from '../../content/index.ts';
 import type { Question } from '../../content/index.ts';
-import { useProgress } from '../../lib/progress.ts';
+import { MINUTES, ROLES, buildRound, poolFor } from '../../lib/interview.ts';
+import type { RoleId, RoundResult, Slot } from '../../lib/interview.ts';
+import { useProgress, useSaved } from '../../lib/progress.ts';
 import type { Grade } from '../../lib/srs.ts';
+import { HISTORY_KEY, InterviewRound } from './InterviewRound.tsx';
 import styles from './Practice.module.css';
 
 const LIMIT = 60;
@@ -18,7 +21,87 @@ function shuffled<T>(arr: T[]): T[] {
   return a;
 }
 
+/** Hai cách luyện: cả vòng liên tục như thật, hoặc từng câu có đáp án ngay. */
 export function Interview() {
+  const [mode, setMode] = useState<'round' | 'single'>('round');
+  return mode === 'round' ? <RoundSetup onSingle={() => setMode('single')} /> : <SingleDrill onRound={() => setMode('round')} />;
+}
+
+function RoundSetup({ onSingle }: { onSingle: () => void }) {
+  const [roleId, setRoleId] = useState<RoleId>('intern');
+  const [minutes, setMinutes] = useState<number>(10);
+  const [record, setRecord] = useState(false);
+  const [micError, setMicError] = useState('');
+  const [starting, setStarting] = useState(false);
+  const [run, setRun] = useState<{ round: Slot[]; stream: MediaStream | null } | null>(null);
+  const [history] = useSaved<RoundResult[]>(HISTORY_KEY, () => []);
+  const mic = useRef<MediaStream | null>(null);
+  const alive = useRef(true);
+  const stopMic = () => { mic.current?.getTracks().forEach((t) => t.stop()); mic.current = null; };
+  useEffect(() => { alive.current = true; return () => { alive.current = false; stopMic(); }; }, []);
+
+  const role = ROLES.find((r) => r.id === roleId)!;
+  const start = async () => {
+    setMicError('');
+    let stream: MediaStream | null = null;
+    if (record) {
+      setStarting(true);
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+      catch { setMicError('Không dùng được micro. Cho phép micro cho trang này trong trình duyệt, hoặc bỏ chọn ghi âm rồi bắt đầu lại.'); }
+      setStarting(false);
+      if (!stream) return;
+      if (!alive.current) { stream.getTracks().forEach((t) => t.stop()); return; }
+      mic.current = stream;
+    }
+    const pool = poolFor(role, QUESTIONS, (id) => LESSON_BY_ID[id]?.module);
+    setRun({ round: buildRound(pool, useProgress.getState().cards, minutes), stream });
+  };
+
+  if (run) return <InterviewRound round={run.round} stream={run.stream} role={roleId} minutes={minutes} onExit={() => { stopMic(); setRun(null); }} />;
+
+  return (
+    <main className={styles.page}>
+      <nav className={styles.crumbs}><Link to="/on-tap">Ôn tập</Link><span aria-hidden="true">/</span><span>Phỏng vấn</span></nav>
+      <h1>Vòng phỏng vấn</h1>
+      <p className={styles.lede}>Các câu nối tiếp nhau, mỗi câu có giờ, không xem đáp án giữa chừng. Cuối vòng bạn mới so với đáp án mẫu và tự chấm.</p>
+      <div className={`panel ${styles.card} ${styles.setup}`}>
+        <div className={styles.setupRow} role="group" aria-label="Vị trí">
+          <span>Vị trí</span>
+          {ROLES.map((r) => (<button key={r.id} type="button" className={styles.pill} aria-pressed={roleId === r.id} onClick={() => setRoleId(r.id)}>{r.label}</button>))}
+        </div>
+        <p>{role.hint}.</p>
+        <div className={styles.setupRow} role="group" aria-label="Thời lượng">
+          <span>Thời lượng</span>
+          {MINUTES.map((m) => (<button key={m} type="button" className={styles.pill} aria-pressed={minutes === m} onClick={() => setMinutes(m)}>{m} phút</button>))}
+        </div>
+        <label className={styles.check}>
+          <input type="checkbox" checked={record} onChange={(e) => setRecord(e.target.checked)} />
+          <span>Ghi âm để nghe lại. Bản ghi chỉ ở trong trang này, không lưu và không gửi đi đâu.</span>
+        </label>
+        {micError && <p role="alert">{micError}</p>}
+        <div className={styles.actions}>
+          <button type="button" className="btn" disabled={starting} onClick={() => void start()}>{starting ? 'Đang chờ quyền micro' : 'Bắt đầu vòng'}</button>
+          <button type="button" className="btn btn-ghost" onClick={onSingle}>Luyện từng câu</button>
+        </div>
+      </div>
+      {history.length > 0 && (
+        <section>
+          <h2 className={styles.histHead}>Các vòng gần đây</h2>
+          <table className={styles.hist}>
+            <thead><tr><th scope="col">Ngày</th><th scope="col">Vị trí</th><th scope="col">Tốt</th><th scope="col">Tạm được</th><th scope="col">Chưa tốt</th><th scope="col">Hết giờ</th></tr></thead>
+            <tbody>
+              {history.slice(-6).reverse().map((h) => (
+                <tr key={h.at}><td>{new Date(h.at).toLocaleDateString('vi-VN')}</td><td>{ROLES.find((r) => r.id === h.role)?.label}, {h.minutes} phút</td><td>{h.good}</td><td>{h.ok}</td><td>{h.bad}</td><td>{h.cut}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </section>
+      )}
+    </main>
+  );
+}
+
+function SingleDrill({ onRound }: { onRound: () => void }) {
   const { review } = useProgress();
   const [level, setLevel] = useState(0);
   const [run, setRun] = useState<Question[] | null>(null);
@@ -39,7 +122,7 @@ export function Interview() {
     return (
       <main className={styles.page}>
         <nav className={styles.crumbs}><Link to="/on-tap">Ôn tập</Link><span aria-hidden="true">/</span><span>Phỏng vấn</span></nav>
-        <h1>Mô phỏng phỏng vấn</h1>
+        <h1>Luyện từng câu</h1>
         <p className={styles.lede}>Mỗi câu có đồng hồ {LIMIT} giây. Hãy nói thành tiếng, không chỉ nghĩ trong đầu, rồi mở đáp án mẫu để so và tự chấm.</p>
         <div className={`panel ${styles.card} ${styles.setup}`}>
           <div className={styles.setupRow} role="group" aria-label="Mức độ">
@@ -49,6 +132,7 @@ export function Interview() {
           <p className={styles.lede}>{pool.length} câu có sẵn. Mỗi lượt lấy tối đa 5 câu ngẫu nhiên.</p>
           <div className={styles.actions}>
             <button type="button" className="btn" disabled={pool.length === 0} onClick={() => { setRun(shuffled(pool).slice(0, 5)); setI(0); setShown(false); setLeft(LIMIT); setTally({ bad: 0, ok: 0, good: 0 }); }}>Bắt đầu</button>
+            <button type="button" className="btn btn-ghost" onClick={onRound}>Cả vòng liên tục</button>
           </div>
         </div>
       </main>

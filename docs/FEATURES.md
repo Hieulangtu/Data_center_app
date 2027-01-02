@@ -61,7 +61,7 @@ Bản đồ tòa nhà có 20 phòng. Bấm một phòng để vào trang phòng:
 ## G. Ngân hàng phỏng vấn - P0
 - Câu hỏi theo vai (NOC intern/junior), theo chủ đề, theo độ khó.
 - Mỗi câu: đáp án mẫu ngắn, đáp án đầy đủ, "đừng nói" (lỗi hay mắc), câu hỏi nối tiếp có thể gặp.
-- Chế độ **mô phỏng phỏng vấn**: chuỗi câu ngẫu nhiên có đồng hồ.
+- Chế độ **mô phỏng phỏng vấn**: vòng liên tục 10, 20, 30 phút theo vị trí (thực tập NOC, NOC, SOC, CERT), giờ riêng từng câu, ghi âm tùy chọn, xem lại và tự chấm cuối vòng; hoặc luyện từng câu.
 
 ## H. Tra cứu - P0
 - Tìm kiếm toàn app (thiết bị, thuật ngữ, bài).

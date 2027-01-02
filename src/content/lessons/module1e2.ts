@@ -253,6 +253,7 @@ export const MODULE1E_B: Lesson[] = [
         'Giảm nhiễu điện từ và tĩnh điện (chống ESD).',
       ] },
       { t: 'h', text: 'Các thành phần' },
+      { t: 'figure', id: 'earth-bond' },
       { t: 'ul', items: [
         'Hệ cực nối đất: cọc, lưới đồng chôn quanh tòa nhà, nối với cốt thép móng.',
         'Thanh cái nối đất chính (main earthing terminal): điểm tập trung của mọi dây PE, ống nước kim loại và kết cấu.',

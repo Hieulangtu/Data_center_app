@@ -10,6 +10,7 @@ import { FIGURES_CERT } from './figures-cert.ts';
 import { FIGURES_CERT2 } from './figures-cert2.ts';
 import { FIGURES_HOME } from './figures-home.ts';
 import { FIGURES_CCNA2 } from './figures-ccna2.ts';
+import { FIGURES_GAP } from './figures-gap.ts';
 
 export type Tone = 'power' | 'cooling' | 'network' | 'ok' | 'alert' | 'primary' | 'neutral';
 
@@ -47,4 +48,4 @@ export interface Figure {
   spec: FigureSpec;
 }
 
-export const FIGURES: Record<string, Figure> = { ...FIGURES_M0, ...FIGURES_OPS, ...FIGURES_TECH, ...FIGURES_SOC, ...FIGURES_CERT, ...FIGURES_CERT2, ...FIGURES_HOME, ...FIGURES_CCNA2 };
+export const FIGURES: Record<string, Figure> = { ...FIGURES_M0, ...FIGURES_OPS, ...FIGURES_TECH, ...FIGURES_SOC, ...FIGURES_CERT, ...FIGURES_CERT2, ...FIGURES_HOME, ...FIGURES_CCNA2, ...FIGURES_GAP };

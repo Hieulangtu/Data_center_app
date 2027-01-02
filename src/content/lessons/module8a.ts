@@ -197,6 +197,7 @@ export const MODULE8_A: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Không có nhật ký thì không có điều tra. SOC chỉ thấy được những gì được ghi lại và đưa về một chỗ. Hiểu mỗi nguồn nhật ký trả lời được câu hỏi nào, và không trả lời được câu hỏi nào, là kỹ năng cốt lõi của Tier 1.' },
       { t: 'h', text: 'Mỗi nguồn trả lời một loại câu hỏi' },
+      { t: 'figure', id: 'log-question' },
       { t: 'table', head: ['Nguồn', 'Trả lời được', 'Không trả lời được'], rows: [
         ['Nhật ký xác thực (AD, VPN, SSO, đám mây)', 'Ai đăng nhập, từ đâu, lúc nào, thành công hay thất bại', 'Người đó làm gì sau khi vào'],
         ['Máy trạm, máy chủ (Windows, Linux)', 'Tiến trình nào chạy, tệp nào tạo, ai đăng nhập tại máy', 'Chi tiết lưu lượng mạng nếu không bật ghi'],

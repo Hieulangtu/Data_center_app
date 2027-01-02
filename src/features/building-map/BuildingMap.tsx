@@ -72,7 +72,7 @@ export function BuildingMap() {
     layer === 'all' ? styles.flowAll : layer === p ? styles.flowOn : styles.flowOff;
 
   return (
-    <div className={styles.page} data-layer={layer === 'all' ? undefined : layer}>
+    <main className={styles.page} data-layer={layer === 'all' ? undefined : layer}>
       <aside className={styles.panel} aria-label="Điều khiển bản vẽ">
         <h1 className={styles.title}>Tòa nhà data center</h1>
         <p className={styles.lede}>
@@ -282,6 +282,6 @@ export function BuildingMap() {
           </g>
         </svg>
       </div>
-    </div>
+    </main>
   );
 }

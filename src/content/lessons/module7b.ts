@@ -290,6 +290,7 @@ export const MODULE7_B: Lesson[] = [
         ['Governance, Risk and Compliance', 'Quản trị, rủi ro và tuân thủ (m7), Tuân thủ và chứng nhận (m6)'],
       ] },
       { t: 'h', text: 'Kế hoạch sáu tuần' },
+      { t: 'figure', id: 'cdfom-weeks' },
       { t: 'table', head: ['Tuần', 'Chủ đề', 'Việc làm'], rows: [
         ['1', 'Nền tảng: Tier, dự phòng, ba trụ cột; hạ tầng điện và lạnh ở mức quản lý', 'Đọc mô-đun Tổng quan; lướt Điện và Lạnh; làm câu hỏi Tổng quan'],
         ['2', 'Mức dịch vụ, tổ chức đội, an toàn lao động', 'Ba bài m7 tương ứng; tự lập một SLA mẫu và một giấy phép làm việc mẫu'],

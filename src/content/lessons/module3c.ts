@@ -415,6 +415,7 @@ export const MODULE3_C: Lesson[] = [
     blocks: [
       { t: 'p', text: 'Nói thẳng về giới hạn: đọc bài và làm câu hỏi giúp bạn hiểu và nhớ, nhưng kỳ thi Cisco có câu hỏi thực hành (simulation) và hỏi chi tiết lệnh. Để đỗ, bạn phải gõ lệnh trên thiết bị thật hoặc phần mềm giả lập. Mục này chỉ ra bản đồ và cách học tiếp.' },
       { t: 'h', text: 'CCNA đổi đề ngày 3/2/2027' },
+      { t: 'figure', id: 'ccna2-weights' },
       { t: 'note', kind: 'warn', title: 'Ôn theo bản 2.0', text: 'Cisco giữ mã 200-301 nhưng thay đề cương. Ngày 2/2/2027 là ngày cuối thi bản 1.1; từ 3/2/2027 chỉ còn bản 2.0. Nếu bạn mới bắt đầu, hãy học theo bản 2.0. Sách và khóa học in trước năm 2026 đa phần theo bản 1.1.' },
       { t: 'table', head: ['Miền trong bản 2.0', 'Nội dung', 'Bài học trong app', 'Còn phải học ngoài app'], rows: [
         ['1. Network Infrastructure and Connectivity (25%)', 'Lỗi cáp và cổng, IPv4, IPv6, không dây, máy ảo và container, xử lý lỗi kết nối và DHCP', 'm3-phys, m3-ip, m3-ipv6, m3-wlan, m3-client, m5-virt', 'Tự gõ các lệnh trên đủ ba hệ điều hành'],

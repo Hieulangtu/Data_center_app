@@ -59,7 +59,7 @@ export function PracticeHub() {
         </Link>
         <Link to="/on-tap/phong-van" className={`panel ${styles.mode}`}>
           <h2>Mô phỏng phỏng vấn</h2>
-          <p>Câu hỏi tình huống như người phỏng vấn thật sẽ hỏi. Tự nói, rồi so với đáp án mẫu.</p>
+          <p>Cả vòng liên tục 10 tới 30 phút có bấm giờ, ghi âm nghe lại, hoặc luyện từng câu. Tự nói, rồi so với đáp án mẫu.</p>
           <span className={`chip ${styles.modeMeta}`}>{itv} câu</span>
         </Link>
         <Link to="/on-tap/ca-truc" className={`panel ${styles.mode}`}>

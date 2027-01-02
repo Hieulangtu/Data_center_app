@@ -17,6 +17,7 @@ import { QUESTIONS18 } from './bank18.ts';
 import { QUESTIONS19 } from './bank19.ts';
 import { QUESTIONS17 } from './bank17.ts';
 import { QUESTIONS16 } from './bank16.ts';
+import { QUESTIONS20 } from './bank20.ts';
 
 /* ---------- Trắc nghiệm ---------- */
 const MCQ: Question[] = [
@@ -364,5 +365,5 @@ const INTERVIEW: Question[] = [
   },
 ];
 
-export const QUESTIONS: Question[] = [...MCQ, ...INTERVIEW, ...QUESTIONS2, ...QUESTIONS3, ...QUESTIONS4, ...QUESTIONS5, ...QUESTIONS6, ...QUESTIONS7, ...QUESTIONS8, ...QUESTIONS9, ...QUESTIONS10, ...QUESTIONS11, ...QUESTIONS12, ...QUESTIONS13, ...QUESTIONS14, ...QUESTIONS15, ...QUESTIONS19, ...QUESTIONS18, ...QUESTIONS17, ...QUESTIONS16];
+export const QUESTIONS: Question[] = [...MCQ, ...INTERVIEW, ...QUESTIONS2, ...QUESTIONS3, ...QUESTIONS4, ...QUESTIONS5, ...QUESTIONS6, ...QUESTIONS7, ...QUESTIONS8, ...QUESTIONS9, ...QUESTIONS10, ...QUESTIONS11, ...QUESTIONS12, ...QUESTIONS13, ...QUESTIONS14, ...QUESTIONS15, ...QUESTIONS19, ...QUESTIONS18, ...QUESTIONS17, ...QUESTIONS16, ...QUESTIONS20];
 export const QUESTION_BY_ID: Record<string, Question> = Object.fromEntries(QUESTIONS.map((q) => [q.id, q]));
